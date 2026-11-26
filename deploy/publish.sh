@@ -6,18 +6,35 @@ WEB_HOST="ubuntu@43.131.233.151"
 BOX=instabox-agent-browser-x1dg
 
 what=${1:-all}
-if [[ $what != all && $what != web && $what != pipeline && $what != caddy ]]; then
-  echo "用法：bash deploy/publish.sh [all|web|pipeline|caddy]" >&2
+if [[ $what != all && $what != web && $what != seed-data && $what != pipeline && $what != caddy ]]; then
+  echo "用法：bash deploy/publish.sh [all|web|seed-data|pipeline|caddy]" >&2
   exit 2
 fi
 
 if [[ $what == web || $what == all ]]; then
-  # web 是零构建静态站；data/ 由流水线发布，网页同步时绝不删除线上数据。
-  rsync -az --delete --exclude data/ web/ "$WEB_HOST:/var/www/hotel-radar/"
+  # web 是零构建静态站；data/ 由流水线发布，网页同步时绝不删除线上数据，也不上传本地原型目录。
   ssh "$WEB_HOST" 'mkdir -p /var/www/hotel-radar/data'
+  rsync -az --delete \
+    --exclude 'data/' \
+    --exclude 'prototypes/' \
+    --exclude 'prototypes-*/' \
+    --exclude 'feed.xml' \
+    --exclude 'feed.xml.*' \
+    --exclude 'llms.txt' \
+    --exclude 'llms.txt.*' \
+    web/ "$WEB_HOST:/var/www/hotel-radar/"
   # countries.json 是前端本地地理底图慢变量，不属于每日流水线产物。
   rsync -az web/data/countries.json "$WEB_HOST:/var/www/hotel-radar/data/countries.json"
   echo "web 已发布到 tencent:/var/www/hotel-radar/（未覆盖线上每日 data）"
+fi
+
+if [[ $what == seed-data ]]; then
+  # 仅首次上线或回填数据时使用：推送本地已校验的 data/ 与 feed.xml / llms.txt。
+  ssh "$WEB_HOST" 'mkdir -p /var/www/hotel-radar/data/editions'
+  rsync -az web/data/editions/ "$WEB_HOST:/var/www/hotel-radar/data/editions/"
+  rsync -az web/data/latest.json web/data/catalog.json web/data/signings.json web/data/index.json web/data/countries.json "$WEB_HOST:/var/www/hotel-radar/data/"
+  rsync -az web/feed.xml web/llms.txt "$WEB_HOST:/var/www/hotel-radar/"
+  echo "seed-data 已同步到 tencent:/var/www/hotel-radar/"
 fi
 
 if [[ $what == caddy ]]; then

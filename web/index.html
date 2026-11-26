@@ -1,128 +1,194 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-theme="porcelain">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>旅界雷达 · 中国 × 东南亚酒店情报案头</title>
-  <meta name="description" content="面向中国总部与东南亚酒店拓展战略从业者的每日情报案头：中国母港 × 东南亚六国航站板、签约登机牌、经营晴雨、头部集团规模对比与品牌竞争空白棋盘。">
-  <meta name="theme-color" content="#FAF7F2">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F6E68'/%3E%3Cpath d='M9 21.5h14M11 21.5V13l5-3.5 5 3.5v8.5' fill='none' stroke='%23FAF7F2' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15.5' r='1.6' fill='%23E5B567'/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F8FB">
+  <meta name="description" content="旅界雷达 · 中国母港 × 东南亚六国酒店拓展与签约情报雷达">
+  <title>旅界雷达 · 中国母港 × 东南亚酒店情报</title>
   <link rel="alternate" type="application/rss+xml" title="旅界雷达 RSS" href="feed.xml">
+  <link rel="preload" href="data/latest.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/countries.json" as="fetch" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/app.css">
   <script>
     (function () {
+      var map = { porcelain: '#F6F8FB', ft: '#FFF1E5', monocle: '#F3F3EE', celadon: '#EEF4F1' };
       try {
-        var saved = localStorage.getItem('hradar-theme');
-        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-      } catch (_) {}
+        var saved = localStorage.getItem('hotel-radar.theme');
+        if (saved && map[saved]) {
+          document.documentElement.dataset.theme = saved;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', map[saved]);
+        }
+      } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
+  <a class="skip" href="#main">跳到正文</a>
 
   <header class="topbar" id="topbar">
-    <div class="topbar-in">
-      <a class="logo" href="#desk" aria-label="旅界雷达 · 今日案头">
-        <svg class="logo-mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="var(--teal)"/>
-          <path d="M9 21.5h14M11 21.5V13l5-3.5 5 3.5v8.5" fill="none" stroke="var(--on-teal)" stroke-width="1.8" stroke-linejoin="round"/>
-          <circle cx="16" cy="15.5" r="1.6" fill="var(--gold-soft)"/>
-        </svg>
-        <span class="logo-txt"><b>旅界雷达</b><small>中国 × 东南亚酒店情报案头</small></span>
-      </a>
+    <a class="brand" href="#atlas" aria-label="旅界雷达首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">旅界雷达</span>
+      <span class="brand-en">HOTEL RADAR</span>
+    </a>
 
-      <nav class="seg-nav" aria-label="主视图">
-        <button type="button" class="seg-nav-btn" data-nav="desk">今日案头</button>
-        <button type="button" class="seg-nav-btn" data-nav="passes">签约登机牌</button>
-        <button type="button" class="seg-nav-btn" data-nav="factors">经营晴雨</button>
-        <button type="button" class="seg-nav-btn" data-nav="scale">头部规模</button>
-        <button type="button" class="seg-nav-btn" data-nav="brands">品牌房卡</button>
-      </nav>
+    <nav class="nav" id="nav" aria-label="板块导航">
+      <a href="#atlas" data-sec="atlas" class="on"><b class="mono">00</b><span>版图</span></a>
+      <a href="#passes" data-sec="passes"><b class="mono">01</b><span>签约</span></a>
+      <a href="#stories" data-sec="stories"><b class="mono">02</b><span>动态</span></a>
+      <a href="#weather" data-sec="weather"><b class="mono">03</b><span>晴雨</span></a>
+      <a href="#skyline" data-sec="skyline"><b class="mono">04</b><span>规模</span></a>
+      <a href="#matrix" data-sec="matrix"><b class="mono">05</b><span>空白</span></a>
+    </nav>
 
-      <div class="top-actions">
-        <button type="button" class="cmdk-btn" data-open-cmdk aria-label="全局速搜（⌘K）" title="全局速搜 ⌘K / Ctrl+K">
-          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
-          <span class="cmdk-btn-txt">速搜</span><kbd class="kbd" id="cmdk-kbd">⌘K</kbd>
-        </button>
-        <button type="button" class="icon-btn clip-btn" data-open-clips aria-label="打开剪报收藏本" title="剪报收藏本">
-          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16.2L12 16.6l-5.5 3.6z"/></svg>
-          <span class="badge" id="clip-badge" hidden>0</span>
-        </button>
-        <label class="sr-only" for="edition-select">版次日期</label>
-        <select class="edition-select" id="edition-select" title="切换版次日期"></select>
-        <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-pressed="false" aria-label="切换到暮色主题">
-          <svg class="ico ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
-          <svg class="ico ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>
-        </button>
+    <div class="top-right">
+      <div class="edition" id="edition" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="mono">加载中…</span>
       </div>
+      <div class="theme-picker" id="themePicker" role="group" aria-label="配色主题"></div>
     </div>
   </header>
 
-  <main id="main" class="main" tabindex="-1">
-    <div class="boot" id="boot" role="status">
-      <span class="boot-dot" aria-hidden="true"></span>正在展开今日案头…
-    </div>
-    <section class="view" id="view-desk" data-view="desk" aria-label="今日案头" hidden></section>
-    <section class="view" id="view-passes" data-view="passes" aria-label="签约登机牌库" hidden></section>
-    <section class="view" id="view-factors" data-view="factors" aria-label="经营晴雨盘" hidden></section>
-    <section class="view" id="view-scale" data-view="scale" aria-label="头部规模观测台" hidden></section>
-    <section class="view" id="view-brands" data-view="brands" aria-label="品牌房卡矩阵" hidden></section>
+  <main id="main">
+    <!-- 00 · 点阵战略版图（P2 Hero） -->
+    <section class="hero" id="atlas" aria-label="中国母港与东南亚酒店战略版图">
+      <canvas class="atlas-canvas" aria-hidden="true"></canvas>
+      <svg class="atlas-arcs" aria-hidden="true"></svg>
+      <div class="atlas-overlay">
+        <div id="atlasLabels"></div>
+        <div id="atlasNodes"></div>
+        <div class="node-card" id="nodeCard" hidden></div>
+      </div>
+      <div class="atlas-fit" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow"><span class="mono">HOTEL RADAR</span><span class="eb-sep"></span>中国母港 × 东南亚六国</p>
+        <h1 class="headline" id="headline">正在加载今日酒店情报…</h1>
+        <p class="overview" id="overview"></p>
+        <dl class="metrics" id="metrics"></dl>
+      </div>
+
+      <div class="hero-control">
+        <div class="rail" id="rail" role="radiogroup" aria-label="切换酒店集团版图"></div>
+        <div class="brief" id="brief" aria-live="polite"></div>
+      </div>
+
+      <div class="atlas-legend" aria-hidden="true">
+        <span><i class="lg-node"></i>热点城市</span>
+        <span><i class="lg-hub"></i>中国母港</span>
+        <span><i class="lg-live"></i>今日走廊</span>
+        <span><i class="lg-plan"></i>战略版图</span>
+      </div>
+    </section>
+
+    <!-- 01 · 签约登机牌（P1 Boarding Passes） -->
+    <section class="floor" id="passes" aria-labelledby="h-passes">
+      <header class="fh">
+        <span class="fh-no">01</span>
+        <div class="fh-title">
+          <h2 id="h-passes">签约登机牌 <span class="count-pill mono" id="sg-count"></span></h2>
+        </div>
+        <div class="fh-tools">
+          <div class="seg" id="passFilter" role="tablist" aria-label="按阵营筛选签约"></div>
+          <div class="pager">
+            <button class="arrow" type="button" data-scroll="-1" aria-label="上一张登机牌">←</button>
+            <button class="arrow" type="button" data-scroll="1" aria-label="下一张登机牌">→</button>
+          </div>
+        </div>
+      </header>
+      <div class="passes" id="passList"></div>
+    </section>
+
+    <!-- 02 · 深度动态与出海启示（P1 Deep Stories） -->
+    <section class="floor" id="stories" aria-labelledby="h-stories">
+      <header class="fh">
+        <span class="fh-no">02</span>
+        <div class="fh-title">
+          <h2 id="h-stories">深度动态 <span class="count-pill mono" id="storyStats"></span></h2>
+        </div>
+      </header>
+      <div class="insights" id="insights"></div>
+      <div class="filters" id="filters"></div>
+      <div class="stories" id="storyList"></div>
+    </section>
+
+    <!-- 03 · 经营晴雨与实时汇率（P1 Operating Weather + FX） -->
+    <section class="floor" id="weather" aria-labelledby="h-weather">
+      <header class="fh">
+        <span class="fh-no">03</span>
+        <div class="fh-title">
+          <h2 id="h-weather">经营晴雨</h2>
+          <p class="fh-sub" id="op-overview"></p>
+        </div>
+      </header>
+      <div class="weather">
+        <div class="factors" id="factors"></div>
+        <div class="fxboard" id="fxboard"></div>
+      </div>
+    </section>
+
+    <!-- 04 · 头部集团天际线 + 快速 PK（P1 Skyline + Compact Duel） -->
+    <section class="floor" id="skyline" aria-labelledby="h-skyline">
+      <header class="fh">
+        <span class="fh-no">04</span>
+        <div class="fh-title">
+          <h2 id="h-skyline">头部规模</h2>
+        </div>
+        <div class="fh-tools">
+          <div class="pk-tools" id="pk-tools"></div>
+        </div>
+      </header>
+      <div class="skyline-wrap">
+        <div class="skyline" id="skylineBars"></div>
+      </div>
+      <div class="duel-bar" id="duelBar"></div>
+    </section>
+
+    <!-- 05 · 品牌空白矩阵（P1 Whitespace Matrix） -->
+    <section class="floor" id="matrix" aria-labelledby="h-matrix">
+      <header class="fh">
+        <span class="fh-no">05</span>
+        <div class="fh-title">
+          <h2 id="h-matrix">品牌空白</h2>
+        </div>
+        <div class="fh-tools">
+          <div class="mx-tools" id="mx-tools"></div>
+        </div>
+      </header>
+      <div class="matrix-wrap">
+        <div class="matrix" id="matrixGrid"></div>
+        <aside class="mx-detail" id="mx-detail" aria-live="polite"></aside>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-in">
-      <span><b>旅界雷达</b> · <span id="footer-meta">中国 × 东南亚酒店情报案头</span></span>
-      <span class="footer-links"><a href="feed.xml">RSS 订阅</a><span aria-hidden="true">·</span><a href="llms.txt">AI 索引 llms.txt</a></span>
-    </div>
-  </footer>
+  <footer class="foot" id="foot"></footer>
 
-  <nav class="tabbar" aria-label="主视图（移动端）">
-    <button type="button" class="tab" data-nav="desk"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10"/></svg><span>案头</span></button>
-    <button type="button" class="tab" data-nav="passes"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 6.5v11" stroke-dasharray="1.6 2"/></svg><span>登机牌</span></button>
-    <button type="button" class="tab" data-nav="factors"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5a8 8 0 1 1 16 0"/><path d="M12 16.5l4-5"/><circle cx="12" cy="16.5" r="1.2"/></svg><span>晴雨</span></button>
-    <button type="button" class="tab" data-nav="scale"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="14.5" r="4.5"/><circle cx="16.5" cy="8.5" r="3"/><circle cx="17.5" cy="17" r="1.8"/></svg><span>规模</span></button>
-    <button type="button" class="tab" data-nav="brands"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><rect x="6.5" y="9" width="4" height="3.2" rx=".6"/><path d="M6.5 15.5h7"/></svg><span>房卡</span></button>
-  </nav>
-
-  <!-- Folio 深度研报阅读台 -->
-  <div class="scrim" id="folio-scrim" hidden></div>
-  <aside class="folio" id="folio" role="dialog" aria-modal="true" aria-labelledby="folio-title" hidden>
-    <div class="folio-grip" aria-hidden="true"></div>
-    <div class="folio-bar" id="folio-bar"></div>
-    <div class="folio-body" id="folio-body"></div>
-  </aside>
-
-  <!-- 剪报收藏本 -->
-  <div class="scrim" id="clips-scrim" hidden></div>
-  <aside class="clips" id="clips" role="dialog" aria-modal="true" aria-labelledby="clips-title" hidden>
-    <div class="clips-head">
-      <div><p class="eyebrow">MY CLIPPINGS</p><h2 id="clips-title">剪报收藏本</h2></div>
-      <button type="button" class="icon-btn" data-close-clips aria-label="关闭剪报收藏本">
-        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div class="clips-body" id="clips-body"></div>
-    <div class="clips-foot" id="clips-foot"></div>
-  </aside>
-
-  <!-- ⌘K 全局速搜 -->
-  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="全局速搜" hidden>
-    <div class="cmdk-panel">
-      <div class="cmdk-input-row">
-        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
-        <input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜报道、签约、业主、集团、品牌或城市，如 锦江 / 维也纳 / Sun Group / 深圳 / 越南" aria-label="搜索关键词" aria-controls="cmdk-list" aria-autocomplete="list">
-        <kbd class="kbd">ESC</kbd>
+  <!-- 全屏沉浸式深度研报层 -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
+    <div class="rd-bar">
+      <button class="rd-back" id="rd-back" type="button">← 返回</button>
+      <div class="rd-crumbs" id="rd-crumbs"></div>
+      <div class="rd-actions">
+        <button class="rd-copy" id="rd-copy" type="button" hidden>复制简报</button>
+        <span class="rd-kbd">ESC</span>
       </div>
-      <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="搜索结果"></div>
-      <div class="cmdk-foot"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> 选择</span><span><kbd class="kbd">Enter</kbd> 打开</span><span><kbd class="kbd">ESC</kbd> 关闭</span></div>
+      <div class="rd-progress"><i id="rd-progress"></i></div>
+    </div>
+    <div class="rd-scroll" id="rd-scroll">
+      <article class="rd-body" id="rd-body"></article>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>
+    <p class="noscript">旅界雷达需要启用 JavaScript 以加载地图与今日情报。</p>
+  </noscript>
 
-  <script src="vendor/d3.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

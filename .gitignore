@@ -6,3 +6,4 @@ pipeline/.cache/
 .env
 .DS_Store
 *.egg-info/
+web/prototypes-*/
