@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>旅界雷达 · 东南亚与全球酒店行业每日情报</title>
+  <meta name="description" content="面向酒店行业从业者的东南亚与全球酒店每日情报地图：签约雷达、中国酒管出海、经营要素、头部集团规模与品牌矩阵。">
+  <meta name="theme-color" content="#F6F8FA">
+  <link rel="alternate" type="application/rss+xml" title="旅界雷达 RSS" href="feed.xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('hradar-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#09111A');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" id="brand-home" aria-label="旅界雷达 首页">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.55"/>
+          <path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M12 12L17.4 7.6" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark">旅界雷达</span>
+      </a>
+
+      <nav class="view-nav" id="view-nav" aria-label="主导航">
+        <div class="segmented-nav" role="tablist">
+          <button class="nav-tab is-active" role="tab" aria-selected="true" data-view="overview" type="button">今日速览</button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-view="signings" type="button">签约雷达</button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-view="factors" type="button">经营要素</button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-view="scale" type="button">头部规模</button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-view="brands" type="button">品牌矩阵</button>
+        </div>
+      </nav>
+
+      <div class="topbar-actions">
+        <label class="sr-only" for="edition-select">选择版次日期</label>
+        <select class="edition-select" id="edition-select" title="切换历史版次"></select>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换浅色或深色主题" title="切换主题">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <section id="view-overview" class="view-panel is-active" data-view-panel="overview" aria-label="今日速览">
+      <div class="atlas-workspace">
+        <div class="map-stage" id="map-stage">
+          <canvas id="atlas-canvas" aria-label="亚洲与东南亚酒店动态交互地图"></canvas>
+
+          <div class="map-overlay map-overlay-tl">
+            <div class="glass-segment" id="map-lens" role="group" aria-label="地图图层">
+              <button class="seg-btn is-active" type="button" data-lens="all">全部动态</button>
+              <button class="seg-btn" type="button" data-lens="signing">签约雷达</button>
+              <button class="seg-btn" type="button" data-lens="outbound">出海航线</button>
+              <button class="seg-btn" type="button" data-lens="operating">经营热度</button>
+            </div>
+          </div>
+
+          <div class="map-overlay map-overlay-tr" id="map-filter-banner" hidden>
+            <div class="glass-filter-bar">
+              <span id="map-filter-text"></span>
+              <button class="text-action-btn" id="map-filter-clear" type="button">清除</button>
+            </div>
+          </div>
+
+          <div class="map-overlay map-overlay-bl">
+            <div class="glass-segment" id="map-regions" role="group" aria-label="区域视角">
+              <button class="seg-btn is-active" type="button" data-region="sea">东南亚核心</button>
+              <button class="seg-btn" type="button" data-region="corridor">出海走廊</button>
+              <button class="seg-btn" type="button" data-region="apac">大亚太</button>
+            </div>
+          </div>
+
+          <div class="map-overlay map-overlay-br">
+            <div class="glass-zoom" role="group" aria-label="地图缩放">
+              <button class="zoom-btn" id="map-zoom-in" type="button" aria-label="放大" title="放大">+</button>
+              <button class="zoom-btn" id="map-zoom-out" type="button" aria-label="缩小" title="缩小">−</button>
+              <button class="zoom-btn zoom-reset" id="map-zoom-reset" type="button" aria-label="重置视角" title="重置视角">重置</button>
+            </div>
+          </div>
+
+          <div class="map-tooltip" id="map-tooltip" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <aside class="briefing-rail" id="briefing-rail" aria-label="今日情报简报">
+          <div class="rail-header" id="rail-header"></div>
+          <div class="rail-list" id="rail-list"></div>
+        </aside>
+      </div>
+
+      <section class="editorial-band" id="outbound-insights-band" aria-label="今日出海启示">
+        <div class="band-inner" id="outbound-insights-container"></div>
+      </section>
+    </section>
+
+    <section id="view-signings" class="view-panel" data-view-panel="signings" aria-label="签约雷达" hidden></section>
+    <section id="view-factors" class="view-panel" data-view-panel="factors" aria-label="经营要素" hidden></section>
+    <section id="view-scale" class="view-panel" data-view-panel="scale" aria-label="头部规模" hidden></section>
+    <section id="view-brands" class="view-panel" data-view-panel="brands" aria-label="品牌矩阵" hidden></section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <span class="footer-brand">旅界雷达</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="footer-health">信源监测加载中</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="footer-updated">每日更新</span>
+      </div>
+      <div class="footer-links">
+        <a href="feed.xml" target="_blank" rel="noopener">RSS 订阅</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="llms.txt" target="_blank" rel="noopener">AI 索引 (llms.txt)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-handle" aria-hidden="true"></div>
+    <div class="drawer-top">
+      <div class="drawer-meta" id="drawer-meta"></div>
+      <button class="icon-btn drawer-close" id="drawer-close" type="button" aria-label="关闭详情">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <script src="vendor/d3.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

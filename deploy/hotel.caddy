@@ -1,0 +1,50 @@
+# 旅界雷达 — 静态站，公开访问
+# 安装：cp 到 /etc/caddy/hotel.caddy，主 Caddyfile 里 `import /etc/caddy/hotel.caddy`，然后 caddy validate + reload
+
+hotel.acity.me {
+    root * /var/www/hotel-radar
+    encode zstd gzip
+    file_server {
+        precompressed zstd br gzip
+    }
+
+    header {
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    @healthz path /healthz
+    handle @healthz {
+        respond "ok" 200
+    }
+
+    # 指纹静态资源与本地 vendor/字体：长缓存
+    @immutable path /assets/*
+    header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+    @static_libs path /vendor/* /fonts/*
+    header @static_libs Cache-Control "public, max-age=604800, stale-while-revalidate=2592000"
+
+    # 历史版次生成后不变，允许长缓存
+    @editions path /data/editions/*
+    header @editions Cache-Control "public, max-age=31536000, immutable"
+
+    # 地理底图是慢变量，短长结合
+    @countries path /data/countries.json
+    header @countries Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+
+    # 每日可变数据、RSS 与 AI 索引：no-cache，保留 ETag/304 校验
+    @mutable_data path /data/latest.json /data/index.json /data/signings.json /data/catalog.json
+    header @mutable_data Cache-Control "no-cache"
+
+    @feeds path /feed.xml /llms.txt
+    header @feeds Cache-Control "no-cache"
+
+    @entry path / /index.html
+    header @entry Cache-Control "no-cache"
+
+    # 未指纹化但可变的其它数据文件：短缓存兜底
+    @other_data path /data/*.json
+    header @other_data Cache-Control "public, max-age=300, stale-while-revalidate=3600"
+}

@@ -1,0 +1,213 @@
+"""旅界雷达命令行：`python -m hradar run` / `python -m hradar check`。"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+import traceback
+from pathlib import Path
+from typing import Any, Mapping
+
+from . import config
+
+
+def _log(msg: str) -> None:
+    print(msg, file=sys.stderr, flush=True)
+
+
+def _status(name: str, started: float) -> None:
+    _log(f"  ✓ {name}（{time.perf_counter() - started:.1f}s）")
+
+
+def _load_json(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError) as exc:
+        _log(f"  ! 读取 {path} 失败：{exc}")
+        return {}
+
+
+def _issue_level(issue: Any) -> str:
+    if isinstance(issue, Mapping):
+        return str(issue.get("severity") or issue.get("level") or issue.get("kind") or "warning").lower()
+    return "warning"
+
+
+def _issue_text(issue: Any) -> str:
+    if isinstance(issue, Mapping):
+        code = issue.get("code") or issue.get("rule") or issue.get("id") or ""
+        message = issue.get("message") or issue.get("detail") or issue.get("msg") or str(issue)
+        path = issue.get("path") or issue.get("field") or ""
+        return f"[{code}] {path} {message}".strip()
+    return str(issue)
+
+
+def _print_issues(issues: Any, limit: int = 40) -> int:
+    rows = issues if isinstance(issues, (list, tuple)) else []
+    counts: dict[str, int] = {}
+    for issue in rows:
+        counts[_issue_level(issue)] = counts.get(_issue_level(issue), 0) + 1
+    for issue in rows[:limit]:
+        _log(f"  - {_issue_level(issue)}: {_issue_text(issue)}")
+    if len(rows) > limit:
+        _log(f"  … 另有 {len(rows) - limit} 条问题未展开")
+    if counts:
+        _log("  校验问题统计：" + "，".join(f"{level} {count}" for level, count in sorted(counts.items())))
+    errors = sum(count for level, count in counts.items() if level in ("error", "fatal", "critical"))
+    return errors
+
+
+def _make_llm(args: argparse.Namespace) -> Any:
+    from .llm import LLMClient
+
+    if getattr(args, "no_llm", False):
+        _log("  ⚠ --no-llm：全部使用确定性规则，不消耗 token")
+        return LLMClient(dry_run=True, cache=False)
+    client = LLMClient()
+    if client.offline:
+        _log("  ⚠ 未检测到 API key，自动进入确定性离线回退（可加 --offline-fallback 明确此意图）")
+    return client
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    from .catalog import build_catalog
+    from .cluster import build_clusters
+    from .edition import load_previous_edition, publish_edition
+    from .fetch import fetch_all_sources
+    from .industry import load_sources, load_taxonomy
+    from .macro import fetch_macro
+    from .pipeline_stages.score import score_clusters
+    from .pipeline_stages.synthesize import synthesize_edition
+    from .pipeline_stages.write import write_stories
+    from .validation.gate import validate_and_repair
+
+    started = time.perf_counter()
+    edition_date = config.edition_date_today()
+    out_dir = Path(args.out)
+    _log(f"旅界雷达 {edition_date} 开始（窗口 {args.hours}h）")
+
+    step = time.perf_counter()
+    sources = load_sources()
+    taxonomy = load_taxonomy()
+    _log(f"  → 已加载 {len(sources) if hasattr(sources, '__len__') else '?'} 个来源与行业底库")
+    _status("配置加载", step)
+
+    step = time.perf_counter()
+    items, health = fetch_all_sources(sources=sources, window_hours=int(args.hours))
+    _status(f"抓取 {len(items)} 条", step)
+
+    step = time.perf_counter()
+    clusters, memory = build_clusters(
+        items, taxonomy=taxonomy, edition_date=edition_date, health=health,
+        state_dir=args.state_dir,
+    )
+    _status(f"聚成 {len(clusters)} 个故事簇（事件库 {memory.get('events_total', 0)} 条）", step)
+
+    llm = _make_llm(args)
+
+    step = time.perf_counter()
+    scored = score_clusters(clusters, llm=llm, taxonomy=taxonomy, edition_date=edition_date)
+    _status(f"打分选出 {len(scored)} 条候选", step)
+
+    step = time.perf_counter()
+    stories, signings = write_stories(
+        scored, llm=llm, taxonomy=taxonomy, edition_date=edition_date, now_iso=config.utc_now_iso()
+    )
+    _status(f"成稿 {len(stories)} 张故事卡，签约 {len(signings)} 条", step)
+
+    step = time.perf_counter()
+    macro = fetch_macro()
+    _status("宏观与汇率", step)
+
+    step = time.perf_counter()
+    edition = synthesize_edition(
+        stories, signings, llm=llm, taxonomy=taxonomy, edition_date=edition_date,
+        generated_at=config.utc_now_iso(), source_health=health, window_hours=int(args.hours), macro=macro,
+    )
+    _status("合成版次", step)
+
+    step = time.perf_counter()
+    edition, issues = validate_and_repair(edition, raw_evidence_pool=items, taxonomy=taxonomy)
+    _status("契约校验与防幻觉闸门", step)
+    if issues:
+        _print_issues(issues)
+    else:
+        _log("  校验通过，无问题")
+
+    step = time.perf_counter()
+    catalog = build_catalog()
+    previous = load_previous_edition(out_dir)
+    result = publish_edition(out_dir, edition, catalog, prev_state=previous)
+    _status(f"发布到 {out_dir}", step)
+
+    stats = getattr(llm, "stats", {})
+    _log(
+        "完成："
+        f"stories={len(stories)} signings={len(signings)} "
+        f"llm calls={stats.get('calls', 0)} cache={stats.get('cache_hits', 0)} "
+        f"offline={stats.get('offline', 0)} failures={stats.get('failures', 0)} "
+        f"总耗时 {time.perf_counter() - started:.1f}s"
+    )
+    if isinstance(result, Mapping) and result:
+        _log(f"发布结果：{json.dumps(result, ensure_ascii=False, default=str)[:500]}")
+    return 0
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    from .industry import load_taxonomy
+    from .validation.gate import validate_and_repair, validate_catalog
+
+    data_dir = Path(args.data)
+    latest = _load_json(data_dir / "latest.json")
+    catalog = _load_json(data_dir / "catalog.json")
+    if not latest:
+        _log(f"✗ {data_dir / 'latest.json'} 不存在或不是 JSON 对象")
+        return 1
+    taxonomy = load_taxonomy()
+    _, issues = validate_and_repair(latest, raw_evidence_pool=None, taxonomy=taxonomy)
+    issues = list(issues or []) + list(validate_catalog(catalog) or [])
+    errors = _print_issues(issues)
+    if errors:
+        _log(f"✗ 校验未通过：{errors} 个错误")
+        return 1
+    _log(f"✓ 校验通过：{data_dir}（stories={len(latest.get('stories') or [])}）")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="python -m hradar", description="旅界雷达每日情报流水线")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    run = sub.add_parser("run", help="跑一轮完整流水线并发布静态数据")
+    run.add_argument("--out", default=str(config.REPO_DIR / "web" / "data"), help="输出目录")
+    run.add_argument("--hours", type=int, default=int(config.NEWS_HOURS), help="新闻窗口小时数")
+    run.add_argument("--no-llm", action="store_true", help="完全不用 LLM，走确定性规则")
+    run.add_argument("--offline-fallback", action="store_true",
+                     help="无 API key 时明确使用确定性回退（用于冒烟测试，不消耗 token）")
+    run.add_argument("--state-dir", default=None, help="14 天事件记忆目录，默认 state/")
+    run.set_defaults(func=cmd_run)
+
+    check = sub.add_parser("check", help="校验已有 latest.json 与 catalog.json")
+    check.add_argument("--data", default=str(config.REPO_DIR / "web" / "data"), help="数据目录")
+    check.set_defaults(func=cmd_check)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return int(args.func(args))
+    except KeyboardInterrupt:
+        _log("已中断")
+        return 130
+    except Exception:
+        _log("流水线异常：")
+        traceback.print_exc()
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

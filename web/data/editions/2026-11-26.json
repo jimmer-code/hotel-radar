@@ -8,9 +8,9 @@
     "overview": "今日监测到东南亚酒店市场多起标志性多品牌签约与轻资产落地，越南富国岛、泰国普吉与马来西亚吉隆坡成为核心增量节点。同时，泰铢走弱叠加中泰免签延续支撑赴泰旅游性价比，但印尼与泰国部分核心度假区建筑及人力成本上行，推动集团普遍提高翻牌转换占比。",
     "metrics": {
       "stories_count": 10,
-      "sea_stories_count": 8,
+      "sea_stories_count": 10,
       "new_signings_count": 6,
-      "operating_signals_count": 4,
+      "operating_signals_count": 3,
       "sources_ok": 14,
       "sources_total": 16
     }
@@ -34,14 +34,22 @@
       "country_zh": "越南",
       "city": "富国岛",
       "lat": 10.2899,
-      "lng": 103.9840,
+      "lng": 103.984,
       "origin_iso": "USA",
       "origin_city": "美国总部",
       "origin_lat": 38.9072,
       "origin_lng": -77.0369,
-      "groups": ["hilton"],
-      "group_names": ["希尔顿"],
-      "brands": ["Signia by Hilton", "Canopy by Hilton", "Tapestry Collection"],
+      "groups": [
+        "hilton"
+      ],
+      "group_names": [
+        "希尔顿"
+      ],
+      "brands": [
+        "Signia by Hilton",
+        "Canopy by Hilton",
+        "Tapestry Collection"
+      ],
       "tier": "upper_upscale",
       "published_at": "2026-11-25T14:20:00Z",
       "first_seen_date": "2026-11-26",
@@ -78,15 +86,23 @@
       "country_iso": "MYS",
       "country_zh": "马来西亚",
       "city": "吉隆坡",
-      "lat": 3.1390,
+      "lat": 3.139,
       "lng": 101.6869,
       "origin_iso": "CHN",
       "origin_city": "上海",
       "origin_lat": 31.2304,
       "origin_lng": 121.4737,
-      "groups": ["jinjiang"],
-      "group_names": ["锦江国际"],
-      "brands": ["锦江都城", "麗枫酒店", "7天酒店"],
+      "groups": [
+        "jinjiang"
+      ],
+      "group_names": [
+        "锦江国际"
+      ],
+      "brands": [
+        "锦江都城",
+        "麗枫酒店",
+        "7天酒店"
+      ],
       "tier": "midscale",
       "published_at": "2026-11-25T11:00:00Z",
       "first_seen_date": "2026-11-24",
@@ -129,9 +145,18 @@
       "origin_city": "巴黎",
       "origin_lat": 48.8566,
       "origin_lng": 2.3522,
-      "groups": ["accor"],
-      "group_names": ["雅高集团"],
-      "brands": ["Novotel", "Mercure", "TRIBE", "greet"],
+      "groups": [
+        "accor"
+      ],
+      "group_names": [
+        "雅高集团"
+      ],
+      "brands": [
+        "Novotel",
+        "Mercure",
+        "TRIBE",
+        "greet"
+      ],
       "tier": "midscale",
       "published_at": "2026-11-25T09:15:00Z",
       "first_seen_date": "2026-11-26",
@@ -174,9 +199,15 @@
       "origin_city": "曼谷",
       "origin_lat": 13.7563,
       "origin_lng": 100.5018,
-      "groups": ["minor"],
-      "group_names": ["美诺酒店"],
-      "brands": ["Avani"],
+      "groups": [
+        "minor"
+      ],
+      "group_names": [
+        "美诺酒店"
+      ],
+      "brands": [
+        "Avani"
+      ],
       "tier": "upscale",
       "published_at": "2026-11-25T08:40:00Z",
       "first_seen_date": "2026-11-26",
@@ -219,9 +250,17 @@
       "origin_city": "伦敦",
       "origin_lat": 51.5072,
       "origin_lng": -0.1276,
-      "groups": ["ihg"],
-      "group_names": ["洲际酒店"],
-      "brands": ["Holiday Inn Express", "voco", "Ruby"],
+      "groups": [
+        "ihg"
+      ],
+      "group_names": [
+        "洲际酒店"
+      ],
+      "brands": [
+        "Holiday Inn Express",
+        "voco",
+        "Ruby"
+      ],
       "tier": "upscale",
       "published_at": "2026-11-25T06:30:00Z",
       "first_seen_date": "2026-11-26",
@@ -309,9 +348,18 @@
       "origin_city": "上海",
       "origin_lat": 31.2304,
       "origin_lng": 121.4737,
-      "groups": ["hworld"],
-      "group_names": ["华住集团"],
-      "brands": ["全季", "桔子水晶", "城际酒店", "施柏阁"],
+      "groups": [
+        "hworld"
+      ],
+      "group_names": [
+        "华住集团"
+      ],
+      "brands": [
+        "全季",
+        "桔子水晶",
+        "城际酒店",
+        "施柏阁"
+      ],
       "tier": "midscale",
       "published_at": "2026-11-25T04:00:00Z",
       "first_seen_date": "2026-11-26",
@@ -399,9 +447,17 @@
       "origin_city": "美国总部",
       "origin_lat": 38.9072,
       "origin_lng": -77.0369,
-      "groups": ["marriott"],
-      "group_names": ["万豪国际"],
-      "brands": ["Courtyard", "Fairfield", "Element"],
+      "groups": [
+        "marriott"
+      ],
+      "group_names": [
+        "万豪国际"
+      ],
+      "brands": [
+        "Courtyard",
+        "Fairfield",
+        "Element"
+      ],
       "tier": "upscale",
       "published_at": "2026-11-24T22:15:00Z",
       "first_seen_date": "2026-11-26",
@@ -486,7 +542,7 @@
       "country_zh": "越南",
       "city": "富国岛",
       "lat": 10.2899,
-      "lng": 103.9840,
+      "lng": 103.984,
       "origin_iso": "USA",
       "origin_lat": 38.9072,
       "origin_lng": -77.0369,
@@ -516,7 +572,7 @@
       "country_iso": "MYS",
       "country_zh": "马来西亚",
       "city": "吉隆坡及东南亚多城",
-      "lat": 3.1390,
+      "lat": 3.139,
       "lng": 101.6869,
       "origin_iso": "CHN",
       "origin_lat": 31.2304,
@@ -664,7 +720,9 @@
         "signal": "positive",
         "signal_label": "偏利好",
         "summary": "中泰、中马、中新免签常态化叠加年末旺季，核心旅游城市入境客流保持韧性。",
-        "story_ids": ["st-20261126-06"]
+        "story_ids": [
+          "st-20261126-06"
+        ]
       },
       {
         "key": "aviation",
@@ -672,7 +730,9 @@
         "signal": "positive",
         "signal_label": "温和回升",
         "summary": "冬春航季中国二线城市直飞东南亚航线继续加密，带动商旅与自由行客源恢复。",
-        "story_ids": ["st-20261126-06"]
+        "story_ids": [
+          "st-20261126-06"
+        ]
       },
       {
         "key": "revpar_pricing",
@@ -680,7 +740,10 @@
         "signal": "mixed",
         "signal_label": "高位分化",
         "summary": "新加坡与头部海岛度假村 ADR 维持高位，中端城市商务市场竞争趋于白热化。",
-        "story_ids": ["st-20261126-04", "st-20261126-10"]
+        "story_ids": [
+          "st-20261126-04",
+          "st-20261126-10"
+        ]
       },
       {
         "key": "cost_fx",
@@ -688,7 +751,10 @@
         "signal": "negative",
         "signal_label": "成本承压",
         "summary": "新建建材装修与融资成本居高不下，倒逼国际与区域集团将三至四成新签转向存量翻牌。",
-        "story_ids": ["st-20261126-08", "st-20261126-05"]
+        "story_ids": [
+          "st-20261126-08",
+          "st-20261126-05"
+        ]
       },
       {
         "key": "policy_labor",
@@ -696,7 +762,10 @@
         "signal": "negative",
         "signal_label": "用工偏紧",
         "summary": "核心旅游区熟练服务人员短缺与薪资上行，叠加跨国牌照合规门槛，考验本土团队沉淀。",
-        "story_ids": ["st-20261126-08", "st-20261126-02"]
+        "story_ids": [
+          "st-20261126-08",
+          "st-20261126-02"
+        ]
       },
       {
         "key": "channel_tech",
@@ -704,22 +773,96 @@
         "signal": "mixed",
         "signal_label": "渠道博弈",
         "summary": "Agoda/Booking 佣金压力促使酒店加码动态收益管理（RMS）、官网直订与 AI 客服提效。",
-        "story_ids": ["st-20261126-10", "st-20261126-07"]
+        "story_ids": [
+          "st-20261126-10",
+          "st-20261126-07"
+        ]
       }
     ],
     "macro": {
-      "asof": "2026-11-26T00:00:00Z",
+      "asof": "2026-11-26T10:12:53Z",
       "fx_base": "CNY",
       "fx": [
-        { "code": "THB", "name": "泰铢", "country_iso": "THA", "country_zh": "泰国", "usd_rate": 34.45, "cny_to_local": 4.76, "change_7d_pct": -0.58, "note": "泰铢温和走弱，赴泰性价比抬升" },
-        { "code": "SGD", "name": "新加坡元", "country_iso": "SGP", "country_zh": "新加坡", "usd_rate": 1.34, "cny_to_local": 0.185, "change_7d_pct": 0.21, "note": "新元偏强，新加坡高 ADR 含金量稳固" },
-        { "code": "MYR", "name": "马来西亚林吉特", "country_iso": "MYS", "country_zh": "马来西亚", "usd_rate": 4.44, "cny_to_local": 0.613, "change_7d_pct": 0.35, "note": "汇率平稳，利好大马商旅与投资测算" },
-        { "code": "IDR", "name": "印尼盾", "country_iso": "IDN", "country_zh": "印尼", "usd_rate": 15890.0, "cny_to_local": 2195.0, "change_7d_pct": -0.42, "note": "印尼盾小幅承压，需关注美元贷业主偿付" },
-        { "code": "VND", "name": "越南盾", "country_iso": "VNM", "country_zh": "越南", "usd_rate": 25410.0, "cny_to_local": 3510.0, "change_7d_pct": -0.19, "note": "汇率波动温和，外资开发节奏稳定" },
-        { "code": "PHP", "name": "菲律宾比索", "country_iso": "PHL", "country_zh": "菲律宾", "usd_rate": 58.65, "cny_to_local": 8.10, "change_7d_pct": -0.31, "note": "比索偏弱，本土消费与商旅平稳" }
+        {
+          "code": "THB",
+          "name": "泰铢",
+          "country_iso": "THA",
+          "country_zh": "泰国",
+          "usd_rate": 34.13,
+          "cny_to_local": 5.1126,
+          "change_7d_pct": -0.66,
+          "note": "泰铢近7日对美元走弱0.66%，中国客源换汇成本小幅下降"
+        },
+        {
+          "code": "SGD",
+          "name": "新加坡元",
+          "country_iso": "SGP",
+          "country_zh": "新加坡",
+          "usd_rate": 1.2921,
+          "cny_to_local": 0.1936,
+          "change_7d_pct": -0.19,
+          "note": "新加坡元近7日对美元基本持平"
+        },
+        {
+          "code": "MYR",
+          "name": "林吉特",
+          "country_iso": "MYS",
+          "country_zh": "马来西亚",
+          "usd_rate": 4.1195,
+          "cny_to_local": 0.6171,
+          "change_7d_pct": -0.17,
+          "note": "林吉特近7日对美元基本持平"
+        },
+        {
+          "code": "IDR",
+          "name": "印尼盾",
+          "country_iso": "IDN",
+          "country_zh": "印度尼西亚",
+          "usd_rate": 18341.0,
+          "cny_to_local": 2747.43,
+          "change_7d_pct": -0.44,
+          "note": "印尼盾近7日对美元走弱0.44%，中国客源换汇成本小幅下降"
+        },
+        {
+          "code": "VND",
+          "name": "越南盾",
+          "country_iso": "VNM",
+          "country_zh": "越南",
+          "usd_rate": 25765.94,
+          "cny_to_local": 3859.66,
+          "change_7d_pct": -0.13,
+          "note": "越南盾近7日对美元基本持平"
+        },
+        {
+          "code": "PHP",
+          "name": "菲律宾比索",
+          "country_iso": "PHL",
+          "country_zh": "菲律宾",
+          "usd_rate": 63.61,
+          "cny_to_local": 9.5286,
+          "change_7d_pct": 0.13,
+          "note": "菲律宾比索近7日对美元基本持平"
+        },
+        {
+          "code": "CNY",
+          "name": "人民币",
+          "country_iso": "CHN",
+          "country_zh": "中国",
+          "usd_rate": 6.6757,
+          "cny_to_local": 1.0,
+          "change_7d_pct": -0.13,
+          "note": "人民币计价基准货币"
+        }
       ],
       "commodities": [
-        { "code": "BRENT", "name": "布伦特原油", "price": 73.2, "unit": "美元/桶", "change_pct": -0.8, "note": "航油压力缓解，利好区域机票运价" }
+        {
+          "code": "BRENT",
+          "name": "布伦特原油",
+          "price": 91.8,
+          "unit": "美元/桶",
+          "change_pct": 0.66,
+          "note": "FRED 现货 2026-11-24 报 91.8 美元/桶，日变动+0.66%，航油成本参考"
+        }
       ]
     }
   },
@@ -730,8 +873,16 @@
       "thesis": "从今天希尔顿、洲际、万豪与锦江的同步动作看，国际巨头因高造价将 30%–40% 新签转向存量翻牌，而锦江借力马来西亚本土合资公司迅速打通多国牌照与物业。中国酒管若自带模块化供应链做轻翻牌，可把改造工期和单房成本压到国际竞品以下。",
       "action_for_china": "优先筛选泰国、马来西亚、印尼核心商圈 80–180 间客房的存量独立物业，推出「中国供应链快装 + 本地合资合规」打包加盟方案。",
       "risk_watch": "警惕脱离本地合伙人单打独斗导致的牌照审批延误、消防标准差异及外籍用工配额限制。",
-      "anchored_story_ids": ["st-20261126-02", "st-20261126-05", "st-20261126-08"],
-      "countries": ["MYS", "IDN", "THA"]
+      "anchored_story_ids": [
+        "st-20261126-02",
+        "st-20261126-05",
+        "st-20261126-08"
+      ],
+      "countries": [
+        "MYS",
+        "IDN",
+        "THA"
+      ]
     },
     {
       "id": "ins-02",
@@ -739,8 +890,16 @@
       "thesis": "越南富国岛等顶级度假资源高度向 Sun Group 等本土财团与希尔顿、雅高等多品牌打包协议集中；新加坡则以高门槛旗舰立牌为主。相比之下，伴随中资制造业外溢的马来西亚、越南工业带与泰国次级节点，在 55–120 美元的标准化中端酒店供给上仍有显著缺口。",
       "action_for_china": "把首站落子优先放在中资产业园聚集区、新加密中国直飞航线城市及华人商旅高频节点，用中国式高坪效中端产品做降维竞争。",
       "risk_watch": "切忌直接照搬国内高密度房价内卷思路，东南亚部分城市季节性明显，需做好淡季企业协议客托底。",
-      "anchored_story_ids": ["st-20261126-01", "st-20261126-04", "st-20261126-06"],
-      "countries": ["VNM", "SGP", "MYS"]
+      "anchored_story_ids": [
+        "st-20261126-01",
+        "st-20261126-04",
+        "st-20261126-06"
+      ],
+      "countries": [
+        "VNM",
+        "SGP",
+        "MYS"
+      ]
     },
     {
       "id": "ins-03",
@@ -748,8 +907,16 @@
       "thesis": "东南亚酒店对 Agoda 与 Booking 的渠道依赖远高于国内，同时熟练服务人力持续偏紧。华住等头部酒管出海的核心竞争力正转向自助入住、集中采购与动态收益管理输出。",
       "action_for_china": "项目开业前即同步搭建 Trip.com + Agoda + Booking + Google Hotel Ads 四端直连，并用数智化前厅系统压缩人房比。",
       "risk_watch": "避免过度依赖中国团队游客源导致淡季或政策波动时入住率骤降，目标应将非中客源比例做到 50% 以上。",
-      "anchored_story_ids": ["st-20261126-07", "st-20261126-09", "st-20261126-10"],
-      "countries": ["SGP", "THA", "IDN"]
+      "anchored_story_ids": [
+        "st-20261126-07",
+        "st-20261126-09",
+        "st-20261126-10"
+      ],
+      "countries": [
+        "SGP",
+        "THA",
+        "IDN"
+      ]
     }
   ],
   "map_highlights": {
@@ -761,7 +928,7 @@
         "from_lng": 121.4737,
         "to_label": "吉隆坡",
         "to_iso": "MYS",
-        "to_lat": 3.1390,
+        "to_lat": 3.139,
         "to_lng": 101.6869,
         "group_camp": "china",
         "label": "锦江轻资产出海",
@@ -808,12 +975,36 @@
       }
     ],
     "country_stats": {
-      "VNM": { "stories": 1, "signings": 1, "heat": 95 },
-      "MYS": { "stories": 1, "signings": 1, "heat": 93 },
-      "IDN": { "stories": 2, "signings": 1, "heat": 88 },
-      "SGP": { "stories": 3, "signings": 1, "heat": 86 },
-      "THA": { "stories": 2, "signings": 1, "heat": 87 },
-      "PHL": { "stories": 1, "signings": 1, "heat": 81 }
+      "VNM": {
+        "stories": 1,
+        "signings": 1,
+        "heat": 95
+      },
+      "MYS": {
+        "stories": 1,
+        "signings": 1,
+        "heat": 93
+      },
+      "IDN": {
+        "stories": 2,
+        "signings": 1,
+        "heat": 88
+      },
+      "SGP": {
+        "stories": 3,
+        "signings": 1,
+        "heat": 86
+      },
+      "THA": {
+        "stories": 2,
+        "signings": 1,
+        "heat": 87
+      },
+      "PHL": {
+        "stories": 1,
+        "signings": 1,
+        "heat": 81
+      }
     }
   },
   "source_health": {

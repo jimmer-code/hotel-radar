@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-26",
+  "notes": "行业实体底库。groups 用于把新闻正确归到集团（防止把丽思卡尔顿错记成希尔顿这类误归属）；cities/countries 只给确定性坐标，不让 LLM 临场编坐标；factors 固定 6 大经营因子；roundup_patterns 用于隔离周报/盘点类汇总稿，避免污染事件聚类。",
+  "groups": [
+    {
+      "id": "marriott",
+      "name_zh": "万豪国际",
+      "name_en": "Marriott International",
+      "camp": "global",
+      "hq_iso": "USA",
+      "aliases": [
+        "marriott", "marriott international", "万豪", "万豪国际", "marriott bonvoy", "bonvoy",
+        "starwood", "喜达屋", "sheraton", "喜来登", "westin", "威斯汀", "le meridien", "le méridien", "艾美",
+        "st. regis", "st regis", "瑞吉", "ritz-carlton", "ritz carlton", "丽思卡尔顿", "丽嘉",
+        "w hotels", "w hotel", "w bangkok", "w bali", "w kuala lumpur", "w singapore", "renaissance hotel", "万丽", "courtyard by marriott", "万怡",
+        "fairfield by marriott", "万枫", "moxy", "autograph collection", "tribute portfolio",
+        "delta hotels", "gaylord", "jw marriott", "jw万豪", "edition hotel"
+      ],
+      "brands": [
+        {"id": "ritz-carlton", "name": "The Ritz-Carlton", "name_zh": "丽思卡尔顿", "tier": "luxury", "aliases": ["ritz-carlton", "ritz carlton", "丽思卡尔顿", "丽嘉"]},
+        {"id": "st-regis", "name": "St. Regis", "name_zh": "瑞吉", "tier": "luxury", "aliases": ["st. regis", "st regis", "瑞吉"]},
+        {"id": "jw-marriott", "name": "JW Marriott", "name_zh": "JW万豪", "tier": "luxury", "aliases": ["jw marriott", "jw万豪"]},
+        {"id": "sheraton", "name": "Sheraton", "name_zh": "喜来登", "tier": "upper_upscale", "aliases": ["sheraton", "喜来登", "喜来登酒店"]},
+        {"id": "westin", "name": "Westin", "name_zh": "威斯汀", "tier": "upper_upscale", "aliases": ["westin", "威斯汀"]},
+        {"id": "courtyard", "name": "Courtyard by Marriott", "name_zh": "万怡", "tier": "upscale", "aliases": ["courtyard by marriott", "courtyard hotel", "万怡"]},
+        {"id": "fairfield", "name": "Fairfield by Marriott", "name_zh": "万枫", "tier": "midscale", "aliases": ["fairfield by marriott", "fairfield inn", "万枫"]},
+        {"id": "moxy", "name": "Moxy Hotels", "name_zh": "Moxy", "tier": "lifestyle", "aliases": ["moxy"]},
+        {"id": "aloft", "name": "Aloft", "name_zh": "雅乐轩", "tier": "lifestyle", "aliases": ["aloft", "雅乐轩"]}
+      ]
+    },
+    {
+      "id": "hilton",
+      "name_zh": "希尔顿集团",
+      "name_en": "Hilton Worldwide",
+      "camp": "global",
+      "hq_iso": "USA",
+      "aliases": [
+        "hilton", "hilton worldwide", "希尔顿", "hilton honors", "hlt",
+        "waldorf astoria", "华尔道夫", "conrad hotels", "conrad", "康莱德", "signia by hilton", "signia",
+        "lxo hotels", "canopy by hilton", "tapestry collection", "curio collection",
+        "doubletree", "希尔顿逸林", "hampton by hilton", "hampton inn", "欢朋",
+        "hilton garden inn", "希尔顿花园", "embassy suites", "home2 suites", "tempo by hilton", "motto by hilton", "spark by hilton"
+      ],
+      "brands": [
+        {"id": "waldorf", "name": "Waldorf Astoria", "name_zh": "华尔道夫", "tier": "luxury", "aliases": ["waldorf astoria", "华尔道夫"]},
+        {"id": "conrad", "name": "Conrad", "name_zh": "康莱德", "tier": "luxury", "aliases": ["conrad hotels", "conrad", "康莱德"]},
+        {"id": "signia", "name": "Signia by Hilton", "name_zh": "Signia by Hilton", "tier": "upper_upscale", "aliases": ["signia by hilton", "signia"]},
+        {"id": "doubletree", "name": "DoubleTree by Hilton", "name_zh": "希尔顿逸林", "tier": "upscale", "aliases": ["doubletree", "希尔顿逸林", "逸林"]},
+        {"id": "hampton", "name": "Hampton by Hilton", "name_zh": "希尔顿欢朋", "tier": "midscale", "aliases": ["hampton by hilton", "hampton inn", "欢朋"]},
+        {"id": "canopy-tapestry", "name": "Canopy / Tapestry Collection", "name_zh": "Canopy / Tapestry", "tier": "lifestyle", "aliases": ["canopy by hilton", "tapestry collection", "curio collection"]}
+      ]
+    },
+    {
+      "id": "ihg",
+      "name_zh": "洲际酒店集团",
+      "name_en": "IHG Hotels & Resorts",
+      "camp": "global",
+      "hq_iso": "GBR",
+      "aliases": [
+        "ihg", "intercontinental hotels group", "洲际酒店集团", "洲际酒店",
+        "intercontinental", "holiday inn", "假日酒店", "holiday inn express", "智选假日",
+        "crowne plaza", "皇冠假日", "voco", "six senses", "六善", "regent hotels", "regent", "丽晶",
+        "kimpton", "hotel indigo", "英迪格", "staybridge suites", "candlewood suites",
+        "avid hotels", "even hotels", "atwell suites", "garner hotels"
+      ],
+      "brands": [
+        {"id": "six-senses", "name": "Six Senses", "name_zh": "六善", "tier": "luxury", "aliases": ["six senses", "六善"]},
+        {"id": "regent", "name": "Regent", "name_zh": "丽晶", "tier": "luxury", "aliases": ["regent hotels", "regent", "丽晶"]},
+        {"id": "intercontinental", "name": "InterContinental", "name_zh": "洲际", "tier": "upper_upscale", "aliases": ["intercontinental", "洲际酒店", "洲际"]},
+        {"id": "voco", "name": "voco Hotels", "name_zh": "voco", "tier": "upscale", "aliases": ["voco"]},
+        {"id": "holiday-inn-exp", "name": "Holiday Inn Express", "name_zh": "智选假日", "tier": "midscale", "aliases": ["holiday inn express", "智选假日", "快捷假日"]},
+        {"id": "indigo", "name": "Hotel Indigo", "name_zh": "英迪格", "tier": "lifestyle", "aliases": ["hotel indigo", "英迪格"]}
+      ]
+    },
+    {
+      "id": "accor",
+      "name_zh": "雅高集团",
+      "name_en": "Accor",
+      "camp": "global",
+      "hq_iso": "FRA",
+      "aliases": [
+        "accor", "accorhotels", "accor hotels", "雅高", "雅高集团",
+        "sofitel", "索菲特", "pullman", "铂尔曼", "novotel", "诺富特", "mercure", "美居",
+        "ibis", "宜必思", "ibis styles", "ibis budget", "fairmont", "费尔蒙", "raffles", "莱佛士",
+        "movenpick", "mövenpick", "瑞享", "swissotel", "swissôtel", "瑞士酒店", "mgallery", "美憬阁",
+        "tribe hotel", "greet hotel", "adagio", "handwritten collection", "ennismore",
+        "hoxton", "the hoxton", "sls hotel", "delano", "mondrian", "jo&joe"
+      ],
+      "brands": [
+        {"id": "raffles", "name": "Raffles", "name_zh": "莱佛士", "tier": "luxury", "aliases": ["raffles", "莱佛士"]},
+        {"id": "fairmont", "name": "Fairmont", "name_zh": "费尔蒙", "tier": "luxury", "aliases": ["fairmont", "费尔蒙"]},
+        {"id": "sofitel-pullman", "name": "Sofitel / Pullman", "name_zh": "索菲特 / 铂尔曼", "tier": "upper_upscale", "aliases": ["sofitel", "索菲特", "pullman", "铂尔曼"]},
+        {"id": "novotel-mercure", "name": "Novotel / Mercure", "name_zh": "诺富特 / 美居", "tier": "midscale", "aliases": ["novotel", "诺富特", "mercure", "美居"]},
+        {"id": "ibis", "name": "ibis / ibis Styles", "name_zh": "宜必思", "tier": "economy", "aliases": ["ibis", "宜必思", "宜必思尚品"]},
+        {"id": "tribe-moxy", "name": "TRIBE / greet", "name_zh": "TRIBE / greet", "tier": "lifestyle", "aliases": ["tribe hotel", "greet hotel"]}
+      ]
+    },
+    {
+      "id": "wyndham",
+      "name_zh": "温德姆酒店集团",
+      "name_en": "Wyndham Hotels & Resorts",
+      "camp": "global",
+      "hq_iso": "USA",
+      "aliases": [
+        "wyndham", "wyndham hotels", "温德姆", "温德姆酒店", "ramada", "华美达", "华美达广场",
+        "days inn", "戴斯", "super 8", "速8", "la quinta", "trademark collection", "wingate",
+        "baymont", "microtel", "howard johnson", "豪生", "tryp by wyndham", "dolce hotels",
+        "wyndham garden", "hawthorn suites", "wyndham grand", "温德姆至尊"
+      ],
+      "brands": [
+        {"id": "wyndham-grand", "name": "Wyndham Grand", "name_zh": "温德姆至尊", "tier": "upper_upscale", "aliases": ["wyndham grand", "温德姆至尊"]},
+        {"id": "ramada", "name": "Ramada", "name_zh": "华美达", "tier": "midscale", "aliases": ["ramada", "华美达"]},
+        {"id": "days-inn", "name": "Days Inn", "name_zh": "戴斯", "tier": "economy", "aliases": ["days inn", "戴斯"]},
+        {"id": "super-8", "name": "Super 8", "name_zh": "速8", "tier": "economy", "aliases": ["super 8", "super8", "速8"]}
+      ]
+    },
+    {
+      "id": "hyatt",
+      "name_zh": "凯悦酒店集团",
+      "name_en": "Hyatt Hotels",
+      "camp": "global",
+      "hq_iso": "USA",
+      "aliases": [
+        "hyatt", "hyatt hotels", "凯悦", "凯悦集团", "park hyatt", "柏悦", "grand hyatt", "君悦",
+        "hyatt regency", "凯悦嘉轩", "hyatt place", "hyatt house", "andaz", "安达仕",
+        "alila", "阿丽拉", "thompson hotels", "thompson", "dream hotel", "hyatt centric",
+        "caption by hyatt", "miraval", "standard international", "the standard hotel", "impression by hyatt"
+      ],
+      "brands": [
+        {"id": "park-hyatt", "name": "Park Hyatt", "name_zh": "柏悦", "tier": "luxury", "aliases": ["park hyatt", "柏悦"]},
+        {"id": "grand-hyatt", "name": "Grand Hyatt", "name_zh": "君悦", "tier": "upper_upscale", "aliases": ["grand hyatt", "君悦"]},
+        {"id": "alila", "name": "Alila", "name_zh": "阿丽拉", "tier": "lifestyle", "aliases": ["alila", "阿丽拉"]},
+        {"id": "standard-alila", "name": "The Standard / Alila", "name_zh": "The Standard / Alila", "tier": "lifestyle", "aliases": ["the standard hotel", "standard international", "standard bangkok"]}
+      ]
+    },
+    {
+      "id": "minor",
+      "name_zh": "美诺酒店集团",
+      "name_en": "Minor Hotels",
+      "camp": "sea_local",
+      "hq_iso": "THA",
+      "aliases": [
+        "minor hotels", "minor international", "美诺", "美诺酒店", "美诺国际",
+        "anantara", "安纳塔拉", "avani", "安凡尼", "tivoli hotels", "tivoli", "nh hotel group", "nh hotels", "nh hotel",
+        "nh collection", "nhow", "elewana", "oaks hotels", "cora hotels", "八番"
+      ],
+      "brands": [
+        {"id": "anantara", "name": "Anantara", "name_zh": "安纳塔拉", "tier": "luxury", "aliases": ["anantara", "安纳塔拉"]},
+        {"id": "avani", "name": "Avani Hotels & Resorts", "name_zh": "安凡尼", "tier": "upscale", "aliases": ["avani", "安凡尼"]},
+        {"id": "tivoli", "name": "Tivoli", "name_zh": "Tivoli", "tier": "upper_upscale", "aliases": ["tivoli hotels", "tivoli"]},
+        {"id": "nh-hotels", "name": "NH Hotels", "name_zh": "NH 酒店", "tier": "upscale", "aliases": ["nh hotels", "nh hotel", "nh collection"]}
+      ]
+    },
+    {
+      "id": "archipelago",
+      "name_zh": "群岛酒店集团",
+      "name_en": "Archipelago International",
+      "camp": "sea_local",
+      "hq_iso": "IDN",
+      "aliases": [
+        "archipelago international", "archipelago hotels", "群岛酒店集团", "群岛酒店",
+        "aston hotel", "aston hotels", "aston priority", "favehotel", "fave hotel", "neo hotel",
+        "harper hotel", "kamuela", "alana hotel", "the alana", "quest hotel", "santika",
+        "grand aston", "hotel aston"
+      ],
+      "brands": [
+        {"id": "aston", "name": "Aston", "name_zh": "Aston", "tier": "midscale", "aliases": ["aston hotel", "aston hotels", "aston priority", "grand aston", "阿斯顿"]},
+        {"id": "favehotel", "name": "favehotel", "name_zh": "favehotel", "tier": "economy", "aliases": ["favehotel", "fave hotel"]},
+        {"id": "harper", "name": "Harper", "name_zh": "Harper", "tier": "upscale", "aliases": ["harper hotel"]}
+      ]
+    },
+    {
+      "id": "ascott",
+      "name_zh": "雅诗阁",
+      "name_en": "The Ascott Limited",
+      "camp": "sea_local",
+      "hq_iso": "SGP",
+      "aliases": [
+        "ascott", "the ascott limited", "雅诗阁", "capitalland", "capitaLand", "凯德",
+        "citadines", "馨乐庭", "somerset apartments", "somerset hotel", "somerset", "盛捷",
+        "lyf", "lyf one-north", "oakwood", "奥克伍德", "quest serviced apartments", "the crest collection"
+      ],
+      "brands": [
+        {"id": "ascott-citadines", "name": "Ascott / Citadines / lyf", "name_zh": "雅诗阁 / 馨乐庭 / lyf", "tier": "serviced_apt", "aliases": ["ascott", "雅诗阁", "citadines", "馨乐庭", "lyf"]},
+        {"id": "oakwood-somerset", "name": "Oakwood / Somerset", "name_zh": "奥克伍德 / 盛捷", "tier": "serviced_apt", "aliases": ["oakwood", "奥克伍德", "somerset apartments", "somerset hotel", "盛捷"]}
+      ]
+    },
+    {
+      "id": "dusit",
+      "name_zh": "都喜国际",
+      "name_en": "Dusit International",
+      "camp": "sea_local",
+      "hq_iso": "THA",
+      "aliases": [
+        "dusit", "dusit international", "dusit thani", "都喜", "都喜国际", "都喜天丽",
+        "dusit princess", "dusitd2", "dusit suites", "elite havens", "asa holidays", "dusit central park"
+      ],
+      "brands": [
+        {"id": "dusit-thani", "name": "Dusit Thani", "name_zh": "都喜天丽", "tier": "upper_upscale", "aliases": ["dusit thani", "都喜天丽"]},
+        {"id": "dusitd2", "name": "dusitD2", "name_zh": "dusitD2", "tier": "lifestyle", "aliases": ["dusitd2", "dusit d2"]}
+      ]
+    },
+    {
+      "id": "centara",
+      "name_zh": "盛泰乐酒店及度假村",
+      "name_en": "Centara Hotels & Resorts",
+      "camp": "sea_local",
+      "hq_iso": "THA",
+      "aliases": [
+        "centara", "centara hotels", "centara hotels & resorts", "盛泰乐", "盛泰乐酒店",
+        "centel", "central plaza hotel", "centara grand", "centara reserve", "cosi hotel", "cosi"
+      ],
+      "brands": [
+        {"id": "centara-grand", "name": "Centara Grand", "name_zh": "盛泰乐大酒店", "tier": "upper_upscale", "aliases": ["centara grand", "centara"]},
+        {"id": "cosi", "name": "COSI", "name_zh": "COSI", "tier": "midscale", "aliases": ["cosi hotel", "cosi"]}
+      ]
+    },
+    {
+      "id": "jinjiang",
+      "name_zh": "锦江国际",
+      "name_en": "Jin Jiang International",
+      "camp": "china",
+      "hq_iso": "CHN",
+      "aliases": [
+        "jinjiang", "jin jiang", "jinjiang international", "锦江", "锦江国际", "锦江酒店", "锦江集团",
+        "jinjiang inn", "锦江之星", "7 days inn", "7天酒店", "7天连锁", "lavande", "lavande hotels", "麗枫", "丽枫",
+        "metropolo", "锦江都城", "vienna hotel", "维也纳酒店", "golden tulip", "郁金香"
+      ],
+      "brands": [
+        {"id": "metropolo-lavande", "name": "Metropolo / Lavande", "name_zh": "锦江都城 / 麗枫", "tier": "midscale", "aliases": ["metropolo", "锦江都城", "lavande", "麗枫", "丽枫"]},
+        {"id": "7days", "name": "7 Days / Jinjiang Inn", "name_zh": "7天 / 锦江之星", "tier": "economy", "aliases": ["7 days inn", "7天酒店", "jinjiang inn", "锦江之星"]}
+      ]
+    },
+    {
+      "id": "hworld",
+      "name_zh": "华住集团",
+      "name_en": "H World Group",
+      "camp": "china",
+      "hq_iso": "CHN",
+      "aliases": [
+        "h world", "hworld", "huazhu", "华住", "华住集团", "华住会", "htht",
+        "ji hotel", "全季", "全季酒店", "hanting", "汉庭", "crystal orange", "桔子水晶", "桔子酒店",
+        "intercityhotel", "intercity hotel", "城际酒店", "citigo", "漫心", "maxx by steigenberger",
+        "steigenberger", "施泰根博阁", "deutsche hospitality", "zleep hotels", "senato hotel", "maison meere"
+      ],
+      "brands": [
+        {"id": "intercity", "name": "IntercityHotel / Crystal Orange", "name_zh": "城际酒店 / 桔子水晶", "tier": "upscale", "aliases": ["intercityhotel", "intercity hotel", "城际酒店", "crystal orange", "桔子水晶"]},
+        {"id": "ji-hotel", "name": "JI Hotel", "name_zh": "全季酒店", "tier": "midscale", "aliases": ["ji hotel", "全季酒店", "全季"]},
+        {"id": "hanting", "name": "Hanting", "name_zh": "汉庭", "tier": "economy", "aliases": ["hanting", "汉庭"]}
+      ]
+    },
+    {
+      "id": "btg",
+      "name_zh": "首旅如家",
+      "name_en": "BTG Homeinns",
+      "camp": "china",
+      "hq_iso": "CHN",
+      "aliases": [
+        "btg homeinns", "btg hotels", "首旅", "首旅如家", "首旅酒店", "如家", "如家酒店", "home inn", "homeinns",
+        "如家商旅", "扉缦", "feiman", "建国饭店", "jianguo hotel", "京伦饭店", "南山 hotel", "民族饭店"
+      ],
+      "brands": [
+        {"id": "home-inn", "name": "Home Inn", "name_zh": "如家", "tier": "economy", "aliases": ["home inn", "homeinns", "如家"]},
+        {"id": "feiman", "name": "Feiman", "name_zh": "扉缦", "tier": "upscale", "aliases": ["feiman", "扉缦"]}
+      ]
+    },
+    {
+      "id": "atour",
+      "name_zh": "亚朵集团",
+      "name_en": "Atour Lifestyle",
+      "camp": "china",
+      "hq_iso": "CHN",
+      "aliases": [
+        "atour", "atour lifestyle", "亚朵", "亚朵集团", "亚朵酒店", "亚朵s", "atat", "萨和", "savhe"
+      ],
+      "brands": [
+        {"id": "atour-brand", "name": "Atour / Atour S", "name_zh": "亚朵 / 亚朵S", "tier": "upscale", "aliases": ["atour", "亚朵", "亚朵s"]}
+      ]
+    },
+    {
+      "id": "sunmei",
+      "name_zh": "尚美数智",
+      "name_en": "Sunmei Digital Intelligence",
+      "camp": "china",
+      "hq_iso": "CHN",
+      "aliases": [
+        "sunmei", "sunmei digital", "尚美", "尚美数智", "尚美生活",
+        "thank u hotel", "thankyou hotel", "尚客优", "兰欧", "lanou", "骏怡", "junyi", "花美时"
+      ],
+      "brands": [
+        {"id": "thank-u", "name": "Thank U / Lanou", "name_zh": "尚客优 / 兰欧", "tier": "economy", "aliases": ["thank u hotel", "尚客优", "lanou", "兰欧"]}
+      ]
+    },
+    {
+      "id": "dossen",
+      "name_zh": "东呈集团",
+      "name_en": "Dossen International Group",
+      "camp": "china",
+      "hq_iso": "CHN",
+      "aliases": [
+        "dossen", "dossen international", "dossen group", "东呈", "东呈集团", "东呈国际",
+        "city comfort inn", "城市便捷", "echarm", "宜尚", "宜尚酒店", "yicheng hotel", "怡程",
+        "borrman", "柏曼", "隐沫", "殿影"
+      ],
+      "brands": [
+        {"id": "city-comfort", "name": "City Comfort Inn", "name_zh": "城市便捷", "tier": "economy", "aliases": ["city comfort inn", "城市便捷"]},
+        {"id": "echarm", "name": "Echarm", "name_zh": "宜尚", "tier": "midscale", "aliases": ["echarm", "宜尚"]},
+        {"id": "borrman", "name": "Borrman", "name_zh": "柏曼", "tier": "upscale", "aliases": ["borrman", "柏曼"]}
+      ]
+    }
+  ],
+  "cities": [
+    {"name": "Bangkok", "name_zh": "曼谷", "iso": "THA", "lat": 13.7563, "lng": 100.5018, "aliases": ["bangkok", "曼谷", "bkk", "krung thep"]},
+    {"name": "Phuket", "name_zh": "普吉", "iso": "THA", "lat": 7.8804, "lng": 98.3923, "aliases": ["phuket", "普吉", "普吉岛"]},
+    {"name": "Chiang Mai", "name_zh": "清迈", "iso": "THA", "lat": 18.7883, "lng": 98.9853, "aliases": ["chiang mai", "清迈"]},
+    {"name": "Pattaya", "name_zh": "芭提雅", "iso": "THA", "lat": 12.9236, "lng": 100.8825, "aliases": ["pattaya", "芭提雅", "芭堤雅"]},
+    {"name": "Koh Samui", "name_zh": "苏梅岛", "iso": "THA", "lat": 9.5120, "lng": 100.0136, "aliases": ["koh samui", "samui", "苏梅岛", "苏梅"]},
+    {"name": "Singapore", "name_zh": "新加坡", "iso": "SGP", "lat": 1.3521, "lng": 103.8198, "aliases": ["singapore", "新加坡", "狮城"]},
+    {"name": "Bali", "name_zh": "巴厘岛（登巴萨）", "iso": "IDN", "lat": -8.4095, "lng": 115.1889, "aliases": ["bali", "巴厘岛", "峇里岛", "denpasar", "登巴萨", "ubud", "乌布", "努沙杜瓦", "nusa dua", "seminyak"]},
+    {"name": "Jakarta", "name_zh": "雅加达", "iso": "IDN", "lat": -6.2088, "lng": 106.8456, "aliases": ["jakarta", "雅加达", "雅加逹"]},
+    {"name": "Yogyakarta", "name_zh": "日惹", "iso": "IDN", "lat": -7.7956, "lng": 110.3695, "aliases": ["yogyakarta", "jogja", "日惹"]},
+    {"name": "Surabaya", "name_zh": "泗水", "iso": "IDN", "lat": -7.2575, "lng": 112.7521, "aliases": ["surabaya", "泗水"]},
+    {"name": "Batam", "name_zh": "巴淡岛", "iso": "IDN", "lat": 1.1301, "lng": 104.0529, "aliases": ["batam", "巴淡", "巴淡岛"]},
+    {"name": "Phu Quoc", "name_zh": "富国岛", "iso": "VNM", "lat": 10.2899, "lng": 103.9840, "aliases": ["phu quoc", "富国岛", "富国"]},
+    {"name": "Ho Chi Minh City", "name_zh": "胡志明市", "iso": "VNM", "lat": 10.8231, "lng": 106.6297, "aliases": ["ho chi minh", "ho chi minh city", "hcmc", "saigon", "西贡", "胡志明市", "胡志明"]},
+    {"name": "Hanoi", "name_zh": "河内", "iso": "VNM", "lat": 21.0278, "lng": 105.8342, "aliases": ["hanoi", "河内"]},
+    {"name": "Da Nang", "name_zh": "岘港", "iso": "VNM", "lat": 16.0544, "lng": 108.2022, "aliases": ["da nang", "danang", "岘港"]},
+    {"name": "Nha Trang", "name_zh": "芽庄", "iso": "VNM", "lat": 12.2388, "lng": 109.1967, "aliases": ["nha trang", "芽庄"]},
+    {"name": "Hoi An", "name_zh": "会安", "iso": "VNM", "lat": 15.8801, "lng": 108.3380, "aliases": ["hoi an", "会安"]},
+    {"name": "Kuala Lumpur", "name_zh": "吉隆坡", "iso": "MYS", "lat": 3.1390, "lng": 101.6869, "aliases": ["kuala lumpur", "kl", "吉隆坡"]},
+    {"name": "Penang", "name_zh": "槟城", "iso": "MYS", "lat": 5.4141, "lng": 100.3288, "aliases": ["penang", "槟城", "乔治市", "george town"]},
+    {"name": "Genting", "name_zh": "云顶", "iso": "MYS", "lat": 3.4236, "lng": 101.7935, "aliases": ["genting", "云顶", "云顶高原"]},
+    {"name": "Langkawi", "name_zh": "兰卡威", "iso": "MYS", "lat": 6.3500, "lng": 99.8000, "aliases": ["langkawi", "兰卡威"]},
+    {"name": "Johor Bahru", "name_zh": "新山", "iso": "MYS", "lat": 1.4927, "lng": 103.7414, "aliases": ["johor bahru", "johor", "新山"]},
+    {"name": "Kota Kinabalu", "name_zh": "亚庇", "iso": "MYS", "lat": 5.9804, "lng": 116.0735, "aliases": ["kota kinabalu", "亚庇", "沙巴", "sabah"]},
+    {"name": "Manila", "name_zh": "马尼拉", "iso": "PHL", "lat": 14.5995, "lng": 120.9842, "aliases": ["manila", "马尼拉", "metro manila"]},
+    {"name": "Cebu", "name_zh": "宿务", "iso": "PHL", "lat": 10.3157, "lng": 123.8854, "aliases": ["cebu", "宿务", "宿霧"]},
+    {"name": "Boracay", "name_zh": "长滩岛", "iso": "PHL", "lat": 11.9674, "lng": 121.9248, "aliases": ["boracay", "长滩岛"]},
+    {"name": "Phnom Penh", "name_zh": "金边", "iso": "KHM", "lat": 11.5564, "lng": 104.9282, "aliases": ["phnom penh", "金边"]},
+    {"name": "Siem Reap", "name_zh": "暹粒", "iso": "KHM", "lat": 13.3671, "lng": 103.8448, "aliases": ["siem reap", "暹粒", "吴哥", "angkor"]},
+    {"name": "Sihanoukville", "name_zh": "西哈努克市", "iso": "KHM", "lat": 10.6253, "lng": 103.5234, "aliases": ["sihanoukville", "西哈努克", "西港"]},
+    {"name": "Luang Prabang", "name_zh": "琅勃拉邦", "iso": "LAO", "lat": 19.8834, "lng": 102.1347, "aliases": ["luang prabang", "琅勃拉邦"]},
+    {"name": "Vientiane", "name_zh": "万象", "iso": "LAO", "lat": 17.9757, "lng": 102.6331, "aliases": ["vientiane", "万象"]},
+    {"name": "Yangon", "name_zh": "仰光", "iso": "MMR", "lat": 16.8409, "lng": 96.1735, "aliases": ["yangon", "rangoon", "仰光"]},
+    {"name": "Shanghai", "name_zh": "上海", "iso": "CHN", "lat": 31.2304, "lng": 121.4737, "aliases": ["shanghai", "上海"]},
+    {"name": "Beijing", "name_zh": "北京", "iso": "CHN", "lat": 39.9042, "lng": 116.4074, "aliases": ["beijing", "北京"]},
+    {"name": "Guangzhou", "name_zh": "广州", "iso": "CHN", "lat": 23.1291, "lng": 113.2644, "aliases": ["guangzhou", "广州"]},
+    {"name": "Shenzhen", "name_zh": "深圳", "iso": "CHN", "lat": 22.5431, "lng": 114.0579, "aliases": ["shenzhen", "深圳"]},
+    {"name": "Hong Kong", "name_zh": "香港", "iso": "CHN", "lat": 22.3193, "lng": 114.1694, "aliases": ["hong kong", "香港"]},
+    {"name": "Tokyo", "name_zh": "东京", "iso": "JPN", "lat": 35.6762, "lng": 139.6503, "aliases": ["tokyo", "东京"]},
+    {"name": "Seoul", "name_zh": "首尔", "iso": "KOR", "lat": 37.5665, "lng": 126.9780, "aliases": ["seoul", "首尔"]},
+    {"name": "Mumbai", "name_zh": "孟买", "iso": "IND", "lat": 19.0760, "lng": 72.8777, "aliases": ["mumbai", "孟买"]},
+    {"name": "London", "name_zh": "伦敦", "iso": "GBR", "lat": 51.5074, "lng": -0.1278, "aliases": ["london", "伦敦"]},
+    {"name": "Paris", "name_zh": "巴黎", "iso": "FRA", "lat": 48.8566, "lng": 2.3522, "aliases": ["paris", "巴黎"]},
+    {"name": "Washington", "name_zh": "华盛顿", "iso": "USA", "lat": 38.9072, "lng": -77.0369, "aliases": ["washington", "washington dc", "华盛顿", "美国总部"]}
+  ],
+  "countries": [
+    {"iso": "THA", "name_zh": "泰国", "name_en": "Thailand", "region": "sea", "lat": 15.8700, "lng": 100.9925, "currency": "THB", "aliases": ["thailand", "thai", "泰国", "siam"]},
+    {"iso": "VNM", "name_zh": "越南", "name_en": "Vietnam", "region": "sea", "lat": 14.0583, "lng": 108.2772, "currency": "VND", "aliases": ["vietnam", "viet nam", "越南"]},
+    {"iso": "IDN", "name_zh": "印度尼西亚", "name_en": "Indonesia", "region": "sea", "lat": -0.7893, "lng": 113.9213, "currency": "IDR", "aliases": ["indonesia", "印度尼西亚", "印尼"]},
+    {"iso": "MYS", "name_zh": "马来西亚", "name_en": "Malaysia", "region": "sea", "lat": 4.2105, "lng": 101.9758, "currency": "MYR", "aliases": ["malaysia", "马来西亚", "大马"]},
+    {"iso": "SGP", "name_zh": "新加坡", "name_en": "Singapore", "region": "sea", "lat": 1.3521, "lng": 103.8198, "currency": "SGD", "aliases": ["singapore", "新加坡"]},
+    {"iso": "PHL", "name_zh": "菲律宾", "name_en": "Philippines", "region": "sea", "lat": 12.8797, "lng": 121.7740, "currency": "PHP", "aliases": ["philippines", "philippine", "菲律宾"]},
+    {"iso": "KHM", "name_zh": "柬埔寨", "name_en": "Cambodia", "region": "sea", "lat": 12.5657, "lng": 104.9910, "currency": "KHR", "aliases": ["cambodia", "柬埔寨", "柬"]},
+    {"iso": "LAO", "name_zh": "老挝", "name_en": "Laos", "region": "sea", "lat": 19.8563, "lng": 102.4955, "currency": "LAK", "aliases": ["laos", "lao pdr", "老挝"]},
+    {"iso": "MMR", "name_zh": "缅甸", "name_en": "Myanmar", "region": "sea", "lat": 21.9162, "lng": 95.9560, "currency": "MMK", "aliases": ["myanmar", "burma", "缅甸"]},
+    {"iso": "CHN", "name_zh": "中国", "name_en": "China", "region": "asia", "lat": 35.8617, "lng": 104.1954, "currency": "CNY", "aliases": ["china", "中国", "mainland china", "内地"]},
+    {"iso": "HKG", "name_zh": "中国香港", "name_en": "Hong Kong SAR", "region": "asia", "lat": 22.3193, "lng": 114.1694, "currency": "HKD", "aliases": ["hong kong", "香港"]},
+    {"iso": "JPN", "name_zh": "日本", "name_en": "Japan", "region": "asia", "lat": 36.2048, "lng": 138.2529, "currency": "JPY", "aliases": ["japan", "日本"]},
+    {"iso": "KOR", "name_zh": "韩国", "name_en": "South Korea", "region": "asia", "lat": 35.9078, "lng": 127.7669, "currency": "KRW", "aliases": ["south korea", "korea", "韩国"]},
+    {"iso": "IND", "name_zh": "印度", "name_en": "India", "region": "asia", "lat": 20.5937, "lng": 78.9629, "currency": "INR", "aliases": ["india", "印度"]},
+    {"iso": "USA", "name_zh": "美国", "name_en": "United States", "region": "global", "lat": 39.8283, "lng": -98.5795, "currency": "USD", "aliases": ["united states", "usa", "u.s.", "美国"]},
+    {"iso": "GBR", "name_zh": "英国", "name_en": "United Kingdom", "region": "global", "lat": 55.3781, "lng": -3.4360, "currency": "GBP", "aliases": ["united kingdom", "uk", "britain", "英国"]},
+    {"iso": "FRA", "name_zh": "法国", "name_en": "France", "region": "global", "lat": 46.2276, "lng": 2.2137, "currency": "EUR", "aliases": ["france", "法国"]},
+    {"iso": "ARE", "name_zh": "阿联酋", "name_en": "United Arab Emirates", "region": "global", "lat": 23.4241, "lng": 53.8478, "currency": "AED", "aliases": ["uae", "united arab emirates", "阿联酋", "dubai", "迪拜"]}
+  ],
+  "factors": [
+    {
+      "key": "visa_demand",
+      "label": "客流与签证",
+      "label_en": "Demand & visas",
+      "desc": "免签/落地签政策、入境游客量与客源结构变化，直接决定区域住房需求底盘。",
+      "keywords": ["免签", "签证", "落地签", "入境游", "入境游客", "客源", "游客量", "visa", "visa-free", "visa exemption", "arrivals", "tourist arrivals", "tourism receipts", "source market", "入境"]
+    },
+    {
+      "key": "aviation",
+      "label": "航空运力",
+      "label_en": "Aviation capacity",
+      "desc": "航线恢复与新开、机场扩建、航司运力与票价，影响可达性与客源半径。",
+      "keywords": ["航线", "直飞", "航班", "航空", "机场", "运力", "airline", "flight", "route", "nonstop", "airport", "capacity", "seat", "load factor", "航权"]
+    },
+    {
+      "key": "revpar_pricing",
+      "label": "RevPAR与房价",
+      "label_en": "RevPAR & pricing",
+      "desc": "RevPAR、ADR、入住率与收益管理走势，是酒店经营层最直接的业绩信号。",
+      "keywords": ["revpar", "adr", "平均房价", "入住率", "每间可售房收入", "房价", "收益率", "occupancy", "average daily rate", "room rate", "revenue per available room", "yield", "trevpar"]
+    },
+    {
+      "key": "cost_fx",
+      "label": "利率汇率与造价",
+      "label_en": "Costs, FX & rates",
+      "desc": "本币汇率、融资利率与建造成本（每间造价）变化，决定投资回报与开发节奏。",
+      "keywords": ["汇率", "利率", "加息", "降息", "融资", "建造成本", "造价", "建材", "通胀", "exchange rate", "currency", "interest rate", "construction cost", "cost per key", "inflation", "financing"]
+    },
+    {
+      "key": "policy_labor",
+      "label": "政策税费与用工",
+      "label_en": "Policy, tax & labour",
+      "desc": "旅游税/税费、外资持股与土地政策、最低工资与用工短缺，影响落地可行性与运营成本。",
+      "keywords": ["旅游税", "税费", "税率", "外资持股", "土地", "牌照", "监管", "最低工资", "用工", "劳工", "tourism tax", "levy", "foreign ownership", "land lease", "licence", "license", "minimum wage", "labour", "labor shortage", "regulation"]
+    },
+    {
+      "key": "channel_tech",
+      "label": "OTA渠道与数智化",
+      "label_en": "Channels & tech",
+      "desc": "OTA 佣金与直订结构、PMS/收益管理系统、会员与 AI 应用，影响获客成本与单店效率。",
+      "keywords": ["ota", "booking.com", "agoda", "expedia", "携程", "直订", "分销", "渠道", "佣金", "pms", "收益管理", "会员", "数字化", "人工智能", "direct booking", "distribution", "loyalty", "revenue management", "ai agent", "channel mix"]
+    }
+  ],
+  "wording_banlist": [
+    "重磅", "炸裂", "引爆", "史诗级", "震撼来袭", "颠覆行业", "令人瞩目", "王炸", "炸场", "逆天",
+    "封神", "天花板", "现象级", "疯狂", "震撼", "爆款", "火力全开", "卷王", "遥遥领先", "一骑绝尘",
+    "惊艳", "空前", "史无前例", "改写格局", "重磅来袭", "强势霸屏", "沸腾", "狂欢", "巨震", "秒杀",
+    "game-changer", "game changer", "unprecedented", "skyrocket", "skyrockets", "explosive growth",
+    "revolutionize", "revolutionizing", "jaw-dropping", "mind-blowing"
+  ],
+  "roundup_patterns": [
+    "(?i)\\b(weekly|daily|monthly|quarterly)\\s+(round-?up|digest|recap|wrap|briefing|brief)\\b",
+    "(?i)\\b(news\\s+round-?up|round-?up|in\\s+brief|week\\s+in\\s+review|weekend\\s+read|top\\s+\\d+\\s+(?:hotel|hospitality|travel)\\s+(?:news|stories|deals))\\b",
+    "(?i)\\b(?:\\d+\\s+)?(?:hotel|hospitality)\\s+(?:deals|signings|openings)\\s+(?:round-?up|recap|this\\s+week)\\b",
+    "(?i)\\bwhat\\s+you\\s+need\\s+to\\s+know\\b",
+    "(一周|本周|本周要闻|每日|今日|本月)(要闻|速览|汇总|合集|盘点|简报|精选)",
+    "(盘点|汇总|综述|一览)[：:]",
+    "(?i)\\b(?:monday|tuesday|wednesday|thursday|friday)\\s+(?:motel|hotel)\\s+(?:news|update)s?\\b"
+  ]
+}

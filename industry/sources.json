@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-26",
+  "notes": "只收录免费、无需注册的公开 RSS/Atom 源。T1 为旅业垂直媒体与集团官方新闻室（一手事实）；T2 为 Google News 定向主题聚合（覆盖面广、需二次溯源，权重低于 T1）。新增源必须补 owner_entity 与 focus，便于源健康时钟与可信度加权。",
+  "sources": [
+    {
+      "id": "hospitalitynet",
+      "name": "Hospitality Net",
+      "kind": "rss",
+      "url": "https://www.hospitalitynet.org/rss/news.xml",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "Hospitality Net (国际酒店业协会联合平台)",
+      "focus": "global_hospitality",
+      "enabled": true,
+      "note": "2026-11-26 本机复核：Cloudflare 对非浏览器 UA 返回 403 挑战页；源本身有效，部署机需确认可达性，源健康时钟会如实标记。"
+    },
+    {
+      "id": "ttgasia",
+      "name": "TTG Asia",
+      "kind": "rss",
+      "url": "https://www.ttgasia.com/feed/",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "TTG Travel Trade Publishing (新加坡)",
+      "focus": "sea_travel_trade",
+      "enabled": true
+    },
+    {
+      "id": "tophotel",
+      "name": "TopHotel News",
+      "kind": "rss",
+      "url": "https://tophotel.news/feed/",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "TopHotel (德国酒店投资媒体)",
+      "focus": "global_hotel_investment",
+      "enabled": true
+    },
+    {
+      "id": "hoteldive",
+      "name": "Hotel Dive",
+      "kind": "rss",
+      "url": "https://www.hoteldive.com/feeds/news/",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "Industry Dive",
+      "focus": "us_hotel_operations",
+      "enabled": true
+    },
+    {
+      "id": "hotelmanagementnetwork",
+      "name": "Hotel Management Network",
+      "kind": "rss",
+      "url": "https://www.hotelmanagement-network.com/feed/",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "GlobalData Media",
+      "focus": "global_hotel_business",
+      "enabled": true
+    },
+    {
+      "id": "skift",
+      "name": "Skift",
+      "kind": "rss",
+      "url": "https://skift.com/feed/",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "Skift (美国旅游商业媒体)",
+      "focus": "global_travel_business",
+      "enabled": true
+    },
+    {
+      "id": "prnewswire-hotels",
+      "name": "PR Newswire Hotels & Resorts",
+      "kind": "rss",
+      "url": "https://www.prnewswire.com/rss/travel-latest-news/hotels-resorts-list.rss",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "PR Newswire (企业新闻稿分发)",
+      "focus": "press_release_signings",
+      "enabled": false,
+      "note": "2026-11-26 复核：该地址实际返回全站最新企业稿件（工程机械、消费电子、多语种通稿），与酒店无关，channel title 为空；保留地址待官方修复，暂不参与抓取以免污染版次。"
+    },
+    {
+      "id": "hilton-stories",
+      "name": "Hilton Stories",
+      "kind": "rss",
+      "url": "https://stories.hilton.com/feed",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "Hilton Worldwide (官方新闻室)",
+      "focus": "brand_newsroom",
+      "enabled": true
+    },
+    {
+      "id": "hyatt-newsroom",
+      "name": "Hyatt Newsroom",
+      "kind": "rss",
+      "url": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "Hyatt Hotels Corporation (官方新闻室)",
+      "focus": "brand_newsroom",
+      "enabled": true
+    },
+    {
+      "id": "gn-sea-signings-en",
+      "name": "Google News · 东南亚酒店签约与开业（英文）",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%22hotel%20signing%22%20OR%20%22hotel%20opening%22%20OR%20RevPAR%20OR%20%22management%20contract%22%20%28Thailand%20OR%20Vietnam%20OR%20Indonesia%20OR%20Malaysia%20OR%20Singapore%20OR%20Philippines%29%20when%3A7d&hl=en-SG&gl=SG&ceid=SG%3Aen",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合，原始媒体见条目 publisher)",
+      "focus": "sea_signings_openings_revpar",
+      "enabled": true
+    },
+    {
+      "id": "gn-sea-hotels-zh",
+      "name": "Google News · 东南亚酒店中文报道",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%E4%B8%9C%E5%8D%97%E4%BA%9A%20%28%E9%85%92%E5%BA%97%20OR%20%E5%BA%A6%E5%81%87%E6%9D%91%29%20%28%E7%AD%BE%E7%BA%A6%20OR%20%E5%BC%80%E4%B8%9A%20OR%20%E7%BF%BB%E7%89%8C%29%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
+      "tier": "T2",
+      "lang": "zh",
+      "owner_entity": "Google News (聚合，原始媒体见条目 publisher)",
+      "focus": "sea_hospitality_chinese",
+      "enabled": true
+    },
+    {
+      "id": "gn-china-outbound-zh",
+      "name": "Google News · 中国酒店集团出海（中文）",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%E5%8D%8E%E4%BD%8F%20OR%20%E9%94%A6%E6%B1%9F%20OR%20%E4%BA%9A%E6%9C%B5%20OR%20%E9%A6%96%E6%97%85%20OR%20%E5%B0%9A%E7%BE%8E%20OR%20%E4%B8%9C%E5%91%88%29%20%28%E4%B8%9C%E5%8D%97%E4%BA%9A%20OR%20%E5%87%BA%E6%B5%B7%20OR%20%E6%B5%B7%E5%A4%96%29%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
+      "tier": "T2",
+      "lang": "zh",
+      "owner_entity": "Google News (聚合，原始媒体见条目 publisher)",
+      "focus": "china_outbound_expansion",
+      "enabled": true
+    },
+    {
+      "id": "gn-sea-operating-en",
+      "name": "Google News · 东南亚旅游、签证、航空与经营指标（英文）",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Thailand%20OR%20Vietnam%20OR%20Indonesia%20OR%20Malaysia%20OR%20Singapore%20OR%20Philippines%29%20%28tourism%20OR%20visa%20OR%20aviation%20OR%20%22average%20daily%20rate%22%20OR%20RevPAR%20OR%20%22hotel%20occupancy%22%29%20when%3A7d&hl=en-SG&gl=SG&ceid=SG%3Aen",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合，原始媒体见条目 publisher)",
+      "focus": "sea_operating_factors",
+      "enabled": true
+    }
+  ]
+}

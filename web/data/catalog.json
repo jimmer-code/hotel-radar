@@ -1,201 +1,1251 @@
 {
   "schema_version": 1,
   "updated_at": "2026-11-26",
-  "data_note": "规模数据综合各上市集团最新公开年报/季报及 HOTELS Magazine、MKG 公开行业榜单口径，按财报季复核更新。",
+  "data_note": "规模数据综合各上市集团最新公开年报/季报及 HOTELS Magazine、MKG 公开行业榜单口径，按财报季复核更新；非上市集团采用官方披露约数并标注。品牌矩阵只收录可公开核实的主力品牌，不代表集团全部品牌。",
   "tiers": [
-    { "key": "luxury", "label": "奢华", "order": 1, "adr_band_usd": "$350+" },
-    { "key": "upper_upscale", "label": "高端", "order": 2, "adr_band_usd": "$180–350" },
-    { "key": "upscale", "label": "中高端", "order": 3, "adr_band_usd": "$100–180" },
-    { "key": "midscale", "label": "中端", "order": 4, "adr_band_usd": "$55–100" },
-    { "key": "economy", "label": "经济型", "order": 5, "adr_band_usd": "$25–55" },
-    { "key": "lifestyle", "label": "生活方式", "order": 6, "adr_band_usd": "跨档次精选" },
-    { "key": "serviced_apt", "label": "服务式公寓", "order": 7, "adr_band_usd": "长短租复合" }
+    {
+      "key": "luxury",
+      "label": "奢华",
+      "order": 1,
+      "adr_band_usd": "$350+"
+    },
+    {
+      "key": "upper_upscale",
+      "label": "高端",
+      "order": 2,
+      "adr_band_usd": "$180–350"
+    },
+    {
+      "key": "upscale",
+      "label": "中高端",
+      "order": 3,
+      "adr_band_usd": "$100–180"
+    },
+    {
+      "key": "midscale",
+      "label": "中端",
+      "order": 4,
+      "adr_band_usd": "$55–100"
+    },
+    {
+      "key": "economy",
+      "label": "经济型",
+      "order": 5,
+      "adr_band_usd": "$25–55"
+    },
+    {
+      "key": "lifestyle",
+      "label": "生活方式",
+      "order": 6,
+      "adr_band_usd": "跨档次精选"
+    },
+    {
+      "key": "serviced_apt",
+      "label": "服务式公寓",
+      "order": 7,
+      "adr_band_usd": "长短租复合"
+    }
   ],
   "groups": [
     {
-      "id": "marriott", "name_zh": "万豪国际", "name_en": "Marriott International",
-      "camp": "global", "camp_label": "国际巨头", "hq_country": "美国", "hq_iso": "USA", "ticker": "NASDAQ: MAR",
-      "global_properties": 9360, "global_rooms": 1706000, "pipeline_rooms": 577000, "pipeline_ratio_pct": 33.8,
+      "id": "marriott",
+      "name_zh": "万豪国际",
+      "name_en": "Marriott International",
+      "camp": "global",
+      "camp_label": "国际巨头",
+      "hq_country": "美国",
+      "hq_iso": "USA",
+      "ticker": "NASDAQ: MAR",
+      "global_properties": 9360,
+      "global_rooms": 1706000,
+      "pipeline_rooms": 577000,
+      "pipeline_ratio_pct": 33.8,
       "sea_presence": "东南亚奢华与精选服务双龙头，重仓泰国、印尼、越南、新加坡与马来西亚",
-      "sea_focus_countries": ["THA", "IDN", "VNM", "SGP", "MYS", "PHL"],
+      "sea_focus_countries": [
+        "THA",
+        "IDN",
+        "VNM",
+        "SGP",
+        "MYS",
+        "PHL"
+      ],
       "expansion_model": "轻资产管理与特许 + 翻牌转换（占比超30%）+ Bonvoy 会员导流",
-      "as_of": "2025年报/2026公开口径", "source": "Marriott IR / HOTELS", "brand_count": 30
+      "as_of": "2025年报/2026公开口径",
+      "source": "Marriott IR / HOTELS",
+      "brand_count": 30
     },
     {
-      "id": "jinjiang", "name_zh": "锦江国际", "name_en": "Jin Jiang International",
-      "camp": "china", "camp_label": "中国出海", "hq_country": "中国", "hq_iso": "CHN", "ticker": "SSE: 600754",
-      "global_properties": 14100, "global_rooms": 1390000, "pipeline_rooms": 380000, "pipeline_ratio_pct": 27.3,
+      "id": "jinjiang",
+      "name_zh": "锦江国际",
+      "name_en": "Jin Jiang International",
+      "camp": "china",
+      "camp_label": "中国出海",
+      "hq_country": "中国",
+      "hq_iso": "CHN",
+      "ticker": "SSE: 600754",
+      "global_properties": 14100,
+      "global_rooms": 1390000,
+      "pipeline_rooms": 380000,
+      "pipeline_ratio_pct": 27.3,
       "sea_presence": "中国出海东南亚最激进集团之一，借合资平台覆盖马、印、越、老六国",
-      "sea_focus_countries": ["MYS", "IDN", "VNM", "LAO", "KHM", "PHL"],
+      "sea_focus_countries": [
+        "MYS",
+        "IDN",
+        "VNM",
+        "LAO",
+        "KHM",
+        "PHL"
+      ],
       "expansion_model": "本土合资平台（如 RJJ）+ 轻资产特许输出 + 欧洲卢浮协同",
-      "as_of": "2025年报/2026公开口径", "source": "锦江酒店年报 / 公开披露", "brand_count": 40
+      "as_of": "2025年报/2026公开口径",
+      "source": "锦江酒店年报 / 公开披露",
+      "brand_count": 40
     },
     {
-      "id": "hilton", "name_zh": "希尔顿集团", "name_en": "Hilton Worldwide",
-      "camp": "global", "camp_label": "国际巨头", "hq_country": "美国", "hq_iso": "USA", "ticker": "NYSE: HLT",
-      "global_properties": 8900, "global_rooms": 1310000, "pipeline_rooms": 503000, "pipeline_ratio_pct": 38.4,
+      "id": "hilton",
+      "name_zh": "希尔顿集团",
+      "name_en": "Hilton Worldwide",
+      "camp": "global",
+      "camp_label": "国际巨头",
+      "hq_country": "美国",
+      "hq_iso": "USA",
+      "ticker": "NYSE: HLT",
+      "global_properties": 8900,
+      "global_rooms": 1310000,
+      "pipeline_rooms": 503000,
+      "pipeline_ratio_pct": 38.4,
       "sea_presence": "在建占比行业领先，强攻越南、泰国海岛度假村及新加坡商旅枢纽",
-      "sea_focus_countries": ["VNM", "THA", "SGP", "IDN", "MYS"],
+      "sea_focus_countries": [
+        "VNM",
+        "THA",
+        "SGP",
+        "IDN",
+        "MYS"
+      ],
       "expansion_model": "绑定头部综合体开发商多品牌打包 + 生活方式品牌扩容",
-      "as_of": "2025年报/2026公开口径", "source": "Hilton IR / HOTELS", "brand_count": 24
+      "as_of": "2025年报/2026公开口径",
+      "source": "Hilton IR / HOTELS",
+      "brand_count": 24
     },
     {
-      "id": "hworld", "name_zh": "华住集团", "name_en": "H World Group",
-      "camp": "china", "camp_label": "中国出海", "hq_country": "中国", "hq_iso": "CHN", "ticker": "NASDAQ: HTHT",
-      "global_properties": 12200, "global_rooms": 1190000, "pipeline_rooms": 310000, "pipeline_ratio_pct": 26.1,
+      "id": "hworld",
+      "name_zh": "华住集团",
+      "name_en": "H World Group",
+      "camp": "china",
+      "camp_label": "中国出海",
+      "hq_country": "中国",
+      "hq_iso": "CHN",
+      "ticker": "NASDAQ: HTHT",
+      "global_properties": 12200,
+      "global_rooms": 1190000,
+      "pipeline_rooms": 310000,
+      "pipeline_ratio_pct": 26.1,
       "sea_presence": "以新加坡为亚太桥头堡，借华住国际与全季/城际稳步评估东南亚门户",
-      "sea_focus_countries": ["SGP", "THA", "MYS", "IDN"],
+      "sea_focus_countries": [
+        "SGP",
+        "THA",
+        "MYS",
+        "IDN"
+      ],
       "expansion_model": "极致轻资产加盟 + 自研数智化底座与全球集采供应链",
-      "as_of": "2025年报/2026公开口径", "source": "H World IR", "brand_count": 31
+      "as_of": "2025年报/2026公开口径",
+      "source": "H World IR",
+      "brand_count": 31
     },
     {
-      "id": "ihg", "name_zh": "洲际酒店", "name_en": "IHG Hotels & Resorts",
-      "camp": "global", "camp_label": "国际巨头", "hq_country": "英国", "hq_iso": "GBR", "ticker": "LSE: IHG",
-      "global_properties": 6850, "global_rooms": 1020000, "pipeline_rooms": 334000, "pipeline_ratio_pct": 32.7,
+      "id": "ihg",
+      "name_zh": "洲际酒店",
+      "name_en": "IHG Hotels & Resorts",
+      "camp": "global",
+      "camp_label": "国际巨头",
+      "hq_country": "英国",
+      "hq_iso": "GBR",
+      "ticker": "LSE: IHG",
+      "global_properties": 6850,
+      "global_rooms": 1020000,
+      "pipeline_rooms": 334000,
+      "pipeline_ratio_pct": 32.7,
       "sea_presence": "突破百万客房门槛，泰国、越南、印尼与新加坡均衡深耕",
-      "sea_focus_countries": ["THA", "VNM", "IDN", "SGP", "MYS"],
+      "sea_focus_countries": [
+        "THA",
+        "VNM",
+        "IDN",
+        "SGP",
+        "MYS"
+      ],
       "expansion_model": "高端度假与假日智选双轨 + 高占比存量翻牌（voco 等）",
-      "as_of": "2025年报/2026公开口径", "source": "IHG IR / HOTELS", "brand_count": 19
+      "as_of": "2025年报/2026公开口径",
+      "source": "IHG IR / HOTELS",
+      "brand_count": 19
     },
     {
-      "id": "accor", "name_zh": "雅高集团", "name_en": "Accor",
-      "camp": "global", "camp_label": "国际巨头", "hq_country": "法国", "hq_iso": "FRA", "ticker": "EPA: AC",
-      "global_properties": 5780, "global_rooms": 872000, "pipeline_rooms": 235000, "pipeline_ratio_pct": 26.9,
+      "id": "accor",
+      "name_zh": "雅高集团",
+      "name_en": "Accor",
+      "camp": "global",
+      "camp_label": "国际巨头",
+      "hq_country": "法国",
+      "hq_iso": "FRA",
+      "ticker": "EPA: AC",
+      "global_properties": 5780,
+      "global_rooms": 872000,
+      "pipeline_rooms": 235000,
+      "pipeline_ratio_pct": 26.9,
       "sea_presence": "东南亚布局最早最深的欧美巨头之一，印尼与越南绝对优势明显",
-      "sea_focus_countries": ["IDN", "VNM", "THA", "SGP", "MYS", "PHL"],
+      "sea_focus_countries": [
+        "IDN",
+        "VNM",
+        "THA",
+        "SGP",
+        "MYS",
+        "PHL"
+      ],
       "expansion_model": "全档次品牌矩阵（奢华 Ennismore + 中端诺富特/美居 + 经济宜必思）",
-      "as_of": "2025年报/2026公开口径", "source": "Accor IR", "brand_count": 45
+      "as_of": "2025年报/2026公开口径",
+      "source": "Accor IR",
+      "brand_count": 45
     },
     {
-      "id": "wyndham", "name_zh": "温德姆酒店", "name_en": "Wyndham Hotels & Resorts",
-      "camp": "global", "camp_label": "国际巨头", "hq_country": "美国", "hq_iso": "USA", "ticker": "NYSE: WH",
-      "global_properties": 8350, "global_rooms": 865000, "pipeline_rooms": 252000, "pipeline_ratio_pct": 29.1,
+      "id": "wyndham",
+      "name_zh": "温德姆酒店",
+      "name_en": "Wyndham Hotels & Resorts",
+      "camp": "global",
+      "camp_label": "国际巨头",
+      "hq_country": "美国",
+      "hq_iso": "USA",
+      "ticker": "NYSE: WH",
+      "global_properties": 8350,
+      "global_rooms": 865000,
+      "pipeline_rooms": 252000,
+      "pipeline_ratio_pct": 29.1,
       "sea_presence": "在中端与经济特许赛道发力，越南、泰国与印尼度假公寓项目多",
-      "sea_focus_countries": ["VNM", "THA", "IDN", "PHL", "MYS"],
+      "sea_focus_countries": [
+        "VNM",
+        "THA",
+        "IDN",
+        "PHL",
+        "MYS"
+      ],
       "expansion_model": "纯特许加盟为主，品牌授权灵活度高",
-      "as_of": "2025年报/2026公开口径", "source": "Wyndham IR", "brand_count": 25
+      "as_of": "2025年报/2026公开口径",
+      "source": "Wyndham IR",
+      "brand_count": 25
     },
     {
-      "id": "btg", "name_zh": "首旅如家", "name_en": "BTG Homeinns",
-      "camp": "china", "camp_label": "中国出海", "hq_country": "中国", "hq_iso": "CHN", "ticker": "SSE: 600258",
-      "global_properties": 7100, "global_rooms": 530000, "pipeline_rooms": 140000, "pipeline_ratio_pct": 26.4,
+      "id": "btg",
+      "name_zh": "首旅如家",
+      "name_en": "BTG Homeinns",
+      "camp": "china",
+      "camp_label": "中国出海",
+      "hq_country": "中国",
+      "hq_iso": "CHN",
+      "ticker": "SSE: 600258",
+      "global_properties": 7100,
+      "global_rooms": 530000,
+      "pipeline_rooms": 140000,
+      "pipeline_ratio_pct": 26.4,
       "sea_presence": "以国内中高端升级为核心，海外尚处探索与生态合作阶段",
-      "sea_focus_countries": ["THA", "SGP"],
+      "sea_focus_countries": [
+        "THA",
+        "SGP"
+      ],
       "expansion_model": "标准加盟 + 中高端品牌升级（扉缦、如家商旅）",
-      "as_of": "2025年报/2026公开口径", "source": "首旅酒店年报", "brand_count": 20
+      "as_of": "2025年报/2026公开口径",
+      "source": "首旅酒店年报",
+      "brand_count": 20
     },
     {
-      "id": "hyatt", "name_zh": "凯悦酒店", "name_en": "Hyatt Hotels",
-      "camp": "global", "camp_label": "国际巨头", "hq_country": "美国", "hq_iso": "USA", "ticker": "NYSE: H",
-      "global_properties": 1450, "global_rooms": 355000, "pipeline_rooms": 138000, "pipeline_ratio_pct": 38.9,
+      "id": "hyatt",
+      "name_zh": "凯悦酒店",
+      "name_en": "Hyatt Hotels",
+      "camp": "global",
+      "camp_label": "国际巨头",
+      "hq_country": "美国",
+      "hq_iso": "USA",
+      "ticker": "NYSE: H",
+      "global_properties": 1450,
+      "global_rooms": 355000,
+      "pipeline_rooms": 138000,
+      "pipeline_ratio_pct": 38.9,
       "sea_presence": "聚焦奢华、生活方式与高端度假村，在建占比极高",
-      "sea_focus_countries": ["THA", "IDN", "VNM", "SGP", "MYS"],
+      "sea_focus_countries": [
+        "THA",
+        "IDN",
+        "VNM",
+        "SGP",
+        "MYS"
+      ],
       "expansion_model": "高净值客群与轻资产并购（Standard / Alila）切入精品度假",
-      "as_of": "2025年报/2026公开口径", "source": "Hyatt IR", "brand_count": 29
+      "as_of": "2025年报/2026公开口径",
+      "source": "Hyatt IR",
+      "brand_count": 29
     },
     {
-      "id": "ascott", "name_zh": "雅诗阁", "name_en": "The Ascott Limited",
-      "camp": "sea_local", "camp_label": "东南亚主力", "hq_country": "新加坡", "hq_iso": "SGP", "ticker": "SGX: 9CI (母公司凯德)",
-      "global_properties": 990, "global_rooms": 168000, "pipeline_rooms": 52000, "pipeline_ratio_pct": 31.0,
+      "id": "ascott",
+      "name_zh": "雅诗阁",
+      "name_en": "The Ascott Limited",
+      "camp": "sea_local",
+      "camp_label": "东南亚主力",
+      "hq_country": "新加坡",
+      "hq_iso": "SGP",
+      "ticker": "SGX: 9CI (母公司凯德)",
+      "global_properties": 990,
+      "global_rooms": 168000,
+      "pipeline_rooms": 52000,
+      "pipeline_ratio_pct": 31.0,
       "sea_presence": "全球服务式公寓霸主，近年通过 lyf 与 Oakwood 强力切入酒店式住宿",
-      "sea_focus_countries": ["SGP", "IDN", "VNM", "THA", "MYS", "PHL"],
+      "sea_focus_countries": [
+        "SGP",
+        "IDN",
+        "VNM",
+        "THA",
+        "MYS",
+        "PHL"
+      ],
       "expansion_model": "旅宿混合（长租+短住）轻资产管理，现金流抗周期极强",
-      "as_of": "2025年报/2026公开口径", "source": "CapitaLand Investment IR", "brand_count": 14
+      "as_of": "2025年报/2026公开口径",
+      "source": "CapitaLand Investment IR",
+      "brand_count": 14
     },
     {
-      "id": "minor", "name_zh": "美诺酒店", "name_en": "Minor Hotels",
-      "camp": "sea_local", "camp_label": "东南亚主力", "hq_country": "泰国", "hq_iso": "THA", "ticker": "SET: MINT",
-      "global_properties": 560, "global_rooms": 82000, "pipeline_rooms": 28000, "pipeline_ratio_pct": 34.1,
+      "id": "minor",
+      "name_zh": "美诺酒店",
+      "name_en": "Minor Hotels",
+      "camp": "sea_local",
+      "camp_label": "东南亚主力",
+      "hq_country": "泰国",
+      "hq_iso": "THA",
+      "ticker": "SET: MINT",
+      "global_properties": 560,
+      "global_rooms": 82000,
+      "pipeline_rooms": 28000,
+      "pipeline_ratio_pct": 34.1,
       "sea_presence": "泰国本土国际巨头，安纳塔拉与 Avani 覆盖东南亚核心度假与都市节点",
-      "sea_focus_countries": ["THA", "SGP", "VNM", "IDN", "MYS", "LAO"],
+      "sea_focus_countries": [
+        "THA",
+        "SGP",
+        "VNM",
+        "IDN",
+        "MYS",
+        "LAO"
+      ],
       "expansion_model": "自有资产与轻资产管理并重，正向轻资产加速转型",
-      "as_of": "2025年报/2026公开口径", "source": "Minor International IR", "brand_count": 8
+      "as_of": "2025年报/2026公开口径",
+      "source": "Minor International IR",
+      "brand_count": 8
     },
     {
-      "id": "archipelago", "name_zh": "群岛酒店集团", "name_en": "Archipelago International",
-      "camp": "sea_local", "camp_label": "东南亚主力", "hq_country": "印尼", "hq_iso": "IDN", "ticker": "私有",
-      "global_properties": 260, "global_rooms": 46000, "pipeline_rooms": 18000, "pipeline_ratio_pct": 39.1,
+      "id": "archipelago",
+      "name_zh": "群岛酒店集团",
+      "name_en": "Archipelago International",
+      "camp": "sea_local",
+      "camp_label": "东南亚主力",
+      "hq_country": "印尼",
+      "hq_iso": "IDN",
+      "ticker": "私有",
+      "global_properties": 260,
+      "global_rooms": 46000,
+      "pipeline_rooms": 18000,
+      "pipeline_ratio_pct": 39.1,
       "sea_presence": "东南亚最大私营酒管集团，印尼市占率压倒性领先，核心品牌 Aston",
-      "sea_focus_countries": ["IDN", "MYS", "PHL", "VNM"],
+      "sea_focus_countries": [
+        "IDN",
+        "MYS",
+        "PHL",
+        "VNM"
+      ],
       "expansion_model": "本土化轻资产管理 + 强二三线城市渗透 + 自研酒店科技",
-      "as_of": "2025/2026公开披露", "source": "Archipelago 官方披露", "brand_count": 11
+      "as_of": "2025/2026公开披露",
+      "source": "Archipelago 官方披露",
+      "brand_count": 11
     },
     {
-      "id": "atour", "name_zh": "亚朵集团", "name_en": "Atour Lifestyle",
-      "camp": "china", "camp_label": "中国出海", "hq_country": "中国", "hq_iso": "CHN", "ticker": "NASDAQ: ATAT",
-      "global_properties": 1750, "global_rooms": 195000, "pipeline_rooms": 75000, "pipeline_ratio_pct": 38.5,
+      "id": "atour",
+      "name_zh": "亚朵集团",
+      "name_en": "Atour Lifestyle",
+      "camp": "china",
+      "camp_label": "中国出海",
+      "hq_country": "中国",
+      "hq_iso": "CHN",
+      "ticker": "NASDAQ: ATAT",
+      "global_properties": 1750,
+      "global_rooms": 195000,
+      "pipeline_rooms": 75000,
+      "pipeline_ratio_pct": 38.5,
       "sea_presence": "中国中高端生活方式与零售复购标杆，海外出海策略受行业高度关注",
-      "sea_focus_countries": ["SGP", "THA", "MYS"],
+      "sea_focus_countries": [
+        "SGP",
+        "THA",
+        "MYS"
+      ],
       "expansion_model": "高溢价中高端加盟 + 睡眠场景零售第二曲线",
-      "as_of": "2025年报/2026公开口径", "source": "Atour IR", "brand_count": 6
+      "as_of": "2025年报/2026公开口径",
+      "source": "Atour IR",
+      "brand_count": 6
     },
     {
-      "id": "centara", "name_zh": "盛泰乐酒店", "name_en": "Centara Hotels & Resorts",
-      "camp": "sea_local", "camp_label": "东南亚主力", "hq_country": "泰国", "hq_iso": "THA", "ticker": "SET: CENTEL",
-      "global_properties": 95, "global_rooms": 20500, "pipeline_rooms": 8200, "pipeline_ratio_pct": 40.0,
+      "id": "centara",
+      "name_zh": "盛泰乐酒店",
+      "name_en": "Centara Hotels & Resorts",
+      "camp": "sea_local",
+      "camp_label": "东南亚主力",
+      "hq_country": "泰国",
+      "hq_iso": "THA",
+      "ticker": "SET: CENTEL",
+      "global_properties": 95,
+      "global_rooms": 20500,
+      "pipeline_rooms": 8200,
+      "pipeline_ratio_pct": 40.0,
       "sea_presence": "泰国老牌龙头，深度覆盖泰国全境及越南、老挝、马尔代夫",
-      "sea_focus_countries": ["THA", "VNM", "LAO"],
+      "sea_focus_countries": [
+        "THA",
+        "VNM",
+        "LAO"
+      ],
       "expansion_model": "家庭度假村标杆 + 中端商务品牌 COSI",
-      "as_of": "2025年报/2026公开口径", "source": "CENTEL IR", "brand_count": 6
+      "as_of": "2025年报/2026公开口径",
+      "source": "CENTEL IR",
+      "brand_count": 6
     },
     {
-      "id": "dusit", "name_zh": "都喜国际", "name_en": "Dusit International",
-      "camp": "sea_local", "camp_label": "东南亚主力", "hq_country": "泰国", "hq_iso": "THA", "ticker": "SET: DUSIT",
-      "global_properties": 300, "global_rooms": 14000, "pipeline_rooms": 7500, "pipeline_ratio_pct": 53.6,
+      "id": "dusit",
+      "name_zh": "都喜国际",
+      "name_en": "Dusit International",
+      "camp": "sea_local",
+      "camp_label": "东南亚主力",
+      "hq_country": "泰国",
+      "hq_iso": "THA",
+      "ticker": "SET: DUSIT",
+      "global_properties": 300,
+      "global_rooms": 14000,
+      "pipeline_rooms": 7500,
+      "pipeline_ratio_pct": 53.6,
       "sea_presence": "泰式款待文化代表，覆盖泰国、菲律宾、越南、新加坡与印尼精品别墅",
-      "sea_focus_countries": ["THA", "PHL", "VNM", "SGP", "IDN"],
+      "sea_focus_countries": [
+        "THA",
+        "PHL",
+        "VNM",
+        "SGP",
+        "IDN"
+      ],
       "expansion_model": "酒店管理 + 精品别墅托管（Elite Havens）轻资产扩张",
-      "as_of": "2025年报/2026公开口径", "source": "Dusit Thani IR", "brand_count": 8
+      "as_of": "2025年报/2026公开口径",
+      "source": "Dusit Thani IR",
+      "brand_count": 8
     },
     {
-      "id": "sunmei", "name_zh": "尚美数智", "name_en": "Sunmei Digital Intelligence",
-      "camp": "china", "camp_label": "中国出海", "hq_country": "中国", "hq_iso": "CHN", "ticker": "私有",
-      "global_properties": 4600, "global_rooms": 240000, "pipeline_rooms": 65000, "pipeline_ratio_pct": 27.1,
+      "id": "sunmei",
+      "name_zh": "尚美数智",
+      "name_en": "Sunmei Digital Intelligence",
+      "camp": "china",
+      "camp_label": "中国出海",
+      "hq_country": "中国",
+      "hq_iso": "CHN",
+      "ticker": "私有",
+      "global_properties": 4600,
+      "global_rooms": 240000,
+      "pipeline_rooms": 65000,
+      "pipeline_ratio_pct": 27.1,
       "sea_presence": "主攻下沉市场经济型与中端，已推出海外专属品牌签约东南亚与中东",
-      "sea_focus_countries": ["THA", "IDN", "MYS", "VNM"],
+      "sea_focus_countries": [
+        "THA",
+        "IDN",
+        "MYS",
+        "VNM"
+      ],
       "expansion_model": "小体量快翻牌 + 智能硬件与供应链出海",
-      "as_of": "2025/2026公开披露", "source": "行业公开披露", "brand_count": 12
+      "as_of": "2025/2026公开披露",
+      "source": "行业公开披露",
+      "brand_count": 12
+    },
+    {
+      "id": "dossen",
+      "name_zh": "东呈集团",
+      "name_en": "Dossen International Group",
+      "camp": "china",
+      "camp_label": "中国出海",
+      "hq_country": "中国",
+      "hq_iso": "CHN",
+      "ticker": "私有",
+      "global_properties": 3800,
+      "global_rooms": 260000,
+      "pipeline_rooms": 90000,
+      "pipeline_ratio_pct": 34.6,
+      "sea_presence": "以经济型与中端加盟见长，借华人商圈与东南亚二线城市小体量物业试水出海",
+      "sea_focus_countries": [
+        "MYS",
+        "THA",
+        "VNM",
+        "IDN"
+      ],
+      "expansion_model": "小体量加盟 + 供应链与筹建输出，追求单店回本周期",
+      "as_of": "2025/2026公开披露（约数）",
+      "source": "东呈集团官网 / 行业公开披露",
+      "brand_count": 15
     }
   ],
   "brands": [
-    { "id": "ritz-carlton", "name_zh": "丽思卡尔顿", "name_en": "The Ritz-Carlton", "group_id": "marriott", "group_name": "万豪国际", "camp": "global", "tier": "luxury", "tier_label": "奢华", "positioning": "经典地标奢华与顶级海岛度假村", "sea_countries": ["SGP", "IDN", "MYS", "THA"], "sea_note": "巴厘岛、新加坡、吉隆坡、曼谷标杆" },
-    { "id": "st-regis", "name_zh": "瑞吉", "name_en": "St. Regis", "group_id": "marriott", "group_name": "万豪国际", "camp": "global", "tier": "luxury", "tier_label": "奢华", "positioning": "管家服务奢华代表", "sea_countries": ["SGP", "IDN", "MYS", "THA"], "sea_note": "巴厘岛与兰卡威高 ADR 标杆" },
-    { "id": "waldorf", "name_zh": "华尔道夫", "name_en": "Waldorf Astoria", "group_id": "hilton", "group_name": "希尔顿集团", "camp": "global", "tier": "luxury", "tier_label": "奢华", "positioning": "旗舰奢华与城市地标", "sea_countries": ["THA", "IDN", "MYS", "VNM"], "sea_note": "曼谷标杆开业，雅加达/吉隆坡在建" },
-    { "id": "raffles", "name_zh": "莱佛士", "name_en": "Raffles", "group_id": "accor", "group_name": "雅高集团", "camp": "global", "tier": "luxury", "tier_label": "奢华", "positioning": "百年传奇奢华地标", "sea_countries": ["SGP", "IDN", "KHM", "PHL"], "sea_note": "新加坡母舰+巴厘岛、金边、马尼拉" },
-    { "id": "six-senses", "name_zh": "六善", "name_en": "Six Senses", "group_id": "ihg", "group_name": "洲际酒店", "camp": "global", "tier": "luxury", "tier_label": "奢华", "positioning": "生态疗愈与隐世奢华", "sea_countries": ["THA", "VNM", "IDN", "KHM"], "sea_note": "东南亚海岛隐奢标杆" },
-    { "id": "anantara", "name_zh": "安纳塔拉", "name_en": "Anantara", "group_id": "minor", "group_name": "美诺酒店", "camp": "sea_local", "tier": "luxury", "tier_label": "奢华", "positioning": "东南亚本土顶级文化度假奢华", "sea_countries": ["THA", "IDN", "VNM", "MYS", "KHM", "LAO"], "sea_note": "泰国本土出海全球的奢华名片" },
-    { "id": "park-hyatt", "name_zh": "柏悦", "name_en": "Park Hyatt", "group_id": "hyatt", "group_name": "凯悦酒店", "camp": "global", "tier": "luxury", "tier_label": "奢华", "positioning": "低调私邸式当代奢华", "sea_countries": ["THA", "VNM", "IDN", "KHM", "MYS"], "sea_note": "西贡、曼谷、雅加达、吉隆坡地标" },
-
-    { "id": "intercontinental", "name_zh": "洲际", "name_en": "InterContinental", "group_id": "ihg", "group_name": "洲际酒店", "camp": "global", "tier": "upper_upscale", "tier_label": "高端", "positioning": "国际商旅与大型海岛度假高端", "sea_countries": ["THA", "VNM", "IDN", "SGP", "MYS"], "sea_note": "富国岛、岘港、巴厘岛及核心首都全覆盖" },
-    { "id": "signia", "name_zh": "Signia by Hilton", "name_en": "Signia by Hilton", "group_id": "hilton", "group_name": "希尔顿集团", "camp": "global", "tier": "upper_upscale", "tier_label": "高端", "positioning": "大型会展 MICE 与高端度假", "sea_countries": ["VNM"], "sea_note": "富国岛首次落子东南亚" },
-    { "id": "jw-sheraton", "name_zh": "喜来登 / 万丽", "name_en": "Sheraton / Renaissance", "group_id": "marriott", "group_name": "万豪国际", "camp": "global", "tier": "upper_upscale", "tier_label": "高端", "positioning": "主力高端商务与会议度假", "sea_countries": ["THA", "VNM", "IDN", "MYS", "SGP", "PHL"], "sea_note": "东南亚渗透率最高的高端梯队" },
-    { "id": "sofitel-pullman", "name_zh": "索菲特 / 铂尔曼", "name_en": "Sofitel / Pullman", "group_id": "accor", "group_name": "雅高集团", "camp": "global", "tier": "upper_upscale", "tier_label": "高端", "positioning": "法式格调高端商务与度假", "sea_countries": ["THA", "VNM", "IDN", "SGP", "MYS", "PHL"], "sea_note": "越南与印尼高端商旅高密度覆盖" },
-    { "id": "dusit-thani", "name_zh": "都喜天丽", "name_en": "Dusit Thani", "group_id": "dusit", "group_name": "都喜国际", "camp": "sea_local", "tier": "upper_upscale", "tier_label": "高端", "positioning": "泰式经典高端款待", "sea_countries": ["THA", "SGP", "PHL", "VNM"], "sea_note": "曼谷旗舰重装归来，菲律宾深耕多年" },
-
-    { "id": "courtyard", "name_zh": "万怡", "name_en": "Courtyard by Marriott", "group_id": "marriott", "group_name": "万豪国际", "camp": "global", "tier": "upscale", "tier_label": "中高端", "positioning": "国际标准化商务与休闲精选", "sea_countries": ["THA", "IDN", "MYS", "SGP", "VNM", "PHL"], "sea_note": "东南亚扩张最快的万豪主力之一" },
-    { "id": "doubletree", "name_zh": "希尔顿逸林", "name_en": "DoubleTree by Hilton", "group_id": "hilton", "group_name": "希尔顿集团", "camp": "global", "tier": "upscale", "tier_label": "中高端", "positioning": "高翻牌友好度中高端全服务", "sea_countries": ["SGP", "MYS", "THA", "IDN", "VNM"], "sea_note": "马来西亚布局极密，新加坡新店开业" },
-    { "id": "voco", "name_zh": "voco", "name_en": "voco Hotels", "group_id": "ihg", "group_name": "洲际酒店", "camp": "global", "tier": "upscale", "tier_label": "中高端", "positioning": "专为存量翻牌打造的中高端品牌", "sea_countries": ["SGP", "THA", "VNM", "IDN"], "sea_note": "新加坡乌节路翻牌标杆，东南亚增速快" },
-    { "id": "avani", "name_zh": "安凡尼", "name_en": "Avani Hotels & Resorts", "group_id": "minor", "group_name": "美诺酒店", "camp": "sea_local", "tier": "upscale", "tier_label": "中高端", "positioning": "年轻活力都市与海岛中高端", "sea_countries": ["THA", "SGP", "MYS", "VNM", "LAO", "KHM"], "sea_note": "刚官宣首入新加坡丹戎巴葛" },
-    { "id": "intercity", "name_zh": "城际酒店 / 桔子水晶", "name_en": "IntercityHotel / Crystal Orange", "group_id": "hworld", "group_name": "华住集团", "camp": "china", "tier": "upscale", "tier_label": "中高端", "positioning": "德系商旅基因 + 中国高效运营中高端", "sea_countries": ["SGP", "THA"], "sea_note": "华住海外拓展核心中高端载体" },
-    { "id": "atour-brand", "name_zh": "亚朵 / 亚朵S", "name_en": "Atour / Atour S", "group_id": "atour", "group_name": "亚朵集团", "camp": "china", "tier": "upscale", "tier_label": "中高端", "positioning": "人文体验与睡眠零售中高端", "sea_countries": ["SGP"], "sea_note": "国内中高端坪效与复购标杆，出海潜力受关注" },
-
-    { "id": "novotel-mercure", "name_zh": "诺富特 / 美居", "name_en": "Novotel / Mercure", "group_id": "accor", "group_name": "雅高集团", "camp": "global", "tier": "midscale", "tier_label": "中端", "positioning": "东南亚市占率最高的中端双核", "sea_countries": ["IDN", "THA", "VNM", "MYS", "SGP", "PHL"], "sea_note": "印尼与泰国存量翻牌绝对主力" },
-    { "id": "holiday-inn-exp", "name_zh": "智选假日", "name_en": "Holiday Inn Express", "group_id": "ihg", "group_name": "洲际酒店", "camp": "global", "tier": "midscale", "tier_label": "中端", "positioning": "高坪效国际精选服务标杆", "sea_countries": ["THA", "SGP", "IDN", "MYS", "PHL", "VNM"], "sea_note": "商旅刚需与机场商圈常青树" },
-    { "id": "fairfield", "name_zh": "万枫", "name_en": "Fairfield by Marriott", "group_id": "marriott", "group_name": "万豪国际", "camp": "global", "tier": "midscale", "tier_label": "中端", "positioning": "简洁高效的国际中端精选", "sea_countries": ["IDN", "MYS", "VNM", "PHL", "KHM"], "sea_note": "加速渗透印尼与马来西亚二线城市" },
-    { "id": "aston", "name_zh": "Aston", "name_en": "Aston Hotels", "group_id": "archipelago", "group_name": "群岛酒店集团", "camp": "sea_local", "tier": "midscale", "tier_label": "中端", "positioning": "印尼本土国民中端商务与会展龙头", "sea_countries": ["IDN", "MYS", "PHL"], "sea_note": "印尼二三线城市绝对霸主，出海印尼必研究竞对" },
-    { "id": "metropolo-lavande", "name_zh": "锦江都城 / 麗枫", "name_en": "Metropolo / Lavande", "group_id": "jinjiang", "group_name": "锦江国际", "camp": "china", "tier": "midscale", "tier_label": "中端", "positioning": "中国中端连锁出海主力阵容", "sea_countries": ["MYS", "IDN", "VNM", "LAO", "PHL"], "sea_note": "依托 RJJ 合资平台快速落地吉隆坡、雅加达等地" },
-    { "id": "ji-hotel", "name_zh": "全季酒店", "name_en": "JI Hotel", "group_id": "hworld", "group_name": "华住集团", "camp": "china", "tier": "midscale", "tier_label": "中端", "positioning": "东方美学标准化国民中端", "sea_countries": ["SGP"], "sea_note": "新加坡乌节路海外标杆店验证口碑" },
-
-    { "id": "ibis", "name_zh": "宜必思 / 宜必思尚品", "name_en": "ibis / ibis Styles", "group_id": "accor", "group_name": "雅高集团", "camp": "global", "tier": "economy", "tier_label": "经济型", "positioning": "东南亚最成熟的国际经济型连锁", "sea_countries": ["IDN", "THA", "SGP", "MYS", "VNM", "PHL"], "sea_note": "在印尼与泰国拥有极高网点密度" },
-    { "id": "favehotel", "name_zh": "favehotel", "name_en": "favehotel", "group_id": "archipelago", "group_name": "群岛酒店集团", "camp": "sea_local", "tier": "economy", "tier_label": "经济型", "positioning": "印尼高性价比经济连锁龙头", "sea_countries": ["IDN", "MYS"], "sea_note": "高度标准化本土经济型代表" },
-    { "id": "7days", "name_zh": "7天酒店 / 锦江之星", "name_en": "7 Days / Jinjiang Inn", "group_id": "jinjiang", "group_name": "锦江国际", "camp": "china", "tier": "economy", "tier_label": "经济型", "positioning": "高周转轻资产经济型出海", "sea_countries": ["MYS", "IDN", "PHL", "LAO"], "sea_note": "切入东南亚大众商旅与华人圈客群" },
-    { "id": "thank-u", "name_zh": "尚客优 / 兰欧", "name_en": "Thank U / Lanou", "group_id": "sunmei", "group_name": "尚美数智", "camp": "china", "tier": "economy", "tier_label": "经济型", "positioning": "小体量存量物业快改造经济与轻中端", "sea_countries": ["THA", "IDN", "MYS"], "sea_note": "推出海外定制模型与供应链输出" },
-
-    { "id": "tribe-moxy", "name_zh": "TRIBE / greet", "name_en": "TRIBE / greet", "group_id": "accor", "group_name": "雅高集团", "camp": "global", "tier": "lifestyle", "tier_label": "生活方式", "positioning": "强设计感与社交大堂年轻潮牌", "sea_countries": ["IDN", "THA", "SGP", "VNM"], "sea_note": "巴厘岛、曼谷与新加坡高速扩张" },
-    { "id": "canopy-tapestry", "name_zh": "Canopy / Tapestry", "name_en": "Canopy / Tapestry Collection", "group_id": "hilton", "group_name": "希尔顿集团", "camp": "global", "tier": "lifestyle", "tier_label": "生活方式", "positioning": "在地文化生活方式与软品牌集合", "sea_countries": ["VNM", "THA", "MYS"], "sea_note": "富国岛与清迈新签主力，软品牌极利翻牌" },
-    { "id": "standard-alila", "name_zh": "The Standard / Alila", "name_en": "The Standard / Alila", "group_id": "hyatt", "group_name": "凯悦酒店", "camp": "global", "tier": "lifestyle", "tier_label": "生活方式", "positioning": "设计潮奢与顶级度假生活方式", "sea_countries": ["THA", "SGP", "IDN", "MYS"], "sea_note": "曼谷、华欣、新加坡与巴厘岛网红地标" },
-
-    { "id": "ascott-citadines", "name_zh": "雅诗阁 / 馨乐庭 / lyf", "name_en": "Ascott / Citadines / lyf", "group_id": "ascott", "group_name": "雅诗阁", "camp": "sea_local", "tier": "serviced_apt", "tier_label": "服务式公寓", "positioning": "跨国长短租与共享居住全球龙头", "sea_countries": ["SGP", "IDN", "VNM", "THA", "MYS", "PHL"], "sea_note": "lyf 在东南亚年轻都市旅居赛道增速极快" },
-    { "id": "oakwood-somerset", "name_zh": "奥克伍德 / 盛捷", "name_en": "Oakwood / Somerset", "group_id": "ascott", "group_name": "雅诗阁", "camp": "sea_local", "tier": "serviced_apt", "tier_label": "服务式公寓", "positioning": "外派高管与家庭长住公寓", "sea_countries": ["SGP", "VNM", "IDN", "THA", "MYS", "PHL"], "sea_note": "中资外派人员与跨国企业长租核心承接方" }
+    {
+      "id": "raffles",
+      "name_zh": "莱佛士",
+      "name_en": "Raffles",
+      "group_id": "accor",
+      "group_name": "雅高集团",
+      "camp": "global",
+      "tier": "luxury",
+      "tier_label": "奢华",
+      "positioning": "百年传奇奢华地标",
+      "sea_countries": [
+        "SGP",
+        "IDN",
+        "KHM",
+        "PHL"
+      ],
+      "sea_note": "新加坡母舰+巴厘岛、金边、马尼拉"
+    },
+    {
+      "id": "waldorf",
+      "name_zh": "华尔道夫",
+      "name_en": "Waldorf Astoria",
+      "group_id": "hilton",
+      "group_name": "希尔顿集团",
+      "camp": "global",
+      "tier": "luxury",
+      "tier_label": "奢华",
+      "positioning": "旗舰奢华与城市地标",
+      "sea_countries": [
+        "THA",
+        "IDN",
+        "MYS",
+        "VNM"
+      ],
+      "sea_note": "曼谷标杆开业，雅加达/吉隆坡在建"
+    },
+    {
+      "id": "park-hyatt",
+      "name_zh": "柏悦",
+      "name_en": "Park Hyatt",
+      "group_id": "hyatt",
+      "group_name": "凯悦酒店",
+      "camp": "global",
+      "tier": "luxury",
+      "tier_label": "奢华",
+      "positioning": "低调私邸式当代奢华",
+      "sea_countries": [
+        "THA",
+        "VNM",
+        "IDN",
+        "KHM",
+        "MYS"
+      ],
+      "sea_note": "西贡、曼谷、雅加达、吉隆坡地标"
+    },
+    {
+      "id": "six-senses",
+      "name_zh": "六善",
+      "name_en": "Six Senses",
+      "group_id": "ihg",
+      "group_name": "洲际酒店",
+      "camp": "global",
+      "tier": "luxury",
+      "tier_label": "奢华",
+      "positioning": "生态疗愈与隐世奢华",
+      "sea_countries": [
+        "THA",
+        "VNM",
+        "IDN",
+        "KHM"
+      ],
+      "sea_note": "东南亚海岛隐奢标杆"
+    },
+    {
+      "id": "ritz-carlton",
+      "name_zh": "丽思卡尔顿",
+      "name_en": "The Ritz-Carlton",
+      "group_id": "marriott",
+      "group_name": "万豪国际",
+      "camp": "global",
+      "tier": "luxury",
+      "tier_label": "奢华",
+      "positioning": "经典地标奢华与顶级海岛度假村",
+      "sea_countries": [
+        "SGP",
+        "IDN",
+        "MYS",
+        "THA"
+      ],
+      "sea_note": "巴厘岛、新加坡、吉隆坡、曼谷标杆"
+    },
+    {
+      "id": "st-regis",
+      "name_zh": "瑞吉",
+      "name_en": "St. Regis",
+      "group_id": "marriott",
+      "group_name": "万豪国际",
+      "camp": "global",
+      "tier": "luxury",
+      "tier_label": "奢华",
+      "positioning": "管家服务奢华代表",
+      "sea_countries": [
+        "SGP",
+        "IDN",
+        "MYS",
+        "THA"
+      ],
+      "sea_note": "巴厘岛与兰卡威高 ADR 标杆"
+    },
+    {
+      "id": "anantara",
+      "name_zh": "安纳塔拉",
+      "name_en": "Anantara",
+      "group_id": "minor",
+      "group_name": "美诺酒店",
+      "camp": "sea_local",
+      "tier": "luxury",
+      "tier_label": "奢华",
+      "positioning": "东南亚本土顶级文化度假奢华",
+      "sea_countries": [
+        "THA",
+        "IDN",
+        "VNM",
+        "MYS",
+        "KHM",
+        "LAO"
+      ],
+      "sea_note": "泰国本土出海全球的奢华名片"
+    },
+    {
+      "id": "movenpick",
+      "name_zh": "瑞享",
+      "name_en": "Mövenpick",
+      "group_id": "accor",
+      "group_name": "雅高集团",
+      "camp": "global",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "positioning": "瑞士基因高端度假与美食体验",
+      "sea_countries": [
+        "THA",
+        "VNM",
+        "IDN",
+        "PHL",
+        "KHM"
+      ],
+      "sea_note": "泰国海岛与越南度假项目主力"
+    },
+    {
+      "id": "sofitel-pullman",
+      "name_zh": "索菲特 / 铂尔曼",
+      "name_en": "Sofitel / Pullman",
+      "group_id": "accor",
+      "group_name": "雅高集团",
+      "camp": "global",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "positioning": "法式格调高端商务与度假",
+      "sea_countries": [
+        "THA",
+        "VNM",
+        "IDN",
+        "SGP",
+        "MYS",
+        "PHL"
+      ],
+      "sea_note": "越南与印尼高端商旅高密度覆盖"
+    },
+    {
+      "id": "dusit-thani",
+      "name_zh": "都喜天丽",
+      "name_en": "Dusit Thani",
+      "group_id": "dusit",
+      "group_name": "都喜国际",
+      "camp": "sea_local",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "positioning": "泰式经典高端款待",
+      "sea_countries": [
+        "THA",
+        "SGP",
+        "PHL",
+        "VNM"
+      ],
+      "sea_note": "曼谷旗舰重装归来，菲律宾深耕多年"
+    },
+    {
+      "id": "signia",
+      "name_zh": "Signia by Hilton",
+      "name_en": "Signia by Hilton",
+      "group_id": "hilton",
+      "group_name": "希尔顿集团",
+      "camp": "global",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "positioning": "大型会展 MICE 与高端度假",
+      "sea_countries": [
+        "VNM"
+      ],
+      "sea_note": "富国岛首次落子东南亚"
+    },
+    {
+      "id": "grand-hyatt",
+      "name_zh": "君悦",
+      "name_en": "Grand Hyatt",
+      "group_id": "hyatt",
+      "group_name": "凯悦酒店",
+      "camp": "global",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "positioning": "城市旗舰高端会展与度假",
+      "sea_countries": [
+        "THA",
+        "IDN",
+        "MYS",
+        "SGP",
+        "VNM"
+      ],
+      "sea_note": "曼谷、巴厘岛、吉隆坡与新加坡商务旗舰"
+    },
+    {
+      "id": "intercontinental",
+      "name_zh": "洲际",
+      "name_en": "InterContinental",
+      "group_id": "ihg",
+      "group_name": "洲际酒店",
+      "camp": "global",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "positioning": "国际商旅与大型海岛度假高端",
+      "sea_countries": [
+        "THA",
+        "VNM",
+        "IDN",
+        "SGP",
+        "MYS"
+      ],
+      "sea_note": "富国岛、岘港、巴厘岛及核心首都全覆盖"
+    },
+    {
+      "id": "jw-sheraton",
+      "name_zh": "喜来登 / 万丽",
+      "name_en": "Sheraton / Renaissance",
+      "group_id": "marriott",
+      "group_name": "万豪国际",
+      "camp": "global",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "positioning": "主力高端商务与会议度假",
+      "sea_countries": [
+        "THA",
+        "VNM",
+        "IDN",
+        "MYS",
+        "SGP",
+        "PHL"
+      ],
+      "sea_note": "东南亚渗透率最高的高端梯队"
+    },
+    {
+      "id": "atour-brand",
+      "name_zh": "亚朵 / 亚朵S",
+      "name_en": "Atour / Atour S",
+      "group_id": "atour",
+      "group_name": "亚朵集团",
+      "camp": "china",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "positioning": "人文体验与睡眠零售中高端",
+      "sea_countries": [
+        "SGP"
+      ],
+      "sea_note": "国内中高端坪效与复购标杆，出海潜力受关注"
+    },
+    {
+      "id": "doubletree",
+      "name_zh": "希尔顿逸林",
+      "name_en": "DoubleTree by Hilton",
+      "group_id": "hilton",
+      "group_name": "希尔顿集团",
+      "camp": "global",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "positioning": "高翻牌友好度中高端全服务",
+      "sea_countries": [
+        "SGP",
+        "MYS",
+        "THA",
+        "IDN",
+        "VNM"
+      ],
+      "sea_note": "马来西亚布局极密，新加坡新店开业"
+    },
+    {
+      "id": "intercity",
+      "name_zh": "城际酒店 / 桔子水晶",
+      "name_en": "IntercityHotel / Crystal Orange",
+      "group_id": "hworld",
+      "group_name": "华住集团",
+      "camp": "china",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "positioning": "德系商旅基因 + 中国高效运营中高端",
+      "sea_countries": [
+        "SGP",
+        "THA"
+      ],
+      "sea_note": "华住海外拓展核心中高端载体"
+    },
+    {
+      "id": "voco",
+      "name_zh": "voco",
+      "name_en": "voco Hotels",
+      "group_id": "ihg",
+      "group_name": "洲际酒店",
+      "camp": "global",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "positioning": "专为存量翻牌打造的中高端品牌",
+      "sea_countries": [
+        "SGP",
+        "THA",
+        "VNM",
+        "IDN"
+      ],
+      "sea_note": "新加坡乌节路翻牌标杆，东南亚增速快"
+    },
+    {
+      "id": "courtyard",
+      "name_zh": "万怡",
+      "name_en": "Courtyard by Marriott",
+      "group_id": "marriott",
+      "group_name": "万豪国际",
+      "camp": "global",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "positioning": "国际标准化商务与休闲精选",
+      "sea_countries": [
+        "THA",
+        "IDN",
+        "MYS",
+        "SGP",
+        "VNM",
+        "PHL"
+      ],
+      "sea_note": "东南亚扩张最快的万豪主力之一"
+    },
+    {
+      "id": "avani",
+      "name_zh": "安凡尼",
+      "name_en": "Avani Hotels & Resorts",
+      "group_id": "minor",
+      "group_name": "美诺酒店",
+      "camp": "sea_local",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "positioning": "年轻活力都市与海岛中高端",
+      "sea_countries": [
+        "THA",
+        "SGP",
+        "MYS",
+        "VNM",
+        "LAO",
+        "KHM"
+      ],
+      "sea_note": "刚官宣首入新加坡丹戎巴葛"
+    },
+    {
+      "id": "novotel-mercure",
+      "name_zh": "诺富特 / 美居",
+      "name_en": "Novotel / Mercure",
+      "group_id": "accor",
+      "group_name": "雅高集团",
+      "camp": "global",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "东南亚市占率最高的中端双核",
+      "sea_countries": [
+        "IDN",
+        "THA",
+        "VNM",
+        "MYS",
+        "SGP",
+        "PHL"
+      ],
+      "sea_note": "印尼与泰国存量翻牌绝对主力"
+    },
+    {
+      "id": "aston",
+      "name_zh": "Aston",
+      "name_en": "Aston Hotels",
+      "group_id": "archipelago",
+      "group_name": "群岛酒店集团",
+      "camp": "sea_local",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "印尼本土国民中端商务与会展龙头",
+      "sea_countries": [
+        "IDN",
+        "MYS",
+        "PHL"
+      ],
+      "sea_note": "印尼二三线城市绝对霸主，出海印尼必研究竞对"
+    },
+    {
+      "id": "cosi",
+      "name_zh": "COSI",
+      "name_en": "COSI",
+      "group_id": "centara",
+      "group_name": "盛泰乐酒店",
+      "camp": "sea_local",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "泰式极简数字化中端",
+      "sea_countries": [
+        "THA",
+        "VNM",
+        "LAO"
+      ],
+      "sea_note": "盛泰乐年轻中端试验品牌，小而轻"
+    },
+    {
+      "id": "echarm",
+      "name_zh": "宜尚",
+      "name_en": "Echarm",
+      "group_id": "dossen",
+      "group_name": "东呈集团",
+      "camp": "china",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "轻中端商旅加盟",
+      "sea_countries": [
+        "MYS",
+        "IDN"
+      ],
+      "sea_note": "与城市便捷形成双价位带组合"
+    },
+    {
+      "id": "hampton",
+      "name_zh": "希尔顿欢朋",
+      "name_en": "Hampton by Hilton",
+      "group_id": "hilton",
+      "group_name": "希尔顿集团",
+      "camp": "global",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "高性价比国际中端精选服务",
+      "sea_countries": [
+        "IDN",
+        "THA",
+        "VNM",
+        "PHL"
+      ],
+      "sea_note": "东南亚中端加盟增速最快品牌之一"
+    },
+    {
+      "id": "ji-hotel",
+      "name_zh": "全季酒店",
+      "name_en": "JI Hotel",
+      "group_id": "hworld",
+      "group_name": "华住集团",
+      "camp": "china",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "东方美学标准化国民中端",
+      "sea_countries": [
+        "SGP"
+      ],
+      "sea_note": "新加坡乌节路海外标杆店验证口碑"
+    },
+    {
+      "id": "holiday-inn-exp",
+      "name_zh": "智选假日",
+      "name_en": "Holiday Inn Express",
+      "group_id": "ihg",
+      "group_name": "洲际酒店",
+      "camp": "global",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "高坪效国际精选服务标杆",
+      "sea_countries": [
+        "THA",
+        "SGP",
+        "IDN",
+        "MYS",
+        "PHL",
+        "VNM"
+      ],
+      "sea_note": "商旅刚需与机场商圈常青树"
+    },
+    {
+      "id": "metropolo-lavande",
+      "name_zh": "锦江都城 / 麗枫",
+      "name_en": "Metropolo / Lavande",
+      "group_id": "jinjiang",
+      "group_name": "锦江国际",
+      "camp": "china",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "中国中端连锁出海主力阵容",
+      "sea_countries": [
+        "MYS",
+        "IDN",
+        "VNM",
+        "LAO",
+        "PHL"
+      ],
+      "sea_note": "依托 RJJ 合资平台快速落地吉隆坡、雅加达等地"
+    },
+    {
+      "id": "fairfield",
+      "name_zh": "万枫",
+      "name_en": "Fairfield by Marriott",
+      "group_id": "marriott",
+      "group_name": "万豪国际",
+      "camp": "global",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "简洁高效的国际中端精选",
+      "sea_countries": [
+        "IDN",
+        "MYS",
+        "VNM",
+        "PHL",
+        "KHM"
+      ],
+      "sea_note": "加速渗透印尼与马来西亚二线城市"
+    },
+    {
+      "id": "ibis",
+      "name_zh": "宜必思 / 宜必思尚品",
+      "name_en": "ibis / ibis Styles",
+      "group_id": "accor",
+      "group_name": "雅高集团",
+      "camp": "global",
+      "tier": "economy",
+      "tier_label": "经济型",
+      "positioning": "东南亚最成熟的国际经济型连锁",
+      "sea_countries": [
+        "IDN",
+        "THA",
+        "SGP",
+        "MYS",
+        "VNM",
+        "PHL"
+      ],
+      "sea_note": "在印尼与泰国拥有极高网点密度"
+    },
+    {
+      "id": "favehotel",
+      "name_zh": "favehotel",
+      "name_en": "favehotel",
+      "group_id": "archipelago",
+      "group_name": "群岛酒店集团",
+      "camp": "sea_local",
+      "tier": "economy",
+      "tier_label": "经济型",
+      "positioning": "印尼高性价比经济连锁龙头",
+      "sea_countries": [
+        "IDN",
+        "MYS"
+      ],
+      "sea_note": "高度标准化本土经济型代表"
+    },
+    {
+      "id": "home-inn",
+      "name_zh": "如家",
+      "name_en": "Home Inn",
+      "group_id": "btg",
+      "group_name": "首旅如家",
+      "camp": "china",
+      "tier": "economy",
+      "tier_label": "经济型",
+      "positioning": "国民级经济型标准化连锁",
+      "sea_countries": [
+        "THA",
+        "SGP"
+      ],
+      "sea_note": "出海尚处早期探索，以华人客源城市为试点"
+    },
+    {
+      "id": "city-comfort",
+      "name_zh": "城市便捷",
+      "name_en": "City Comfort Inn",
+      "group_id": "dossen",
+      "group_name": "东呈集团",
+      "camp": "china",
+      "tier": "economy",
+      "tier_label": "经济型",
+      "positioning": "小体量高周转经济型加盟",
+      "sea_countries": [
+        "MYS",
+        "THA",
+        "VNM"
+      ],
+      "sea_note": "东呈出海主力，主打 60-100 间房存量物业"
+    },
+    {
+      "id": "7days",
+      "name_zh": "7天酒店 / 锦江之星",
+      "name_en": "7 Days / Jinjiang Inn",
+      "group_id": "jinjiang",
+      "group_name": "锦江国际",
+      "camp": "china",
+      "tier": "economy",
+      "tier_label": "经济型",
+      "positioning": "高周转轻资产经济型出海",
+      "sea_countries": [
+        "MYS",
+        "IDN",
+        "PHL",
+        "LAO"
+      ],
+      "sea_note": "切入东南亚大众商旅与华人圈客群"
+    },
+    {
+      "id": "thank-u",
+      "name_zh": "尚客优 / 兰欧",
+      "name_en": "Thank U / Lanou",
+      "group_id": "sunmei",
+      "group_name": "尚美数智",
+      "camp": "china",
+      "tier": "economy",
+      "tier_label": "经济型",
+      "positioning": "小体量存量物业快改造经济与轻中端",
+      "sea_countries": [
+        "THA",
+        "IDN",
+        "MYS"
+      ],
+      "sea_note": "推出海外定制模型与供应链输出"
+    },
+    {
+      "id": "tribe-moxy",
+      "name_zh": "TRIBE / greet",
+      "name_en": "TRIBE / greet",
+      "group_id": "accor",
+      "group_name": "雅高集团",
+      "camp": "global",
+      "tier": "lifestyle",
+      "tier_label": "生活方式",
+      "positioning": "强设计感与社交大堂年轻潮牌",
+      "sea_countries": [
+        "IDN",
+        "THA",
+        "SGP",
+        "VNM"
+      ],
+      "sea_note": "巴厘岛、曼谷与新加坡高速扩张"
+    },
+    {
+      "id": "canopy-tapestry",
+      "name_zh": "Canopy / Tapestry",
+      "name_en": "Canopy / Tapestry Collection",
+      "group_id": "hilton",
+      "group_name": "希尔顿集团",
+      "camp": "global",
+      "tier": "lifestyle",
+      "tier_label": "生活方式",
+      "positioning": "在地文化生活方式与软品牌集合",
+      "sea_countries": [
+        "VNM",
+        "THA",
+        "MYS"
+      ],
+      "sea_note": "富国岛与清迈新签主力，软品牌极利翻牌"
+    },
+    {
+      "id": "standard-alila",
+      "name_zh": "The Standard / Alila",
+      "name_en": "The Standard / Alila",
+      "group_id": "hyatt",
+      "group_name": "凯悦酒店",
+      "camp": "global",
+      "tier": "lifestyle",
+      "tier_label": "生活方式",
+      "positioning": "设计潮奢与顶级度假生活方式",
+      "sea_countries": [
+        "THA",
+        "SGP",
+        "IDN",
+        "MYS"
+      ],
+      "sea_note": "曼谷、华欣、新加坡与巴厘岛网红地标"
+    },
+    {
+      "id": "aloft",
+      "name_zh": "雅乐轩",
+      "name_en": "Aloft",
+      "group_id": "marriott",
+      "group_name": "万豪国际",
+      "camp": "global",
+      "tier": "lifestyle",
+      "tier_label": "生活方式",
+      "positioning": "年轻社交中高端生活方式",
+      "sea_countries": [
+        "MYS",
+        "THA",
+        "IDN",
+        "PHL"
+      ],
+      "sea_note": "马来西亚与泰国二线城市扩张主力"
+    },
+    {
+      "id": "w-hotels",
+      "name_zh": "W 酒店",
+      "name_en": "W Hotels",
+      "group_id": "marriott",
+      "group_name": "万豪国际",
+      "camp": "global",
+      "tier": "lifestyle",
+      "tier_label": "生活方式",
+      "positioning": "潮流设计奢华生活方式",
+      "sea_countries": [
+        "THA",
+        "IDN",
+        "MYS",
+        "SGP",
+        "VNM"
+      ],
+      "sea_note": "曼谷、巴厘岛、吉隆坡与新加坡社交地标"
+    },
+    {
+      "id": "ascott-citadines",
+      "name_zh": "雅诗阁 / 馨乐庭 / lyf",
+      "name_en": "Ascott / Citadines / lyf",
+      "group_id": "ascott",
+      "group_name": "雅诗阁",
+      "camp": "sea_local",
+      "tier": "serviced_apt",
+      "tier_label": "服务式公寓",
+      "positioning": "跨国长短租与共享居住全球龙头",
+      "sea_countries": [
+        "SGP",
+        "IDN",
+        "VNM",
+        "THA",
+        "MYS",
+        "PHL"
+      ],
+      "sea_note": "lyf 在东南亚年轻都市旅居赛道增速极快"
+    },
+    {
+      "id": "oakwood-somerset",
+      "name_zh": "奥克伍德 / 盛捷",
+      "name_en": "Oakwood / Somerset",
+      "group_id": "ascott",
+      "group_name": "雅诗阁",
+      "camp": "sea_local",
+      "tier": "serviced_apt",
+      "tier_label": "服务式公寓",
+      "positioning": "外派高管与家庭长住公寓",
+      "sea_countries": [
+        "SGP",
+        "VNM",
+        "IDN",
+        "THA",
+        "MYS",
+        "PHL"
+      ],
+      "sea_note": "中资外派人员与跨国企业长租核心承接方"
+    }
   ]
 }
