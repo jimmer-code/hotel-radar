@@ -33,7 +33,9 @@
       "partner": "本土业主",
       "summary": "依托 Bonvoy 会员体系推进精选服务品牌翻牌落地",
       "source_name": "Skift",
-      "source_url": "https://skift.com/"
+      "source_url": "https://skift.com/",
+      "iata_code": "MNL",
+      "origin_code": "USA"
     },
     {
       "id": "sg-20261126-05",
@@ -64,7 +66,9 @@
       "partner": "本土开发伙伴",
       "summary": "发力东南亚存量翻牌，加速下沉印尼二线与泰国生活方式赛道",
       "source_name": "Hotel Management Network",
-      "source_url": "https://www.hotelmanagement-network.com/"
+      "source_url": "https://www.hotelmanagement-network.com/",
+      "iata_code": "BKK",
+      "origin_code": "LON"
     },
     {
       "id": "sg-20261126-04",
@@ -95,7 +99,9 @@
       "partner": "未披露",
       "summary": "泰国美诺旗下 Avani 品牌首次进入新加坡核心商务区",
       "source_name": "TopHotel News",
-      "source_url": "https://tophotel.news/"
+      "source_url": "https://tophotel.news/",
+      "iata_code": "SIN",
+      "origin_code": "BKK"
     },
     {
       "id": "sg-20261126-03",
@@ -126,7 +132,9 @@
       "partner": "多家本土业主",
       "summary": "印尼中端与生活方式持续签约，经济潮牌 greet 首进曼谷",
       "source_name": "TTG Asia",
-      "source_url": "https://www.ttgasia.com/"
+      "source_url": "https://www.ttgasia.com/",
+      "iata_code": "CGK",
+      "origin_code": "PAR"
     },
     {
       "id": "sg-20261126-02",
@@ -157,7 +165,9 @@
       "partner": "RIYAZ / RJJ Hotels",
       "summary": "通过本土合资公司推进马印越老多国中端与经济型轻资产落地",
       "source_name": "环球旅讯",
-      "source_url": "https://www.traveldaily.cn/hotel/"
+      "source_url": "https://www.traveldaily.cn/hotel/",
+      "iata_code": "KUL",
+      "origin_code": "SHA"
     },
     {
       "id": "sg-20261126-01",
@@ -188,7 +198,9 @@
       "partner": "Sun Group",
       "summary": "与越南太阳集团打包签下4家酒店，Signia 品牌首次进入东南亚",
       "source_name": "Hospitality Net",
-      "source_url": "https://www.hospitalitynet.org/"
+      "source_url": "https://www.hospitalitynet.org/",
+      "iata_code": "PQC",
+      "origin_code": "USA"
     }
   ]
 }

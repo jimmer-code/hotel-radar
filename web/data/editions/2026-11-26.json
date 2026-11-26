@@ -67,7 +67,28 @@
           "url": "https://www.hospitalitynet.org/",
           "published_at": "2026-11-25T14:20:00Z"
         }
-      ]
+      ],
+      "iata_code": "PQC",
+      "deep_analysis": {
+        "read_minutes": 4,
+        "lede": "这不是一笔普通的海岛签约，而是国际巨头在越南用「多品牌打包 + 绑定本土超级财团」锁死核心目的地供给的教科书级样本。",
+        "deal_structure": "交易采用单一大业主多品牌战略打包（Master Partnership）结构，合作方为越南文旅地产龙头 Sun Group，在富国岛 Hon Thom 岛等片区一次性落子 4 家酒店、合计逾 2,360 间客房。产品梯度上由首次进入东南亚的 Signia by Hilton 承接大型会展与高端度假客群，搭配 Canopy 与 Tapestry Collection 吸收年轻生活方式与个性化旅宿流量，形成片区内客源互补、避免单一品牌内耗。",
+        "competitive_impact": "越南富国岛与岘港过去长期由雅高（Accor）及万豪占据先发优势；希尔顿此次通过 Sun Group 一次性放量超 2,360 间，使其在越南核心度假走廊的在建体量跃升一个台阶，同时把高端 MICE 会展与生活方式两条赛道同步卡位，对周边缺乏大业主背书的中高端单体项目形成显著虹吸。",
+        "china_playbook": "对中国酒管与出海投资方而言，越南一线海岛核心地段已进入「财团寡头化」阶段，单店竞标拿地或逐一谈物业不仅成本高且极易被挤压。更现实的路径有二：一是切入越南北部/南部中资制造业产业带（北宁、海防、平阳、胡志明外围），用 55–110 美元标准化中端商旅产品填补供给断层；二是若进入旅游城市，优先以「轻改造翻牌」切入存量单体物业。",
+        "risk_redlines": "富国岛近年国际高端新供给密集投放，淡旺季入住率波动幅度大，测算项目回本周期切忌按旺季 ADR 线性外推；同时跨国重资产拿地审批周期长、外资土地使用权合规条款复杂，严禁在未核清业主资金链与片区配套进度前签硬性保底条款。",
+        "evidence_points": [
+          {
+            "claim": "希尔顿与 Sun Group 扩大合作，在越南富国岛新增 4 家酒店、合计超 2,360 间客房",
+            "source_name": "Hospitality Net",
+            "tier": "T1"
+          },
+          {
+            "claim": "Signia by Hilton 迎来东南亚首秀，配套落地 Canopy 与 Tapestry Collection",
+            "source_name": "Hospitality Net",
+            "tier": "T1"
+          }
+        ]
+      }
     },
     {
       "id": "st-20261126-02",
@@ -120,7 +141,28 @@
           "url": "https://www.traveldaily.cn/hotel/",
           "published_at": "2026-11-25T11:00:00Z"
         }
-      ]
+      ],
+      "iata_code": "KUL",
+      "deep_analysis": {
+        "read_minutes": 4,
+        "lede": "中国头部连锁酒管出海东南亚已从「零星试水旗舰店」跨入「本地合资平台规模化复制」的新阶段。",
+        "deal_structure": "锦江酒店（中国区）选择与马来西亚本土酒管集团 RIYAZ 成立合资运营平台（RJJ Hotels），以轻资产特许与委托管理模式向马来西亚、印度尼西亚、越南、老挝等六国同步铺开。品牌输出覆盖经济型（7天、锦江之星）与中端主力（锦江都城、麗枫），由中方输出会员系统、数智化 PMS 与全球集采供应链（GPP），本地合资伙伴负责业主关系、属地牌照、合规与在地团队搭建。",
+        "competitive_impact": "国际五大集团在东南亚中端以下市场受限于高昂的国际标准筹建成本与管理费，长期存在 35–85 美元价格带供给老化问题；本地巨头（如印尼群岛集团 Aston / favehotel）虽网点密，但在智能筹建与供应链迭代速度上弱于中国连锁。锦江此举把国内磨砺十余年的「模块化快装 + 低人房比」能力直接导入东南亚大众商旅带，正面切入国际品牌下沉难、本土单体效率低的夹缝。",
+        "china_playbook": "对计划出海的中国中端与经济型品牌，合资平台（JV）+ 本地化品牌适配是目前试错成本最低的破局模板：第一步聚焦马来西亚（中文商旅友好、合规透明）跑通单店财务模型；第二步把国内成熟供应链打包输出，将单房筹建成本压至当地同类新建项目的 70%–80%；第三步在合资协议中前置管理权、品牌标准与退出机制。",
+        "risk_redlines": "合资模式最大隐患在于「签得多、开业慢、运营走样」——东南亚各地消防、酒牌、清真餐饮合规及劳工配额差异极大；若仅靠中方远程督导而缺乏真正扎根当地的区域运营总监与工程筹建团队，极易出现工期延误与服务口碑滑坡。",
+        "evidence_points": [
+          {
+            "claim": "锦江携手马来西亚本土酒管伙伴设立合资平台，面向马、印、越、老等六国推进轻资产落地",
+            "source_name": "环球旅讯",
+            "tier": "T1"
+          },
+          {
+            "claim": "主力输出锦江都城、麗枫、7天等经济与中端品牌，结合数智化与全球集采供应链优势",
+            "source_name": "环球旅讯",
+            "tier": "T1"
+          }
+        ]
+      }
     },
     {
       "id": "st-20261126-03",
@@ -174,7 +216,28 @@
           "url": "https://www.ttgasia.com/",
           "published_at": "2026-11-25T09:15:00Z"
         }
-      ]
+      ],
+      "iata_code": "CGK",
+      "deep_analysis": {
+        "read_minutes": 3,
+        "lede": "雅高在印尼与泰国的深厚根基说明：东南亚不是单一的奢华度假市场，真正的规模底盘在中端与年轻生活方式翻牌。",
+        "deal_structure": "雅高以印尼作为东南亚最大开发引擎，核心依赖 Novotel（诺富特）、Mercure（美居）两大中端常青树及生活方式潮牌 TRIBE 做存量翻牌与综合体配套；同时把高性价比设计经济品牌 greet 首次引入曼谷，用低改造成本（轻 PIP）吸引市中心老旧单体物业业主挂牌。",
+        "competitive_impact": "雅高在东南亚的护城河在于「全价格带覆盖 + 极早扎根印尼/越南」，使其拥有当地最成熟的业主信任池。随着 greet 和 TRIBE 补齐 40–100 美元年轻社交型产品，雅高正在主动防守中国中端品牌与本地精品酒店的进攻。",
+        "china_playbook": "在印尼与泰国进入中端赛道时，切忌只讲「性价比」而忽略设计感与社交大堂体验——东南亚年轻本地客群与欧美自由行客群对公区氛围高度敏感。可借鉴 greet 的「轻量翻牌 + 本地艺术软装」思路，降低业主资本开支门槛。",
+        "risk_redlines": "印尼二三线城市物业产权与地方税费繁杂，且本土群岛集团（Archipelago）与雅高已占据绝大多数优质中端业主，盲目打价格战只会压缩管理费率。",
+        "evidence_points": [
+          {
+            "claim": "印尼稳居雅高东南亚第一大开发市场，以 Novotel、Mercure 与 TRIBE 为核心签约抓手",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          },
+          {
+            "claim": "经济生活方式品牌 greet 落地泰国曼谷，主攻设计感性价比细分市场",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          }
+        ]
+      }
     },
     {
       "id": "st-20261126-04",
@@ -225,7 +288,28 @@
           "url": "https://tophotel.news/",
           "published_at": "2026-11-25T08:40:00Z"
         }
-      ]
+      ],
+      "iata_code": "SIN",
+      "deep_analysis": {
+        "read_minutes": 3,
+        "lede": "东南亚本土巨头反向攻入新加坡核心区：高 ADR 门户城市的旗舰店，本质上是全区域招商的「信用背书」。",
+        "deal_structure": "泰国美诺酒店集团（Minor Hotels）旗下中高端品牌 Avani 首次进入新加坡，在金融与餐饮核心区丹戎巴葛（Tanjong Pagar）落子 200 间客房新建项目，预计 2027 年 Q2 开业；同时在泰国帕岸岛推进存量度假村翻牌（Buri Rasa 转为 Avani），呈现「核心门户新建树标杆 + 度假区轻翻牌扩体量」的组合拳。",
+        "competitive_impact": "新加坡土地稀缺、审批严格、平均房价（ADR）长期领跑东南亚。美诺补齐新加坡落点后，其安纳塔拉 + Avani 矩阵完成了从曼谷到新加坡的核心双枢纽闭环，对万豪万怡、希尔顿逸林及洲际 voco 在狮城中高端商旅市场形成直接分流。",
+        "china_playbook": "中国酒管若计划在东南亚建立中高端品牌势能，新加坡（如华住全季乌节路店）或吉隆坡核心区的一家高口碑标杆店，其「招商展厅」价值远大于单店利润本身——东南亚业主普遍要求先看到实体样板店才愿签特许协议。",
+        "risk_redlines": "新加坡人工、租金与建筑合规成本极高，切忌为了面子签下高固定保底租金的重资产租赁合同，优先争取委托管理或业主出资合建。",
+        "evidence_points": [
+          {
+            "claim": "美诺旗下 Avani 品牌首次进入新加坡，选址丹戎巴葛，规模 200 间客房、预计 2027 Q2 开业",
+            "source_name": "TopHotel News",
+            "tier": "T1"
+          },
+          {
+            "claim": "同期在泰国推进存量度假村翻牌至 Avani 品牌",
+            "source_name": "TopHotel News",
+            "tier": "T1"
+          }
+        ]
+      }
     },
     {
       "id": "st-20261126-05",
@@ -278,7 +362,28 @@
           "url": "https://www.hotelmanagement-network.com/",
           "published_at": "2026-11-25T06:30:00Z"
         }
-      ]
+      ],
+      "iata_code": "BKK",
+      "deep_analysis": {
+        "read_minutes": 3,
+        "lede": "高利率与高造价正在永久改变东南亚拓展逻辑：存量翻牌（Conversion）已从权宜之计变成主流增长引擎。",
+        "deal_structure": "洲际酒店（IHG）在泰国与印尼日惹等次级节点加速落地翻牌项目，依托 Holiday Inn Express（智选假日）、voco 以及新引入的生活方式线，把 30%–40% 的新增签约锁定在存量物业转换上，大幅压缩从签约到开业的爬坡周期（通常 6–12 个月，远快于新建的 30–48 个月）。",
+        "competitive_impact": "存量翻牌的本质是「争夺现金流承压的独立酒店业主」。国际巨头靠成熟软品牌与低 PIP 门槛批量收编独立酒店，一旦这批核心地段存量物业被锁进 10–15 年管理/特许合同，后来者的好位置窗口期将快速收窄。",
+        "china_playbook": "未来 24 个月是东南亚存量翻牌的黄金窗口期。中国酒管应专门设计「海外轻翻牌产品包」：明确单房改造预算上限、保留物业原有主体格局、只换核心体验件（床品/智能客控/卫浴/大堂）并在 4–6 个月内完成换牌开业。",
+        "risk_redlines": "翻牌项目最易踩「隐性工程雷」——东南亚老旧单体酒店机电管道、空调制冷与防潮隔音普遍较差，签约前必须派资深工程团队做尽调，把机电整改费用写进业主责任清单。",
+        "evidence_points": [
+          {
+            "claim": "高建筑与融资成本下，存量翻牌已占国际巨头东南亚新签约的 30% 至 40%",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          },
+          {
+            "claim": "洲际同步拓展印尼日惹等新兴二线商旅节点与泰国生活方式赛道",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          }
+        ]
+      }
     },
     {
       "id": "st-20261126-06",
@@ -323,7 +428,28 @@
           "url": "https://www.ttgasia.com/",
           "published_at": "2026-11-25T05:10:00Z"
         }
-      ]
+      ],
+      "iata_code": "BKK",
+      "deep_analysis": {
+        "read_minutes": 3,
+        "lede": "免签决定了「想去」，冬春航季运力决定了「能去且买得起票」——航空运力是预测东南亚酒店入住率最领先的硬指标。",
+        "deal_structure": "中泰、中马、中新互免签证进入常态化运行周期，叠加冬春航季中国二线城市直飞曼谷、吉隆坡、胡志明与巴厘岛航班加密，以及泰铢近 7 日温和走弱、布伦特原油回稳带来的航油成本缓释，共同托举四季度东南亚核心旅游城市入境客流与入住率。",
+        "competitive_impact": "航线恢复呈现出明显的「商旅+自由行强于传统低价跟团游」结构变化：位置便利、交通直达地铁或机场的标准化中高端酒店受益最显著，而远离市中心的传统大巴团酒店仍在承压。",
+        "china_playbook": "做东南亚选址测算时，把「未来 12 个月直飞国际航班座位数（ASK）与中资企业设厂密度」作为一级筛选因子，优先落子新增直飞航线覆盖的城市商圈与产业走廊。",
+        "risk_redlines": "单一依赖中国出境游客源的城市抗波动能力较弱，任何签证政策微调或舆情风波都会冲击入住率；健康门店结构应保证欧美/亚太/本土客源合计不低于 50%。",
+        "evidence_points": [
+          {
+            "claim": "中泰、中马、中新互免签证常态化叠加冬春航季加密，持续拉动区域年末入住率",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          },
+          {
+            "claim": "中国二线城市直飞东南亚航线恢复速度加快，带动商旅与自由行客源增长",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          }
+        ]
+      }
     },
     {
       "id": "st-20261126-07",
@@ -377,7 +503,8 @@
           "url": "https://36kr.com/",
           "published_at": "2026-11-25T04:00:00Z"
         }
-      ]
+      ],
+      "iata_code": "SIN"
     },
     {
       "id": "st-20261126-08",
@@ -422,7 +549,8 @@
           "url": "https://www.hoteldive.com/",
           "published_at": "2026-11-25T02:20:00Z"
         }
-      ]
+      ],
+      "iata_code": "DPS"
     },
     {
       "id": "st-20261126-09",
@@ -475,7 +603,8 @@
           "url": "https://skift.com/",
           "published_at": "2026-11-24T22:15:00Z"
         }
-      ]
+      ],
+      "iata_code": "MNL"
     },
     {
       "id": "st-20261126-10",
@@ -520,7 +649,8 @@
           "url": "https://skift.com/",
           "published_at": "2026-11-24T19:00:00Z"
         }
-      ]
+      ],
+      "iata_code": "SIN"
     }
   ],
   "signings_today": [
@@ -553,7 +683,9 @@
       "partner": "Sun Group",
       "summary": "与越南太阳集团打包签下4家酒店，Signia 品牌首次进入东南亚",
       "source_name": "Hospitality Net",
-      "source_url": "https://www.hospitalitynet.org/"
+      "source_url": "https://www.hospitalitynet.org/",
+      "iata_code": "PQC",
+      "origin_code": "USA"
     },
     {
       "id": "sg-20261126-02",
@@ -584,7 +716,9 @@
       "partner": "RIYAZ / RJJ Hotels",
       "summary": "通过本土合资公司推进马印越老多国中端与经济型轻资产落地",
       "source_name": "环球旅讯",
-      "source_url": "https://www.traveldaily.cn/hotel/"
+      "source_url": "https://www.traveldaily.cn/hotel/",
+      "iata_code": "KUL",
+      "origin_code": "SHA"
     },
     {
       "id": "sg-20261126-03",
@@ -615,7 +749,9 @@
       "partner": "多家本土业主",
       "summary": "印尼中端与生活方式持续签约，经济潮牌 greet 首进曼谷",
       "source_name": "TTG Asia",
-      "source_url": "https://www.ttgasia.com/"
+      "source_url": "https://www.ttgasia.com/",
+      "iata_code": "CGK",
+      "origin_code": "PAR"
     },
     {
       "id": "sg-20261126-04",
@@ -646,7 +782,9 @@
       "partner": "未披露",
       "summary": "泰国美诺旗下 Avani 品牌首次进入新加坡核心商务区",
       "source_name": "TopHotel News",
-      "source_url": "https://tophotel.news/"
+      "source_url": "https://tophotel.news/",
+      "iata_code": "SIN",
+      "origin_code": "BKK"
     },
     {
       "id": "sg-20261126-05",
@@ -677,7 +815,9 @@
       "partner": "本土开发伙伴",
       "summary": "发力东南亚存量翻牌，加速下沉印尼二线与泰国生活方式赛道",
       "source_name": "Hotel Management Network",
-      "source_url": "https://www.hotelmanagement-network.com/"
+      "source_url": "https://www.hotelmanagement-network.com/",
+      "iata_code": "BKK",
+      "origin_code": "LON"
     },
     {
       "id": "sg-20261126-06",
@@ -708,7 +848,9 @@
       "partner": "本土业主",
       "summary": "依托 Bonvoy 会员体系推进精选服务品牌翻牌落地",
       "source_name": "Skift",
-      "source_url": "https://skift.com/"
+      "source_url": "https://skift.com/",
+      "iata_code": "MNL",
+      "origin_code": "USA"
     }
   ],
   "operating_factors": {
@@ -1013,5 +1155,122 @@
     "total": 16,
     "items_fetched": 184,
     "comparable_sources": 14
-  }
+  },
+  "destinations": [
+    {
+      "iso": "VNM",
+      "zh": "越南",
+      "hub_code": "PQC·SGN",
+      "hub_city": "富国岛 / 胡志明",
+      "stories_count": 1,
+      "signings_count": 1,
+      "new_rooms": 2360,
+      "heat": 92,
+      "fx_code": "VND",
+      "fx_cny_to_local": 3859.66,
+      "fx_7d_pct": -0.13,
+      "pulse_label": "大单签约升温",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "希尔顿"
+      ],
+      "market_note": "头部本土财团主导海岛度假大单，工业带中端商旅供给存在结构性缺口"
+    },
+    {
+      "iso": "THA",
+      "zh": "泰国",
+      "hub_code": "BKK·HKT",
+      "hub_city": "曼谷 / 普吉",
+      "stories_count": 2,
+      "signings_count": 1,
+      "new_rooms": 0,
+      "heat": 85,
+      "fx_code": "THB",
+      "fx_cny_to_local": 5.1126,
+      "fx_7d_pct": -0.66,
+      "pulse_label": "签约翻牌活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "洲际酒店"
+      ],
+      "market_note": "中泰免签与冬春航季托举客流，翻牌改造与生活方式潮牌竞争加剧"
+    },
+    {
+      "iso": "MYS",
+      "zh": "马来西亚",
+      "hub_code": "KUL·PEN",
+      "hub_city": "吉隆坡 / 槟城",
+      "stories_count": 1,
+      "signings_count": 1,
+      "new_rooms": 0,
+      "heat": 89,
+      "fx_code": "MYR",
+      "fx_cny_to_local": 0.6171,
+      "fx_7d_pct": -0.17,
+      "pulse_label": "中资出海活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "锦江国际"
+      ],
+      "market_note": "华人商旅与中资产业外溢强，成为中国连锁酒管合资轻资产出海首选门户"
+    },
+    {
+      "iso": "IDN",
+      "zh": "印度尼西亚",
+      "hub_code": "CGK·DPS",
+      "hub_city": "雅加达 / 巴厘岛",
+      "stories_count": 2,
+      "signings_count": 1,
+      "new_rooms": 0,
+      "heat": 84,
+      "fx_code": "IDR",
+      "fx_cny_to_local": 2747.43,
+      "fx_7d_pct": -0.44,
+      "pulse_label": "签约翻牌活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "雅高集团"
+      ],
+      "market_note": "东南亚最大单一开发市场，雅高与本土群岛集团双强领跑中端与经济型"
+    },
+    {
+      "iso": "SGP",
+      "zh": "新加坡",
+      "hub_code": "SIN",
+      "hub_city": "新加坡",
+      "stories_count": 3,
+      "signings_count": 1,
+      "new_rooms": 200,
+      "heat": 80,
+      "fx_code": "SGD",
+      "fx_cny_to_local": 0.1936,
+      "fx_7d_pct": -0.19,
+      "pulse_label": "中资出海活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "美诺酒店",
+        "华住集团"
+      ],
+      "market_note": "高 ADR 与亚太品牌溢价标杆门户，区域集团借旗舰店建立全东南亚背书"
+    },
+    {
+      "iso": "PHL",
+      "zh": "菲律宾",
+      "hub_code": "MNL·CEB",
+      "hub_city": "马尼拉 / 宿务",
+      "stories_count": 1,
+      "signings_count": 1,
+      "new_rooms": 0,
+      "heat": 77,
+      "fx_code": "PHP",
+      "fx_cny_to_local": 9.5286,
+      "fx_7d_pct": 0.13,
+      "pulse_label": "签约翻牌活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "万豪国际"
+      ],
+      "market_note": "本土商旅与海岛休闲并行，国际精选服务品牌借会员体系加速翻牌渗透"
+    }
+  ]
 }

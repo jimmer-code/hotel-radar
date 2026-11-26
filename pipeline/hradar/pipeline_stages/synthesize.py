@@ -263,6 +263,7 @@ def synthesize_edition(stories: list[dict], signings: list[dict], *, llm: Any = 
                         prompt_hash: str | None = None) -> dict:
     """合成完整版次；所有计数、走廊与国家统计都在 Python 侧确定性计算。"""
     from .. import config
+    from ..destinations import build_destinations
 
     view = taxonomy if isinstance(taxonomy, TaxonomyView) else TaxonomyView(taxonomy)
     health = _health_numbers(source_health)
@@ -313,6 +314,7 @@ def synthesize_edition(stories: list[dict], signings: list[dict], *, llm: Any = 
         "operating_factors": {"overview": operating["overview"], "factors": operating["factors"],
                               "macro": macro or {}},
         "outbound_insights": insights,
+        "destinations": build_destinations(stories, signings, macro),
         "map_highlights": {"corridors": _corridors(stories, view), "country_stats": _country_stats(stories, signings)},
         "source_health": health,
     }

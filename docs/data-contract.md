@@ -62,6 +62,18 @@
         "Signia by Hilton 首次进入东南亚市场"
       ],
       "outbound_angle": "对出海酒管启示：绑定越南头部本土综合体开发商，通过多品牌打包签约可快速拿到核心海岛地段。",
+      "iata_code": "PQC",
+      "deep_analysis": {
+        "read_minutes": 3,
+        "lede": "一句话定调：为什么这条动态值得东南亚酒店 BD 与投资人精读。",
+        "deal_structure": "交易与商业结构拆解（业主背景、HMA/特许/合资/翻牌、单房与造价逻辑）",
+        "competitive_impact": "对当地竞品格局与三阵营（国际巨头/东南亚本土/中国出海）的传导影响",
+        "china_playbook": "对中国酒管与投资方出海东南亚的具体可执行打法",
+        "risk_redlines": "必须规避的选址、合规、造价或运营风险红线",
+        "evidence_points": [
+          { "claim": "可溯源关键事实或数字", "source_name": "Hospitality Net", "tier": "T1" }
+        ]
+      },
       "sources": [
         {
           "name": "Hospitality Net",
@@ -94,6 +106,8 @@
       "lat": 10.2899,
       "lng": 103.9840,
       "origin_iso": "USA",
+      "origin_code": "USA",
+      "iata_code": "PQC",
       "origin_lat": 38.9072,
       "origin_lng": -77.0369,
       "rooms": 2360,
@@ -154,6 +168,25 @@
       "risk_watch": "需要警惕的本地化或合规风险。",
       "anchored_story_ids": ["st-20261126-01", "st-20261126-02"],
       "countries": ["VNM", "MYS"]
+    }
+  ],
+  "destinations": [
+    {
+      "iso": "VNM",
+      "zh": "越南",
+      "hub_code": "PQC·SGN",
+      "hub_city": "富国岛 / 胡志明",
+      "stories_count": 1,
+      "signings_count": 1,
+      "new_rooms": 2360,
+      "heat": 95,
+      "fx_code": "VND",
+      "fx_cny_to_local": 3860,
+      "fx_7d_pct": -0.13,
+      "pulse_label": "大单签约升温",
+      "pulse_signal": "positive",
+      "top_groups": ["希尔顿"],
+      "market_note": "头部本土财团主导海岛度假大单，工业带中端商旅供给存在结构性缺口"
     }
   ],
   "map_highlights": {

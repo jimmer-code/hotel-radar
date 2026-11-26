@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Mapping
 
 from .. import TaxonomyView, clean_text, iso_utc, parse_ts
+from ..destinations import resolve_iata_code
 from ..llm import LLMError, text_hash
 from .score import CATEGORIES, CATEGORY_LABELS, has_word
 
@@ -223,6 +224,36 @@ def _origin(row: Mapping, cluster: dict, view: TaxonomyView, country_iso: str | 
     }
 
 
+def _deep_analysis(row: Mapping, sources: list[dict]) -> dict | None:
+    raw = row.get("deep_analysis")
+    if not isinstance(raw, Mapping):
+        return None
+    lede = clean_text(raw.get("lede"))
+    deal = clean_text(raw.get("deal_structure"))
+    comp = clean_text(raw.get("competitive_impact"))
+    play = clean_text(raw.get("china_playbook"))
+    risk = clean_text(raw.get("risk_redlines"))
+    if not any((lede, deal, comp, play)):
+        return None
+    ev = []
+    for item in raw.get("evidence_points") or []:
+        if isinstance(item, Mapping) and clean_text(item.get("claim")):
+            ev.append({
+                "claim": clean_text(item.get("claim")),
+                "source_name": clean_text(item.get("source_name")) or (sources[0]["name"] if sources else ""),
+                "tier": str(item.get("tier") or (sources[0]["tier"] if sources else "T2")).upper(),
+            })
+    return {
+        "read_minutes": max(1, min(8, int(raw.get("read_minutes") or 3))),
+        "lede": lede or None,
+        "deal_structure": deal or None,
+        "competitive_impact": comp or None,
+        "china_playbook": play or None,
+        "risk_redlines": risk or None,
+        "evidence_points": ev[:5],
+    }
+
+
 def _build_story(cluster: dict, row: Mapping, *, view: TaxonomyView, taxonomy: Any,
                  edition_date: str, now_iso: str) -> dict:
     title = clean_text(row.get("title")) or cluster["title"]
@@ -276,6 +307,8 @@ def _build_story(cluster: dict, row: Mapping, *, view: TaxonomyView, taxonomy: A
         "day_span": int(cluster.get("day_span") or 1),
         "key_facts": _key_facts(row, summary),
         "outbound_angle": clean_text(row.get("outbound_angle")) or None,
+        "iata_code": resolve_iata_code(country_iso, city),
+        "deep_analysis": _deep_analysis(row, cluster["sources"]),
         "sources": [
             {key: src.get(key) for key in ("name", "tier", "title", "url", "published_at")}
             for src in cluster["sources"]
@@ -322,8 +355,10 @@ def _build_signing(story: dict, cluster: dict, extra: Mapping, view: TaxonomyVie
         "country_iso": story["country_iso"],
         "country_zh": story["country_zh"],
         "city": story["city"],
+        "iata_code": story.get("iata_code") or resolve_iata_code(story["country_iso"], story["city"]),
         "lat": story["lat"], "lng": story["lng"],
         "origin_iso": story["origin_iso"],
+        "origin_code": resolve_iata_code(story.get("origin_iso"), story.get("origin_city")) if story.get("origin_iso") else None,
         "origin_lat": story["origin_lat"], "origin_lng": story["origin_lng"],
         "rooms": rooms,
         "rooms_text": f"约{rooms:,}间" if rooms else extra.get("rooms_text"),
