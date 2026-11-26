@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅界雷达 · 三套 3D 前端原型对比挑选</title>
+<style>
+  :root {
+    --bg: #0e131a;
+    --bar: rgba(18, 24, 34, 0.92);
+    --line: rgba(255, 255, 255, 0.12);
+    --ink: #f3f6fa;
+    --ink-2: #9aa8ba;
+    --accent: #e5b567;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; overflow: hidden; }
+  .shell { display: flex; flex-direction: column; height: 100%; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 10px 18px; background: var(--bar); border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(18px); flex-wrap: wrap; z-index: 10;
+  }
+  .brand { font-weight: 600; font-size: 14px; letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
+  .brand span { color: var(--ink-2); font-weight: 400; font-size: 13px; }
+  .tabs { display: flex; gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 12px; }
+  .tab {
+    border: 0; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 500;
+    padding: 7px 14px; border-radius: 9px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { background: #ffffff; color: #101822; }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .vp-btn, .open-link {
+    border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink);
+    font-size: 12.5px; padding: 6px 11px; border-radius: 9px; cursor: pointer; text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  .vp-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(229,181,103,0.12); }
+  .open-link:hover, .vp-btn:hover { background: rgba(255,255,255,0.12); }
+  .stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 0; overflow: hidden; background: radial-gradient(circle at 50% 20%, #1a2433 0%, #0b1017 100%);
+  }
+  .stage.is-mobile { padding: 20px; }
+  iframe {
+    width: 100%; height: 100%; border: 0; background: #fff;
+    transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), height 240ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 240ms ease;
+  }
+  .stage.is-mobile iframe {
+    width: 390px; height: min(844px, calc(100vh - 96px));
+    border-radius: 34px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 8px #1f2733, 0 0 0 9px rgba(255,255,255,0.14);
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="bar">
+    <div class="brand">旅界雷达 · 原型工坊 <span>Opus 5.5 High 三方案直连真实数据</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-src="proto-a.html">方案 A · 南洋瓷釉 3D 地球</button>
+      <button class="tab" data-src="proto-b.html">方案 B · 热屿暮色夜航沙龙</button>
+      <button class="tab" data-src="proto-c.html">方案 C · 群岛浮雕 2.5D 画报</button>
+    </nav>
+    <div class="controls">
+      <button class="vp-btn active" data-vp="desktop">电脑宽屏</button>
+      <button class="vp-btn" data-vp="mobile">手机 390px</button>
+      <a class="open-link" id="open-direct" href="proto-a.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
+    </div>
+  </header>
+  <main class="stage" id="stage">
+    <iframe id="frame" src="proto-a.html" title="原型预览"></iframe>
+  </main>
+</div>
+<script>
+  const tabs = document.querySelectorAll(".tab");
+  const vps = document.querySelectorAll(".vp-btn");
+  const frame = document.getElementById("frame");
+  const stage = document.getElementById("stage");
+  const openLink = document.getElementById("open-direct");
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      const src = btn.dataset.src;
+      frame.src = src;
+      openLink.href = src;
+    });
+  });
+
+  vps.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      vps.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      stage.classList.toggle("is-mobile", btn.dataset.vp === "mobile");
+    });
+  });
+</script>
+</body>
+</html>

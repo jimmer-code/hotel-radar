@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="data:,">
+<title>旅界雷达 · 南洋瓷釉</title>
+<style>
+@font-face{font-family:"JBM";src:url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JBM";src:url("../fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"JBM";src:url("../fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --ivory:#FAF8F3;--ivory2:#F1ECE3;--glass:rgba(255,253,248,.82);--ink:#1B232B;--ink2:#4F5962;--ink3:#8B8F93;
+  --teal:#0F6E68;--teal-s:rgba(15,110,104,.1);--gold:#B8873A;--gold-s:rgba(184,135,58,.12);--coral:#C85A4A;--coral-s:rgba(200,90,74,.1);
+  --sea:#D7EBE8;--line:rgba(184,135,58,.24);--hair:rgba(27,35,43,.08);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"JBM",ui-monospace,"SF Mono",Menlo,monospace;
+  --r:22px;--ease:cubic-bezier(.22,1,.36,1);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,248,232,.55),0 22px 60px -30px rgba(70,52,24,.35),0 2px 8px -4px rgba(70,52,24,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:linear-gradient(180deg,var(--ivory) 0%,var(--ivory2) 100%) fixed;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(900px 600px at 88% -8%,rgba(15,110,104,.09),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(184,135,58,.10),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(200,90,74,.07),transparent 60%)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--teal);text-decoration:none}
+.mono{font-family:var(--mono);font-feature-settings:"tnum"}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:40;padding:10px clamp(16px,3vw,40px);padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:20px;background:rgba(250,248,243,.78);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo b{font-family:var(--serif);font-size:19px;letter-spacing:.08em;font-weight:700}
+.logo small{display:block;font-size:10.5px;color:var(--gold);letter-spacing:.32em;margin-top:-3px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--ink2);font-size:13.5px;padding:7px 14px;border-radius:999px;transition:background-color .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:rgba(184,135,58,.08)}
+.nav a.on{color:#fff;background:var(--ink)}
+.edition{flex:none;font-size:12px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(15,110,104,.14)}
+
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 60px}
+.sec{padding-top:56px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin-bottom:22px}
+.kicker{font-size:11.5px;letter-spacing:.3em;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:.02em;line-height:1.2;margin-top:6px}
+.sec-head p{max-width:560px;color:var(--ink2);font-size:14px}
+
+/* ---------- 刊头 ---------- */
+.masthead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end;padding:26px 0 20px}
+.masthead h1{font-family:var(--serif);font-size:clamp(26px,2.7vw,40px);line-height:1.18;letter-spacing:.01em;margin-top:12px;font-weight:700}
+.masthead h1 em{font-style:normal;color:var(--teal)}
+.masthead .lede{color:var(--ink2);font-size:14px;margin-top:10px;max-width:720px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{padding:14px 14px 12px;border-radius:18px}
+.metric b{display:block;font-family:var(--mono);font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.1}
+.metric span{font-size:11.5px;color:var(--ink2)}
+.metric:nth-child(2) b{color:var(--gold)}.metric:nth-child(3) b{color:var(--coral)}.metric:nth-child(1) b{color:var(--teal)}
+
+/* ---------- 地球舞台 ---------- */
+.stage-grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px}
+.stage{position:relative;height:clamp(560px,calc(100vh - 150px),760px);overflow:hidden;padding:0;background:radial-gradient(120% 90% at 50% 40%,rgba(255,253,248,.96),rgba(241,236,227,.9))}
+#globe{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#globe.drag{cursor:grabbing}
+.ctl{position:absolute;z-index:3;display:flex;gap:8px;flex-wrap:wrap}
+.ctl-tl{top:16px;left:16px;right:16px;justify-content:space-between;pointer-events:none}
+.ctl-tl>*{pointer-events:auto}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,253,248,.86);border:1px solid var(--line);box-shadow:0 6px 18px -10px rgba(70,52,24,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.seg button{font-size:12.5px;padding:6px 13px;border-radius:999px;color:var(--ink2);white-space:nowrap;transition:background-color .3s var(--ease),color .3s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:#FAF8F3}
+.seg.gold button.on{background:linear-gradient(135deg,#C99A4E,#A97B30);color:#fff}
+.seg.teal button.on{background:var(--teal);color:#fff}
+.ctl-bl{left:16px;bottom:16px;flex-direction:column;align-items:flex-start}
+.ctl-br{right:16px;bottom:16px;flex-direction:column}
+.zbtn{width:38px;height:38px;border-radius:50%;background:rgba(255,253,248,.9);border:1px solid var(--line);font-size:18px;display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(70,52,24,.4);transition:transform .2s var(--ease)}
+.zbtn:hover{transform:scale(1.06)}
+.zbtn:active{transform:scale(.96)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);background:rgba(255,253,248,.82);border:1px solid var(--line);padding:7px 12px;border-radius:999px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.hint{font-size:11px;color:var(--ink3);letter-spacing:.06em;padding-left:4px}
+.passport{position:absolute;z-index:5;pointer-events:none;width:226px;padding:14px 16px 12px;border-radius:16px;opacity:0;transform:translateY(6px) scale(.97);transition:opacity .2s,transform .25s var(--ease)}
+.passport.show{opacity:1;transform:none}
+.passport .pp-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.22em;color:var(--gold)}
+.passport h4{font-family:var(--serif);font-size:22px;margin:4px 0 2px}
+.passport .pp-iso{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.pp-grid b{display:block;font-family:var(--mono);font-size:16px}
+.pp-grid span{font-size:10.5px;color:var(--ink3)}
+.pp-fx{margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.stamp{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--coral);color:var(--coral);display:grid;place-items:center;font-size:9px;letter-spacing:.06em;transform:rotate(-14deg);font-weight:700;opacity:.8}
+
+/* ---------- 简报栏 ---------- */
+.brief{display:flex;flex-direction:column;height:clamp(560px,calc(100vh - 150px),760px);padding:0;overflow:hidden}
+.brief-h{padding:20px 22px 12px;border-bottom:1px solid var(--line)}
+.brief-h h3{font-family:var(--serif);font-size:21px}
+.brief-h p{font-size:12px;color:var(--ink3);margin-top:2px}
+.brief-list{overflow-y:auto;padding:6px 10px 14px;flex:1;scrollbar-width:thin}
+.bitem{display:block;width:100%;text-align:left;padding:13px 12px;border-radius:14px;transition:background-color .25s;position:relative}
+.bitem+.bitem::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:var(--hair)}
+.bitem:hover,.bitem.on{background:rgba(184,135,58,.08)}
+.bitem .meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink3)}
+.bitem h5{font-size:14px;line-height:1.45;font-weight:600;margin:5px 0 4px}
+.bitem .heat{margin-left:auto;font-family:var(--mono);color:var(--coral);font-size:11px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:2px 8px;border-radius:999px;background:var(--teal-s);color:var(--teal);white-space:nowrap;font-weight:600}
+.tag.gold{background:var(--gold-s);color:#946A26}.tag.coral{background:var(--coral-s);color:var(--coral)}.tag.ink{background:rgba(27,35,43,.07);color:var(--ink)}
+
+/* ---------- 出海启示跨页 ---------- */
+.spread{margin-top:22px;padding:clamp(22px,3.2vw,46px);position:relative;overflow:hidden}
+.spread::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(184,135,58,.16),transparent 65%);pointer-events:none}
+.spread-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ins-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ins-tabs button{font-family:var(--mono);font-size:13px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--ink2);transition:all .3s var(--ease)}
+.ins-tabs button.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.quote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;margin:26px 0 30px;align-items:start}
+.quote .qm{font-family:var(--serif);font-size:110px;line-height:.7;color:var(--gold);opacity:.6}
+.quote h3{font-family:var(--serif);font-size:clamp(22px,2.7vw,36px);line-height:1.35;font-weight:700}
+.quote .countries{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.col{padding:20px 22px 6px 0}
+.col+.col{padding-left:22px;border-left:1px solid var(--line)}
+.col h6{font-size:11.5px;letter-spacing:.28em;font-weight:700;display:flex;gap:8px;align-items:center}
+.col h6 .n{font-family:var(--mono);font-size:22px;letter-spacing:0;font-weight:600}
+.col p{font-size:14px;color:var(--ink2);margin-top:10px;line-height:1.8}
+.col:first-child h6{color:var(--teal)}.col:nth-child(2) h6{color:var(--gold)}.col:nth-child(3) h6{color:var(--coral)}
+.anchors{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+.anchor{display:flex;align-items:center;gap:10px;text-align:left;font-size:12.5px;padding:8px 14px 8px 8px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid var(--line);max-width:100%;transition:transform .25s var(--ease),box-shadow .25s}
+.anchor:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(70,52,24,.5)}
+.anchor .pin{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:12px}
+.anchor span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fade-in{animation:fadeUp .6s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- 筛选条 ---------- */
+.filters{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.sel{appearance:none;-webkit-appearance:none;padding:7px 32px 7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,248,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B8873A' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 13px center;font-size:12.5px;max-width:100%}
+.search{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,248,.9);font-size:12.5px;width:220px;max-width:100%}
+.spacer{flex:1}
+.count{font-size:12px;color:var(--ink3)}
+
+/* ---------- 登机牌 ---------- */
+.passes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:18px}
+.pass{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);position:relative;padding:0;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.pass:hover{transform:translateY(-3px)}
+.pass .l{padding:20px 20px 18px 22px;position:relative}
+.pass .r{padding:20px 20px 18px;background:linear-gradient(160deg,rgba(15,110,104,.06),rgba(184,135,58,.08));border-left:2px dashed rgba(184,135,58,.45);position:relative}
+.pass .r::before,.pass .r::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--ivory)}
+.pass .r::before{top:-11px}.pass .r::after{bottom:-11px}
+.pass .band{position:absolute;left:0;top:0;bottom:0;width:5px}
+.pass .grp{font-size:11px;letter-spacing:.2em;color:var(--ink3);display:flex;gap:8px;align-items:center}
+.pass h4{font-family:var(--serif);font-size:19px;margin:6px 0 2px;line-height:1.3}
+.pass .brand{font-size:12px;color:var(--ink2);font-style:italic}
+.rooms{margin-top:14px;display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.rooms span{white-space:nowrap}
+.rooms b{font-family:var(--mono);font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1;background:linear-gradient(135deg,#C99A4E,#8F6624);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rooms b.nd{font-family:var(--serif);font-size:26px;background:none;color:var(--ink3);-webkit-text-fill-color:var(--ink3)}
+.rooms span{font-size:12px;color:var(--ink2)}
+.pass .sum{font-size:12.5px;color:var(--ink2);margin-top:10px;line-height:1.6}
+.route{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:22px;font-weight:600}
+.route svg{flex:1;min-width:30px;height:14px}
+.route small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--ink3);font-weight:400}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:14px}
+.kv div span{display:block;font-size:10px;letter-spacing:.16em;color:var(--ink3)}
+.kv div b{font-size:12.5px;font-weight:600}
+.pass-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:7px 13px;border-radius:999px;background:var(--ink);color:#FAF8F3;transition:transform .2s var(--ease),background-color .2s}
+.btn:hover{transform:translateY(-1px);background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(184,135,58,.08)}
+.ledger-wrap{overflow-x:auto;padding:6px}
+.ledger{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+.ledger th{text-align:left;font-size:11px;letter-spacing:.16em;color:var(--ink3);font-weight:600;padding:12px 12px;border-bottom:1px solid var(--ink)}
+.ledger td{padding:12px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+.ledger tr:hover td{background:rgba(184,135,58,.06)}
+.ledger .num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--ink3);font-size:13px}
+
+/* ---------- 汇率护照条 ---------- */
+.fx{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.fxc{padding:16px 14px 14px;border-radius:18px;position:relative;overflow:hidden}
+.fxc::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;border:1px dashed var(--line)}
+.fxc .code{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:.04em}
+.fxc .nm{font-size:11.5px;color:var(--ink3)}
+.fxc .rate{font-family:var(--mono);font-size:12.5px;margin-top:10px;color:var(--ink2)}
+.fxc .chg{display:flex;align-items:center;gap:8px;margin-top:8px;font-family:var(--mono);font-size:13px;font-weight:600}
+.minibar{flex:1;height:18px;position:relative}
+.minibar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--hair)}
+.minibar i{position:absolute;top:4px;height:10px;border-radius:3px}
+.fxc .imp{margin-top:9px;font-size:11px;padding:3px 8px;border-radius:999px;display:inline-block}
+.up{color:var(--coral)}.down{color:var(--teal)}.flat{color:var(--ink3)}
+.fxnote{font-size:11.5px;color:var(--ink3);margin:-10px 0 24px}
+.factors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fac{padding:24px 24px 20px;position:relative;overflow:hidden;transition:transform .4s var(--ease)}
+.fac:hover{transform:translateY(-4px)}
+.fac .idx{position:absolute;right:18px;top:-6px;font-family:var(--serif);font-size:92px;font-weight:700;color:rgba(184,135,58,.1);line-height:1}
+.fac-top{display:flex;gap:16px;align-items:center}
+.ring{flex:none;width:74px;height:74px}
+.fac h4{font-family:var(--serif);font-size:20px}
+.fac .sig{font-size:12px;font-weight:600;margin-top:2px}
+.fac p{font-size:13.5px;color:var(--ink2);margin-top:14px;line-height:1.75;min-height:4.5em}
+.links{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.links button{text-align:left;font-size:12.5px;color:var(--ink);display:flex;gap:8px;align-items:baseline;padding:3px 0;transition:color .2s}
+.links button:hover{color:var(--teal)}
+.links button::before{content:"↗";color:var(--gold);font-size:11px}
+
+/* ---------- 规模观测台 ---------- */
+.observ{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}
+.chart{padding:18px 18px 10px;position:relative;min-width:0}
+.chart-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 4px 8px}
+.chart-h h4{font-family:var(--serif);font-size:18px}
+#scatter{width:100%;display:block;overflow:visible}
+#scatter text{font-family:var(--sans)}
+.bub{cursor:pointer;transition:opacity .3s}
+.bub circle{transition:stroke-width .25s}
+.bub.dim{opacity:.22}
+.tipbox{position:absolute;pointer-events:none;z-index:6;padding:12px 14px;border-radius:14px;width:230px;font-size:12px;opacity:0;transition:opacity .2s}
+.tipbox.show{opacity:1}
+.tipbox b{font-family:var(--serif);font-size:16px}
+.gdetail{padding:22px}
+.gdetail h4{font-family:var(--serif);font-size:24px;margin-top:4px}
+.gdetail .en{font-size:12px;color:var(--ink3);font-style:italic}
+.gstats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.gstats div{padding:12px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid var(--hair)}
+.gstats b{display:block;font-family:var(--mono);font-size:20px}
+.gstats span{font-size:11px;color:var(--ink3)}
+.gdetail p{font-size:13px;color:var(--ink2);margin-top:8px}
+.gdetail p strong{color:var(--ink);font-weight:600}
+.board{margin-top:18px;padding:10px 8px}
+.row{display:grid;grid-template-columns:34px minmax(110px,1.1fr) minmax(0,2.4fr) 88px;gap:14px;align-items:center;padding:11px 12px;border-radius:14px;width:100%;text-align:left;transition:background-color .25s}
+.row:hover,.row.on{background:rgba(184,135,58,.08)}
+.row .rk{font-family:var(--mono);font-size:15px;color:var(--ink3)}
+.row .nm b{display:block;font-size:14px}
+.row .nm span{font-size:11px;color:var(--ink3)}
+.ratio{height:12px;border-radius:999px;background:rgba(27,35,43,.05);position:relative;overflow:hidden}
+.ratio i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;transition:width .8s var(--ease)}
+.ratio .a{background:linear-gradient(90deg,#E2C48C,#B8873A)}
+.ratio .b{background:linear-gradient(90deg,#3E9C8F,#0F6E68)}
+.row .v{font-family:var(--mono);font-size:13px;text-align:right}
+.row .v small{display:block;font-size:10.5px;color:var(--ink3)}
+.keys{display:flex;gap:14px;font-size:11.5px;color:var(--ink2);flex-wrap:wrap}
+.keys i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:6px;vertical-align:0}
+
+/* ---------- 品牌矩阵 ---------- */
+.tier{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:24px 0;border-top:1px solid var(--line)}
+.tier-l .no{font-family:var(--mono);font-size:12px;color:var(--gold)}
+.tier-l h4{font-family:var(--serif);font-size:28px;line-height:1.2}
+.tier-l span{font-size:12px;color:var(--ink3);font-family:var(--mono)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.bcard{text-align:left;padding:16px 16px 14px;border-radius:18px;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.bcard:hover{transform:translateY(-3px);box-shadow:var(--shadow),0 18px 40px -20px rgba(15,110,104,.4)}
+.bcard .en{font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--gold)}
+.bcard h5{font-family:var(--serif);font-size:19px;margin:2px 0 4px}
+.bcard p{font-size:12px;color:var(--ink2);line-height:1.55}
+.bcard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--ink3);gap:8px}
+.flags{display:flex;gap:3px}
+.flags i{font-style:normal;font-family:var(--mono);font-size:9.5px;padding:1px 4px;border-radius:4px;background:rgba(15,110,104,.08);color:var(--teal)}
+.bcard .news{position:absolute;right:12px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(200,90,74,.15)}
+
+/* ---------- 抽屉 ---------- */
+.scrim{position:fixed;inset:0;background:rgba(27,35,43,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:61;top:0;right:0;bottom:0;width:min(520px,100%);background:linear-gradient(180deg,#FFFDF8,#F6F1E8);border-left:1px solid var(--line);box-shadow:-30px 0 80px -30px rgba(40,30,14,.45);transform:translateX(104%);transition:transform .5s var(--ease);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.drawer-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.8);font-size:16px;z-index:2}
+.drawer-body{overflow-y:auto;padding:30px 30px calc(30px + env(safe-area-inset-bottom,0px));padding-top:calc(30px + env(safe-area-inset-top,0px))}
+.drawer h3{font-family:var(--serif);font-size:26px;line-height:1.35;margin:12px 40px 12px 0}
+.drawer .lead{font-size:14.5px;color:var(--ink2);line-height:1.85}
+.dmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.dmeta div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid var(--hair)}
+.dmeta b{display:block;font-family:var(--mono);font-size:18px}
+.dmeta span{font-size:10.5px;color:var(--ink3)}
+.dsec{margin-top:22px}
+.dsec h6{font-size:11px;letter-spacing:.26em;color:var(--gold);margin-bottom:8px}
+.dsec ul{list-style:none}
+.dsec li{font-size:13.5px;color:var(--ink2);padding:7px 0 7px 18px;position:relative;border-bottom:1px solid var(--hair)}
+.dsec li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.angle{padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(15,110,104,.08),rgba(184,135,58,.1));font-family:var(--serif);font-size:15.5px;line-height:1.75}
+.src{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;margin-top:8px;transition:border-color .2s}
+.src:hover{border-color:var(--teal)}
+.src .t{flex:none;font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--teal);color:#fff}
+.src .t.t2{background:var(--gold)}
+.src div{min-width:0;font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}
+.src div small{display:block;color:var(--ink3);font-size:11px}
+footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--ivory);z-index:100;transition:opacity .6s}
+.loading.hide{opacity:0;pointer-events:none}
+.loading div{font-family:var(--serif);letter-spacing:.4em;color:var(--gold)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .stage-grid{grid-template-columns:minmax(0,1fr)}
+  .brief{height:auto;max-height:520px}
+  .fx{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .factors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .observ{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .sec{padding-top:40px}
+  .edition{display:none}
+  .masthead h1 br{display:none}
+  .masthead{grid-template-columns:minmax(0,1fr);padding-top:22px;gap:18px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage{height:min(76vh,600px);min-height:470px}
+  .ctl-tl{top:10px;left:10px;right:10px}
+  .ctl-bl{left:10px;bottom:10px;right:60px}
+  .ctl-br{right:10px;bottom:10px}
+  .seg button{padding:5px 10px;font-size:11.5px}
+  .legend{display:none}
+  .quote{grid-template-columns:minmax(0,1fr);gap:4px}
+  .quote .qm{font-size:70px}
+  .cols3{grid-template-columns:minmax(0,1fr)}
+  .col,.col+.col{padding:16px 0 4px;border-left:0}
+  .col+.col{border-top:1px solid var(--line)}
+  .pass{grid-template-columns:minmax(0,1fr)}
+  .pass .r{border-left:0;border-top:2px dashed rgba(184,135,58,.45)}
+  .pass .r::before{left:-11px;top:-11px}.pass .r::after{left:auto;right:-11px;top:-11px;bottom:auto}
+  .fx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .factors{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:26px minmax(0,1fr) 78px;gap:10px}
+  .row .ratio{grid-column:2/4;grid-row:2}
+  .tier{grid-template-columns:minmax(0,1fr);gap:12px}
+  .dmeta{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .drawer{top:auto;width:100%;height:88vh;border-radius:24px 24px 0 0;border-left:0;border-top:1px solid var(--line);transform:translateY(104%)}
+  .drawer-body{padding:26px 20px calc(26px + env(safe-area-inset-bottom,0px))}
+  .drawer-x{top:12px}
+  .search{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><div>旅界雷达 · 载入中</div></div>
+<header class="topbar">
+  <a class="logo" href="#overview" aria-label="旅界雷达">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B26E"/><stop offset="1" stop-color="#0F6E68"/></linearGradient></defs><circle cx="17" cy="17" r="15.5" fill="none" stroke="url(#lg)" stroke-width="1.4"/><ellipse cx="17" cy="17" rx="7" ry="15.5" fill="none" stroke="#B8873A" stroke-width=".8" opacity=".7"/><path d="M1.5 17h31M4 9.5h26M4 24.5h26" stroke="#B8873A" stroke-width=".6" opacity=".55"/><circle cx="22" cy="20" r="2.6" fill="#C85A4A"/></svg>
+    <span><b>旅界雷达</b><small>南洋瓷釉版</small></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#overview" class="on">今日速览</a><a href="#signings">签约雷达</a><a href="#factors">经营要素</a><a href="#scale">头部规模</a><a href="#brands">品牌矩阵</a>
+  </nav>
+  <div class="edition"><span class="dot"></span><span class="t">东南亚酒店日报</span><b class="mono" id="edDate">—</b></div>
+</header>
+
+<main class="wrap">
+  <section id="overview" class="sec" style="padding-top:0">
+    <div class="masthead">
+      <div>
+        <div class="kicker" id="mhKicker">今日速览</div>
+        <h1 id="mhTitle">—</h1>
+        <p class="lede" id="mhLede"></p>
+      </div>
+      <div class="metrics" id="metrics"></div>
+    </div>
+    <div class="stage-grid">
+      <div class="stage glass" id="stage">
+        <canvas id="globe" aria-label="东南亚酒店动态 3D 地球，可拖拽旋转与缩放"></canvas>
+        <div class="ctl ctl-tl">
+          <div class="seg" id="modeSeg"><button data-mode="globe" class="on">3D 地球仪</button><button data-mode="flat">2D 东南亚平面</button></div>
+          <div class="seg gold" id="viewSeg"><button data-view="sea" class="on">东南亚核心</button><button data-view="corridor">出海走廊</button><button data-view="apac">亚太全景</button></div>
+        </div>
+        <div class="ctl ctl-bl">
+          <div class="seg teal" id="layerSeg"><button data-layer="all" class="on">全部动态</button><button data-layer="pillars">签约光柱</button><button data-layer="arcs">出海航线</button><button data-layer="heat">经营热度</button></div>
+          <div class="legend"><span><i style="background:#B8873A"></i>签约与开业</span><span><i style="background:#C85A4A"></i>中国酒管出海</span><span><i style="background:#0F6E68"></i>经营要素</span><span><i style="background:#3B4A5A"></i>竞品大事件</span></div>
+          <div class="hint">拖拽旋转 · 滚轮或双指缩放 · 点击光柱阅读详情</div>
+        </div>
+        <div class="ctl ctl-br">
+          <button class="zbtn" id="zIn" aria-label="放大">＋</button><button class="zbtn" id="zOut" aria-label="缩小">－</button><button class="zbtn" id="zReset" aria-label="复位" style="font-size:14px">⟲</button>
+        </div>
+        <div class="passport glass" id="passport"></div>
+      </div>
+      <aside class="brief glass">
+        <div class="brief-h"><div class="kicker">今日简报</div><h3>东南亚酒店晨读</h3><p id="briefSub"></p></div>
+        <div class="brief-list" id="briefList"></div>
+      </aside>
+    </div>
+    <article class="spread glass" id="insights">
+      <div class="spread-top"><div><div class="kicker">今日出海启示</div><p style="font-size:12.5px;color:var(--ink3);margin-top:4px">给中国酒管出海团队的三条判断，点击锚点联动地球飞镜</p></div><div class="ins-tabs" id="insTabs"></div></div>
+      <div id="insBody"></div>
+    </article>
+  </section>
+
+  <section id="signings" class="sec">
+    <div class="sec-head"><div><div class="kicker">签约雷达</div><h2>签约登机牌</h2></div><p id="sgSub"></p></div>
+    <div class="filters">
+      <div class="seg" id="sgCamp"><button data-v="all" class="on">全部阵营</button><button data-v="global">国际巨头</button><button data-v="sea_local">东南亚主力</button><button data-v="china">中国出海</button></div>
+      <select class="sel" id="sgCountry" aria-label="国家筛选"></select>
+      <select class="sel" id="sgModel" aria-label="合作模式筛选"></select>
+      <span class="spacer"></span><span class="count" id="sgCount"></span>
+      <div class="seg gold" id="sgView"><button data-v="cards" class="on">明信片</button><button data-v="ledger">台账</button></div>
+    </div>
+    <div id="sgOut"></div>
+  </section>
+
+  <section id="factors" class="sec">
+    <div class="sec-head"><div><div class="kicker">经营要素</div><h2>汇率护照与经营因子</h2></div><p id="facSub"></p></div>
+    <div class="fx" id="fxStrip"></div>
+    <p class="fxnote" id="fxNote"></p>
+    <div class="factors" id="factorGrid"></div>
+  </section>
+
+  <section id="scale" class="sec">
+    <div class="sec-head"><div><div class="kicker">头部规模</div><h2>规模观测台</h2></div><p>横轴为全球已开业客房（对数刻度），纵轴为在建管线占比，气泡大小对应门店数。点击气泡或榜单查看集团档案。</p></div>
+    <div class="observ">
+      <div class="chart glass">
+        <div class="chart-h"><h4>规模 × 扩张势能</h4><div class="keys"><span><i style="background:#0F6E68"></i>国际巨头</span><span><i style="background:#B8873A"></i>东南亚主力</span><span><i style="background:#C85A4A"></i>中国出海</span></div></div>
+        <svg id="scatter" role="img" aria-label="集团规模气泡散点图"></svg>
+        <div class="tipbox glass" id="scTip"></div>
+      </div>
+      <div class="gdetail glass" id="gDetail"></div>
+    </div>
+    <div class="board glass">
+      <div class="filters" style="padding:8px 8px 0;margin-bottom:8px">
+        <div class="seg" id="bdSort"><button data-v="global_rooms" class="on">全球客房</button><button data-v="pipeline_rooms">在建管线</button><button data-v="pipeline_ratio_pct">管线占比</button><button data-v="global_properties">门店数</button></div>
+        <span class="spacer"></span>
+        <div class="keys"><span><i style="background:linear-gradient(90deg,#E2C48C,#B8873A)"></i>已开业客房</span><span><i style="background:linear-gradient(90deg,#3E9C8F,#0F6E68)"></i>在建管线</span></div>
+      </div>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <section id="brands" class="sec">
+    <div class="sec-head"><div><div class="kicker">品牌矩阵</div><h2>七档品牌名录</h2></div><p id="brSub"></p></div>
+    <div class="filters">
+      <div class="seg" id="brCamp"><button data-v="all" class="on">全部阵营</button><button data-v="global">国际巨头</button><button data-v="sea_local">东南亚主力</button><button data-v="china">中国出海</button></div>
+      <select class="sel" id="brCountry" aria-label="国家筛选"></select>
+      <input class="search" id="brQ" type="search" placeholder="搜索品牌、集团或定位" aria-label="搜索品牌">
+      <span class="spacer"></span><span class="count" id="brCount"></span>
+    </div>
+    <div id="tiers"></div>
+  </section>
+  <footer><span id="ftNote"></span><span id="ftHealth"></span></footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="详情"><button class="drawer-x" id="drawerX" aria-label="关闭">✕</button><div class="drawer-body" id="drawerBody"></div></aside>
+
+<script src="../vendor/d3.min.js"></script>
+<script>
+(() => {
+'use strict';
+/* ================= 通用工具 ================= */
+const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = () => RMQ.matches;
+const $ = s => document.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => (n == null ? '—' : Number(n).toLocaleString('zh-CN'));
+const wan = n => (n == null ? '—' : n >= 10000 ? (n / 10000).toFixed(n >= 1e6 ? 0 : 1).replace(/\.0$/, '') + ' 万' : fmt(n));
+const lerp = (a, b, k) => a + (b - a) * k;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const SEA = new Set(['THA', 'VNM', 'IDN', 'MYS', 'SGP', 'PHL', 'KHM', 'LAO', 'MMR', 'BRN', 'TLS']);
+const CAT = {
+  signing: { c: '#B8873A', t: 'gold' }, outbound: { c: '#C85A4A', t: 'coral' },
+  operating: { c: '#0F6E68', t: '' }, competitor: { c: '#3B4A5A', t: 'ink' }
+};
+const CAMP = { global: { c: '#0F6E68', l: '国际巨头', t: '' }, sea_local: { c: '#B8873A', l: '东南亚主力', t: 'gold' }, china: { c: '#C85A4A', l: '中国出海', t: 'coral' } };
+const D = { story: new Map(), group: new Map() };
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+/* ================= 3D 瓷釉地球引擎 ================= */
+const G = (() => {
+  const cv = $('#globe'), ctx = cv.getContext('2d'), stage = $('#stage'), pp = $('#passport');
+  let W = 800, H = 600, dpr = 1, visible = true, dirty = true;
+  const view = { lon: 62, lat: 22, zoom: 0.85 };
+  let t = 0, mode = 'globe', layer = 'all', hoverIso = null, hoverPt = null, selId = null;
+  let feats = [], seaFeats = [], otherFeats = { type: 'FeatureCollection', features: [] }, centroids = [];
+  let pts = [], signPts = [], arcs = [], hits = [], stats = {}, fxByIso = {};
+  const grat = d3.geoGraticule10();
+  const mut = d3.geoProjectionMutator(a => (x, y) => {
+    const p0 = d3.geoOrthographicRaw(x, y), p1 = d3.geoNaturalEarth1Raw(x, y);
+    return [p0[0] + a * (p1[0] - p0[0]), p0[1] + a * (p1[1] - p0[1])];
+  });
+  const proj = mut(0).precision(0.4);
+  const path = d3.geoPath(proj, ctx);
+  const orthoP = d3.geoOrthographic(), neP = d3.geoNaturalEarth1();
+  const circle = d3.geoCircle();
+  let sc = 300, landGrad = null;
+
+  function baseScales() {
+    const globe = Math.min(W, H) * 0.42;
+    const r = Math.PI / 180;
+    const flat = Math.min(W * 0.94 / (0.8707 * 52 * r), H * 0.88 / (40 * r));
+    return { globe, flat };
+  }
+  function configure() {
+    const b = baseScales();
+    sc = lerp(b.globe * view.zoom, b.flat * view.zoom / 2.1, t);
+    mut(t);
+    proj.rotate([-view.lon, -view.lat * (1 - t), 0]).center([0, view.lat * t]).scale(sc).translate([W / 2, H / 2])
+      .clipAngle(t < 0.985 ? 90 + 89 * t : null);
+  }
+  function pureProj() {
+    if (t === 0) return orthoP.rotate([-view.lon, -view.lat, 0]).scale(sc).translate([W / 2, H / 2]).clipAngle(90);
+    if (t === 1) return neP.rotate([-view.lon, 0, 0]).center([0, view.lat]).scale(sc).translate([W / 2, H / 2]);
+    return null;
+  }
+  // 抬升投影：地面点沿球面法线（平面态为竖直方向）拔高 h（以球半径为单位）
+  function elev(ll, h) {
+    const p = proj(ll); if (!p) return null;
+    const g = 1 - t, cx = W / 2, cy = H / 2;
+    const X = p[0] + (p[0] - cx) * h * g;
+    const d = d3.geoDistance(ll, [view.lon, view.lat * (1 - t)]);
+    const Y = p[1] + (p[1] - cy) * h * g - h * sc * (0.62 * t + 0.8 * g * Math.max(0, Math.cos(d)));
+    let vis = d <= (90 + 89 * t) * Math.PI / 180 || t > 0.985;
+    if (!vis && g > 0.5) vis = Math.hypot(X - cx, Y - cy) > sc * 1.01;
+    return { x: X, y: Y, gx: p[0], gy: p[1], vis, front: d < Math.PI / 2 || t > 0.5, d };
+  }
+
+  function resize() {
+    const r = stage.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    W = Math.max(280, r.width); H = Math.max(300, r.height);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    landGrad = ctx.createLinearGradient(0, 0, W, H);
+    landGrad.addColorStop(0, '#D3EADF'); landGrad.addColorStop(1, '#9ECBBD');
+    dirty = true;
+  }
+
+  /* ---------- 数据装配 ---------- */
+  function load(geo, latest, signings, catalog) {
+    feats = geo.features;
+    seaFeats = feats.filter(f => SEA.has(f.properties.iso));
+    otherFeats.features = feats.filter(f => !SEA.has(f.properties.iso));
+    centroids = seaFeats.map(f => ({ iso: f.properties.iso, zh: f.properties.zh, c: d3.geoCentroid(f) }));
+    const fix = { IDN: [113.5, -1.2], PHL: [122.3, 12.2], MYS: [102.2, 4.2], VNM: [106.3, 15.5], SGP: [103.82, 1.36] };
+    centroids.forEach(c => { if (fix[c.iso]) c.c = fix[c.iso]; });
+    stats = latest.map_highlights?.country_stats || {};
+    (latest.operating_factors?.macro?.fx || []).forEach(f => { fxByIso[f.country_iso] = f; });
+    const seen = [];
+    const place = (lon, lat) => { // 同点位错开，避免光柱重叠
+      let k = 0;
+      while (seen.some(s => Math.abs(s[0] - lon) < 0.5 && Math.abs(s[1] - lat) < 0.5) && k < 6) { const a = k * 2.1; lon += Math.cos(a) * 0.9; lat += Math.sin(a) * 0.9; k++; }
+      seen.push([lon, lat]); return [lon, lat];
+    };
+    pts = latest.stories.filter(s => s.lat != null && s.lng != null).map(s => {
+      const [lon, lat] = place(s.lng, s.lat);
+      const head = (s.city || s.country_zh || '').split(/[ /]/)[0];
+      return {
+        id: s.id, ll: [lon, lat], c: (CAT[s.category] || CAT.operating).c, cat: s.category, story: s,
+        h: 0.06 + 0.2 * clamp((s.importance - 70) / 30, 0, 1), pri: s.importance,
+        label: head + ' · ' + (s.group_names?.[0] || s.category_label)
+      };
+    });
+    seen.length = 0;
+    signPts = signings.map(g => {
+      const [lon, lat] = place(g.lng, g.lat);
+      const st = D.story.get(g.story_id);
+      const h = g.rooms ? 0.07 + 0.11 * Math.log10(Math.max(g.rooms, 80) / 80) : 0.07 + 0.08 * clamp(((st?.importance || 80) - 75) / 25, 0, 1);
+      return {
+        id: g.story_id, sid: g.id, ll: [lon, lat], c: (CAMP[g.group_camp] || CAMP.global).c, sign: g, story: st,
+        h, pri: (g.rooms || 0) / 30 + (st?.importance || 60),
+        label: g.group_name + ' · ' + (g.rooms ? g.rooms_text : g.country_zh)
+      };
+    });
+    const corrIds = new Set();
+    arcs = (latest.map_highlights?.corridors || []).map(c => {
+      corrIds.add(c.story_id);
+      return { id: c.story_id, a: [c.from_lng, c.from_lat], b: [c.to_lng, c.to_lat], c: (CAMP[c.group_camp] || CAMP.china).c, label: c.label, from: c.from_label, to: c.to_label };
+    });
+    latest.stories.forEach(s => {
+      if (s.origin_lat == null || corrIds.has(s.id)) return;
+      const camp = D.group.get(s.groups?.[0])?.camp || 'global';
+      arcs.push({ id: s.id, a: [s.origin_lng, s.origin_lat], b: [s.lng, s.lat], c: CAMP[camp].c, label: (s.group_names?.[0] || '') + '扩张', from: s.origin_city, to: s.city });
+    });
+    arcs.forEach((a, i) => {
+      const dist = d3.geoDistance(a.a, a.b), ip = d3.geoInterpolate(a.a, a.b), N = 72;
+      a.H = 0.05 + 0.24 * dist / Math.PI; a.off = i * 0.37;
+      a.samples = d3.range(N + 1).map(k => ({ ll: ip(k / N), h: a.H * Math.sin(Math.PI * k / N) }));
+      a.ground = { type: 'LineString', coordinates: [a.a, a.b] };
+    });
+    resize(); legend(); dirty = true;
+  }
+
+  /* ---------- 绘制 ---------- */
+  function drawArc(a, now) {
+    const P = a.samples.map(s => elev(s.ll, s.h));
+    const hi = selId === a.id;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const pass of [0, 1]) {
+      ctx.beginPath(); let pen = false;
+      for (const p of P) { if (p && p.vis) { pen ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); pen = true; } else pen = false; }
+      if (pass === 0) { ctx.strokeStyle = rgba(a.c, hi ? 0.22 : 0.12); ctx.lineWidth = hi ? 9 : 6; }
+      else {
+        const f = P.find(p => p && p.vis), l = [...P].reverse().find(p => p && p.vis);
+        if (f && l) { const gr = ctx.createLinearGradient(f.x, f.y, l.x, l.y); gr.addColorStop(0, rgba(a.c, 0.25)); gr.addColorStop(0.6, rgba(a.c, 0.85)); gr.addColorStop(1, '#B8873A'); ctx.strokeStyle = gr; }
+        ctx.lineWidth = hi ? 2.4 : 1.6;
+      }
+      ctx.stroke();
+    }
+    const n = P.length - 1;
+    for (const o of [0, 0.5]) {
+      const ph = reduced() ? 0.62 : ((now / 2800 + a.off + o) % 1);
+      const p = P[Math.round(ph * n)];
+      if (!p || !p.vis) continue;
+      const r = 9 * (0.7 + 0.3 * Math.sin(ph * Math.PI));
+      const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      gr.addColorStop(0, 'rgba(255,250,236,1)'); gr.addColorStop(0.35, rgba(a.c, 0.75)); gr.addColorStop(1, rgba(a.c, 0));
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+    }
+  }
+  function drawPillar(p, now, lab) {
+    const base = elev(p.ll, 0); if (!base || !base.vis) return;
+    const top = elev(p.ll, p.h); if (!top) return;
+    const hi = selId === p.id || hoverPt === p;
+    const ringR = 0.55 + (hi ? 0.35 : 0);
+    // 地面投影光环 + 脉冲
+    ctx.beginPath(); path(circle.center(p.ll).radius(ringR)());
+    ctx.fillStyle = rgba(p.c, 0.22); ctx.fill(); ctx.strokeStyle = rgba(p.c, 0.55); ctx.lineWidth = 1; ctx.stroke();
+    const ph = reduced() ? 0.5 : ((now / 2200 + p.h * 7) % 1);
+    ctx.beginPath(); path(circle.center(p.ll).radius(ringR * (1 + ph * 2.2))());
+    ctx.strokeStyle = rgba(p.c, 0.45 * (1 - ph)); ctx.lineWidth = 1.2; ctx.stroke();
+    // 光柱
+    const lw = clamp(sc / 180, 2.6, 5.2) * (hi ? 1.35 : 1);
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y);
+    ctx.strokeStyle = rgba(p.c, hi ? 0.28 : 0.16); ctx.lineWidth = lw * 3.2; ctx.stroke();
+    const gr = ctx.createLinearGradient(base.x, base.y, top.x, top.y);
+    gr.addColorStop(0, rgba(p.c, 0.95)); gr.addColorStop(0.7, rgba(p.c, 0.7)); gr.addColorStop(1, 'rgba(232,200,140,0.9)');
+    ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y); ctx.strokeStyle = gr; ctx.lineWidth = lw; ctx.stroke();
+    // 顶端光晕
+    const R = (hi ? 20 : 14) * (reduced() ? 1 : 0.92 + 0.08 * Math.sin(now / 500 + p.h * 40));
+    const g2 = ctx.createRadialGradient(top.x, top.y, 0, top.x, top.y, R);
+    g2.addColorStop(0, 'rgba(255,248,230,1)'); g2.addColorStop(0.3, p.cat === 'outbound' ? 'rgba(220,130,110,.75)' : 'rgba(214,174,104,.75)'); g2.addColorStop(1, 'rgba(214,174,104,0)');
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(top.x, top.y, R, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(top.x, top.y, hi ? 4.2 : 3, 0, 7); ctx.fillStyle = '#FFFDF7'; ctx.fill(); ctx.strokeStyle = p.c; ctx.lineWidth = 1.4; ctx.stroke();
+    hits.push({ x: top.x, y: top.y, r: 16, p }, { x: base.x, y: base.y, r: 10, p });
+    lab.push({ x: top.x, y: top.y, text: p.label, c: p.c, pri: p.pri + (hi ? 1000 : 0) });
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function drawLabels(lab, ctry) {
+    const boxes = [], small = W < 560;
+    ctx.font = `600 ${small ? 10.5 : 11.5}px "PingFang SC","SF Pro Display",sans-serif`;
+    lab.sort((a, b) => b.pri - a.pri);
+    const lim = small ? 5 : 9;
+    let n = 0;
+    const hit = b => b.x < 6 || b.y < (small ? 92 : 58) || b.x + b.w > W - 6 || b.y + b.h > H - (small ? 96 : 70) || boxes.some(o => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y);
+    for (const l of lab) {
+      if (n >= lim && l.pri < 1000) break;
+      const w = ctx.measureText(l.text).width + 18, h = 22;
+      const cand = [[12, -h - 4], [-w - 12, -h - 4], [12, 4], [-w - 12, 4], [-w / 2, -h - 14], [-w / 2, 12]];
+      for (const [dx, dy] of cand) {
+        const b = { x: l.x + dx, y: l.y + dy, w, h };
+        if (hit(b)) continue;
+        boxes.push(b); n++;
+        ctx.beginPath(); ctx.moveTo(l.x, l.y); ctx.lineTo(clamp(l.x, b.x, b.x + w), clamp(l.y, b.y, b.y + h)); ctx.strokeStyle = rgba(l.c, 0.45); ctx.lineWidth = 1; ctx.stroke();
+        rr(b.x, b.y, w, h, 11); ctx.fillStyle = 'rgba(255,253,248,.93)'; ctx.fill(); ctx.strokeStyle = rgba(l.c, 0.45); ctx.stroke();
+        ctx.fillStyle = '#1B232B'; ctx.textBaseline = 'middle'; ctx.fillText(l.text, b.x + 9, b.y + h / 2 + 0.5);
+        break;
+      }
+    }
+    ctx.font = `500 ${small ? 11 : 12.5}px "Songti SC","STSong",serif`;
+    for (const c of ctry) {
+      const w = ctx.measureText(c.zh).width + 8, b = { x: c.x - w / 2, y: c.y - 9, w, h: 18 };
+      if (hit(b)) continue; boxes.push(b);
+      ctx.fillStyle = 'rgba(27,35,43,.52)'; ctx.textBaseline = 'middle'; ctx.fillText(c.zh, b.x + 4, c.y);
+    }
+  }
+  function render(now) {
+    configure(); hits = [];
+    const g = 1 - t, cx = W / 2, cy = H / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (g > 0.01) { // 珍珠大气层 + 落地柔影
+      ctx.globalAlpha = g;
+      const sh = ctx.createRadialGradient(cx, cy + sc * 1.02, 0, cx, cy + sc * 1.02, sc * 0.9);
+      sh.addColorStop(0, 'rgba(120,96,60,.16)'); sh.addColorStop(1, 'rgba(120,96,60,0)');
+      ctx.save(); ctx.translate(cx, cy + sc * 1.02); ctx.scale(1, 0.18); ctx.translate(-cx, -(cy + sc * 1.02));
+      ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(cx, cy + sc * 1.02, sc * 0.9, 0, 7); ctx.fill(); ctx.restore();
+      const at = ctx.createRadialGradient(cx, cy, sc * 0.96, cx, cy, sc * 1.2);
+      at.addColorStop(0, 'rgba(176,220,214,.55)'); at.addColorStop(0.35, 'rgba(232,214,180,.25)'); at.addColorStop(1, 'rgba(255,253,248,0)');
+      ctx.fillStyle = at; ctx.beginPath(); ctx.arc(cx, cy, sc * 1.2, 0, 7); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    // 海盐青海洋球面
+    const oc = ctx.createRadialGradient(cx - sc * 0.38 * g, cy - sc * 0.42 * g, sc * 0.05, cx, cy, sc * (1.25 + t));
+    oc.addColorStop(0, '#F5FBF9'); oc.addColorStop(0.5, '#D3EAE6'); oc.addColorStop(1, '#A6CFCA');
+    ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = oc; ctx.fill();
+    ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(184,135,58,.26)'; ctx.lineWidth = 0.6; ctx.stroke();
+    // 陆地
+    const heatOn = layer === 'heat';
+    ctx.beginPath(); path(otherFeats); ctx.fillStyle = '#F7F2E8'; ctx.fill(); ctx.strokeStyle = 'rgba(184,135,58,.4)'; ctx.lineWidth = 0.5; ctx.stroke();
+    for (const f of seaFeats) {
+      const iso = f.properties.iso, s = stats[iso];
+      ctx.beginPath(); path(f);
+      if (heatOn && s) ctx.fillStyle = d3.interpolateRgb('#F2DDBF', '#D27A66')(clamp((s.heat - 75) / 22, 0, 1));
+      else ctx.fillStyle = landGrad;
+      ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 0.8; ctx.stroke();
+    }
+    if (hoverIso) {
+      const f = feats.find(x => x.properties.iso === hoverIso);
+      if (f) { ctx.beginPath(); path(f); ctx.fillStyle = SEA.has(hoverIso) ? 'rgba(15,110,104,.28)' : 'rgba(184,135,58,.18)'; ctx.fill(); ctx.strokeStyle = '#0F6E68'; ctx.lineWidth = 1.4; ctx.stroke(); }
+    }
+    if (g > 0.01) { // 球面明暗与高光
+      ctx.save(); ctx.beginPath(); path({ type: 'Sphere' }); ctx.clip(); ctx.globalAlpha = g;
+      const lb = ctx.createRadialGradient(cx - sc * 0.2, cy - sc * 0.25, sc * 0.55, cx, cy, sc * 1.02);
+      lb.addColorStop(0, 'rgba(20,70,80,0)'); lb.addColorStop(1, 'rgba(20,70,80,.2)');
+      ctx.fillStyle = lb; ctx.fillRect(0, 0, W, H);
+      const sp = ctx.createRadialGradient(cx - sc * 0.42, cy - sc * 0.46, 0, cx - sc * 0.42, cy - sc * 0.46, sc * 0.6);
+      sp.addColorStop(0, 'rgba(255,255,255,.42)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sp; ctx.fillRect(0, 0, W, H); ctx.restore();
+    }
+    ctx.beginPath(); path({ type: 'Sphere' }); ctx.strokeStyle = 'rgba(184,135,58,.45)'; ctx.lineWidth = 1; ctx.stroke();
+    // 经营热度光斑
+    if (heatOn) {
+      for (const p of pts) {
+        const b = elev(p.ll, 0); if (!b || !b.vis) continue;
+        const r = clamp(sc / 9, 26, 90) * p.story.heat / 100;
+        const hg = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+        hg.addColorStop(0, 'rgba(200,90,74,.38)'); hg.addColorStop(1, 'rgba(200,90,74,0)');
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, 7); ctx.fill();
+      }
+    }
+    // 航线
+    if (layer === 'all' || layer === 'arcs') {
+      if (layer === 'arcs') for (const a of arcs) { ctx.beginPath(); path(a.ground); ctx.setLineDash([3, 4]); ctx.strokeStyle = rgba(a.c, 0.35); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
+      for (const a of arcs) drawArc(a, now);
+      if (layer === 'arcs') {
+        const lab = [];
+        for (const a of arcs) {
+          const e = elev(a.b, 0), s = elev(a.a, 0);
+          for (const [p, txt] of [[e, a.to], [s, a.from]]) if (p && p.vis) { ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, 7); ctx.fillStyle = '#FFFDF7'; ctx.fill(); ctx.strokeStyle = a.c; ctx.lineWidth = 1.5; ctx.stroke(); }
+          const m = a.samples[36], mp = elev(m.ll, m.h);
+          if (mp && mp.vis) { lab.push({ x: mp.x, y: mp.y, text: a.label, c: a.c, pri: a.H * 100 + (selId === a.id ? 1000 : 0) }); hits.push({ x: mp.x, y: mp.y, r: 18, p: { id: a.id, ll: a.b } }); }
+        }
+        drawLabels(lab, []); return;
+      }
+    }
+    // 光柱（按远近排序）
+    let list = layer === 'pillars' ? signPts : layer === 'heat' ? pts.filter(p => p.cat === 'operating') : layer === 'all' ? pts : [];
+    list = list.map(p => ({ p, d: d3.geoDistance(p.ll, [view.lon, view.lat]) })).sort((a, b) => b.d - a.d).map(o => o.p);
+    const lab = [];
+    for (const p of list) drawPillar(p, now, lab);
+    const ctry = [];
+    if (view.zoom > 1.2 || t > 0.5) for (const c of centroids) { const p = elev(c.c, 0); if (p && p.vis && p.front) ctry.push({ x: p.x, y: p.y + 14, zh: c.zh }); }
+    drawLabels(lab, ctry);
+  }
+
+  /* ---------- 动画循环 ---------- */
+  let fly = null, morph = null, inertia = null;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    let moving = false;
+    if (fly) {
+      const k = clamp((now - fly.t0) / fly.dur, 0, 1), e = d3.easeCubicInOut(k);
+      const ll = fly.ip(e); view.lon = ll[0]; view.lat = ll[1];
+      view.zoom = Math.exp(lerp(Math.log(fly.z0), Math.log(fly.z1), e)) * (1 - fly.bump * Math.sin(Math.PI * e));
+      if (k >= 1) { fly = null; } moving = true;
+    }
+    if (morph) {
+      const k = clamp((now - morph.t0) / morph.dur, 0, 1);
+      t = lerp(morph.a, morph.b, d3.easeCubicInOut(k));
+      if (k >= 1) { t = morph.b; morph = null; } moving = true;
+    }
+    if (inertia) {
+      const dt = Math.min(40, now - inertia.last); inertia.last = now;
+      view.lon -= inertia.vx * dt; view.lat = clamp(view.lat + inertia.vy * dt, -60, 70);
+      const f = Math.pow(0.93, dt / 16); inertia.vx *= f; inertia.vy *= f;
+      if (Math.abs(inertia.vx) + Math.abs(inertia.vy) < 0.0005) inertia = null; moving = true;
+    }
+    if (!visible) return;
+    if (moving || dirty || !reduced()) { render(now); dirty = false; }
+  }
+  function flyTo(lon, lat, zoom, dur = 1500) {
+    inertia = null;
+    const a = [view.lon, view.lat], b = [lon, lat];
+    if (reduced() || dur === 0) { view.lon = lon; view.lat = lat; view.zoom = zoom; fly = null; dirty = true; return; }
+    const dist = d3.geoDistance(a, b);
+    fly = { t0: performance.now(), dur: dur * (0.75 + dist * 0.4), ip: d3.geoInterpolate(a, b), z0: view.zoom, z1: zoom, bump: clamp(dist * 0.35, 0, 0.32) };
+  }
+  const PRESET = {
+    globe: { sea: [110, 3, 1.5], corridor: [112, 15, 1.08], apac: [118, 14, 0.8] },
+    flat: { sea: [114, 7, 2.1], corridor: [112, 16, 1.3], apac: [116, 14, 0.82] }
+  };
+  function preset(k) { const p = PRESET[mode][k]; flyTo(p[0], p[1], p[2]); }
+  function setMode(m) {
+    if (m === mode) return; mode = m;
+    const b = m === 'flat' ? 1 : 0;
+    if (reduced()) { t = b; dirty = true; } else morph = { t0: performance.now(), dur: 1700, a: t, b };
+    if (m === 'flat') { const p = PRESET.flat.sea; flyTo(p[0], p[1], p[2], 1400); } else flyTo(view.lon, 3, 1.5, 1400);
+    $$('#viewSeg button').forEach(x => x.classList.toggle('on', x.dataset.view === 'sea'));
+  }
+  function legend() {
+    const L = {
+      all: [['#B8873A', '签约与开业'], ['#C85A4A', '中国酒管出海'], ['#0F6E68', '经营要素'], ['#3B4A5A', '竞品大事件']],
+      pillars: [['#0F6E68', '国际巨头'], ['#B8873A', '东南亚主力'], ['#C85A4A', '中国出海'], ['#D6AE68', '柱高 ∝ 客房数']],
+      arcs: [['#C85A4A', '中国出海航线'], ['#0F6E68', '国际巨头扩张'], ['#B8873A', '东南亚区域扩张']],
+      heat: [['#F2DDBF', '热度 75'], ['#D27A66', '热度 95+'], ['#0F6E68', '经营要素光柱']]
+    }[layer];
+    $('.legend').innerHTML = L.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('');
+  }
+  function setLayer(l) { layer = l; legend(); dirty = true; }
+
+  /* ---------- 交互：拖拽惯性 / 双指 / 滚轮 / 悬停 / 点击 ---------- */
+  const ptrs = new Map(); let down = null, lastMove = null, pinch0 = null;
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.offsetX, e.offsetY]);
+    fly = null; inertia = null;
+    if (ptrs.size === 1) { down = { x: e.offsetX, y: e.offsetY, moved: 0 }; lastMove = { x: e.offsetX, y: e.offsetY, t: performance.now(), vx: 0, vy: 0 }; }
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: view.zoom }; }
+  });
+  cv.addEventListener('pointermove', e => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.offsetX, e.offsetY]);
+    if (ptrs.size === 2 && pinch0) {
+      const [a, b] = [...ptrs.values()];
+      view.zoom = clamp(pinch0.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0.d, 0.7, 7); dirty = true; if (down) down.moved = 99; return;
+    }
+    if (down && lastMove) {
+      const dx = e.offsetX - lastMove.x, dy = e.offsetY - lastMove.y, now = performance.now(), dt = Math.max(1, now - lastMove.t);
+      const k = 57.3 / sc;
+      view.lon -= dx * k; view.lat = clamp(view.lat + dy * k, -60, 70);
+      lastMove = { x: e.offsetX, y: e.offsetY, t: now, vx: lerp(lastMove.vx, dx * k / dt, 0.5), vy: lerp(lastMove.vy, dy * k / dt, 0.5) };
+      down.moved += Math.abs(dx) + Math.abs(dy);
+      if (down.moved > 4) { cv.classList.add('drag'); hidePassport(); }
+      dirty = true; return;
+    }
+    hover(e.offsetX, e.offsetY);
+  });
+  const end = e => {
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch0 = null;
+    if (!down || ptrs.size > 0) return;
+    cv.classList.remove('drag');
+    if (down.moved < 5) click(e.offsetX, e.offsetY);
+    else if (!reduced() && lastMove && performance.now() - lastMove.t < 80) inertia = { vx: lastMove.vx, vy: lastMove.vy, last: performance.now() };
+    down = null; lastMove = null;
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('pointerleave', () => { if (!down) { hidePassport(); hoverPt = null; dirty = true; } });
+  cv.addEventListener('wheel', e => { e.preventDefault(); fly = null; view.zoom = clamp(view.zoom * Math.exp(-e.deltaY * 0.0015), 0.7, 7); dirty = true; }, { passive: false });
+  function nearest(x, y) { let best = null, bd = 1e9; for (const h of hits) { const d = Math.hypot(h.x - x, h.y - y); if (d < h.r && d < bd) { bd = d; best = h.p; } } return best; }
+  function hover(x, y) {
+    const p = nearest(x, y);
+    if (p !== hoverPt) { hoverPt = p; dirty = true; }
+    cv.style.cursor = p ? 'pointer' : '';
+    if (p) { hidePassport(); return; }
+    const pj = pureProj(); let iso = null;
+    if (pj) { const ll = pj.invert([x, y]); if (ll && (t === 1 || d3.geoDistance(ll, [view.lon, view.lat]) < Math.PI / 2)) { const f = seaFeats.find(f => d3.geoContains(f, ll)) || otherFeats.features.find(f => d3.geoContains(f, ll)); iso = f ? f.properties.iso : null; if (f) showPassport(f, x, y); } }
+    if (!iso) hidePassport();
+    if (iso !== hoverIso) { hoverIso = iso; dirty = true; }
+  }
+  function showPassport(f, x, y) {
+    const { iso, zh } = f.properties, s = stats[iso], fx = fxByIso[iso];
+    pp.innerHTML = `<div class="pp-top"><span>旅界护照 · PASSPORT</span>${s ? '<span class="stamp">已入境</span>' : ''}</div>
+      <h4>${esc(zh)}</h4><div class="pp-iso">${iso}${SEA.has(iso) ? ' · 东南亚' : ''}</div>
+      <div class="pp-grid"><div><b>${s ? s.stories : 0}</b><span>今日报道</span></div><div><b>${s ? s.signings : 0}</b><span>新签约</span></div><div><b style="color:var(--coral)">${s ? s.heat : '—'}</b><span>热度</span></div></div>
+      ${fx && fx.code !== 'CNY' ? `<div class="pp-fx">1 元人民币 ≈ <b class="mono">${fx.cny_to_local}</b> ${esc(fx.name)}</div>` : ''}`;
+    const w = 226, ox = x + 18 + w > W ? x - w - 18 : x + 18;
+    pp.style.left = ox + 'px'; pp.style.top = clamp(y - 40, 60, H - 190) + 'px'; pp.classList.add('show');
+  }
+  function hidePassport() { pp.classList.remove('show'); if (hoverIso) { hoverIso = null; dirty = true; } }
+  let onPick = () => {};
+  function click(x, y) { const p = nearest(x, y); if (p) onPick(p.id); }
+  function focus(id) {
+    const p = pts.find(x => x.id === id) || signPts.find(x => x.id === id) || arcs.find(a => a.id === id);
+    selId = id; dirty = true;
+    const ll = p ? (p.ll || p.b) : null; if (!ll) return;
+    flyTo(ll[0], mode === 'flat' ? ll[1] : ll[1] - 2, Math.max(mode === 'flat' ? 2.4 : 1.9, Math.min(view.zoom, 3.2)));
+  }
+
+  $('#zIn').onclick = () => flyTo(view.lon, view.lat, clamp(view.zoom * 1.45, 0.7, 7), 500);
+  $('#zOut').onclick = () => flyTo(view.lon, view.lat, clamp(view.zoom / 1.45, 0.7, 7), 500);
+  $('#zReset').onclick = () => { selId = null; preset('sea'); $$('#viewSeg button').forEach(x => x.classList.toggle('on', x.dataset.view === 'sea')); };
+  $('#modeSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#modeSeg button').forEach(x => x.classList.toggle('on', x === b)); setMode(b.dataset.mode); };
+  $('#viewSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#viewSeg button').forEach(x => x.classList.toggle('on', x === b)); preset(b.dataset.view); };
+  $('#layerSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#layerSeg button').forEach(x => x.classList.toggle('on', x === b)); setLayer(b.dataset.layer); };
+  new ResizeObserver(resize).observe(stage);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }).observe(stage);
+  RMQ.addEventListener?.('change', () => { dirty = true; });
+
+  function start() { requestAnimationFrame(loop); const p = PRESET.globe.sea; flyTo(p[0], p[1], p[2], reduced() ? 0 : 2200); }
+  return { load, start, focus, flyTo, setHover(id) { hoverPt = pts.find(p => p.id === id) || null; dirty = true; }, onPick(fn) { onPick = fn; }, select(id) { selId = id; dirty = true; } };
+})();
+
+/* ================= 抽屉 ================= */
+const drawer = $('#drawer'), scrim = $('#scrim'), dBody = $('#drawerBody');
+let lastFocus = null;
+function openDrawer(html) {
+  lastFocus = document.activeElement;
+  dBody.innerHTML = html; dBody.scrollTop = 0;
+  drawer.classList.add('show'); scrim.classList.add('show'); drawer.setAttribute('aria-hidden', 'false');
+  setTimeout(() => $('#drawerX').focus({ preventScroll: true }), 60);
+}
+function closeDrawer() {
+  drawer.classList.remove('show'); scrim.classList.remove('show'); drawer.setAttribute('aria-hidden', 'true');
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+$('#drawerX').onclick = closeDrawer; scrim.onclick = closeDrawer;
+addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('show')) closeDrawer(); });
+
+const ISO = {};
+const tierLabel = k => D.tiers?.get(k)?.label || '';
+const trendTxt = { new: '新', up: '↑', flat: '→', down: '↓' };
+const catTag = s => `<span class="tag ${(CAT[s.category] || CAT.operating).t}">${esc(s.category_label)}</span>`;
+const campTag = c => `<span class="tag ${(CAMP[c] || CAMP.global).t}">${(CAMP[c] || CAMP.global).l}</span>`;
+const scrollOpt = () => ({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
+function anchorsHtml(ids) {
+  return ids.map(id => D.story.get(id)).filter(Boolean).map((s, i) =>
+    `<button class="anchor" data-story="${s.id}"><span class="pin mono">${i + 1}</span><span>${esc(s.title)}</span></button>`).join('');
+}
+function relatedStories(groupId, nameEn) {
+  const n = (nameEn || '').toLowerCase();
+  return D.latest.stories.filter(s => (s.groups || []).includes(groupId) || (n && (s.brands || []).some(b => b.toLowerCase().includes(n) || n.includes(b.toLowerCase()))));
+}
+
+function storyHtml(s) {
+  const sg = D.signings.filter(g => g.story_id === s.id);
+  const src = (s.sources || []).map(x => `<a class="src" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="t ${x.tier === 'T2' ? 't2' : ''}">${esc(x.tier)}</span><div>${esc(x.title)}<small>${esc(x.name)} · ${esc((x.published_at || '').slice(0, 10))} · 打开原文 ↗</small></div></a>`).join('');
+  return `<div class="kicker">${esc(s.category_label)}</div><h3>${esc(s.title)}</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${catTag(s)}<span class="tag ink">${esc(s.country_zh)} · ${esc(s.city)}</span>${s.tier ? `<span class="tag gold">${esc(tierLabel(s.tier))}</span>` : ''}${s.evidence_level === 'strong' ? '<span class="tag">强证据</span>' : ''}</div>
+    <div class="dmeta"><div><b>${s.importance}</b><span>重要度</span></div><div><b style="color:var(--coral)">${s.heat}<small style="font-size:12px"> ${trendTxt[s.heat_trend] || ''}</small></b><span>热度</span></div><div><b>${s.day_span}</b><span>持续天数</span></div></div>
+    <p class="lead">${esc(s.summary)}</p>
+    ${s.origin_city ? `<div class="dsec"><h6>扩张路径</h6><div class="route" style="font-size:18px">${esc(s.origin_city)}<svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M2 7h92" stroke="#B8873A" stroke-dasharray="3 3"/><path d="M90 3l6 4-6 4" fill="none" stroke="#B8873A"/></svg>${esc(s.city.split(' ')[0])}</div></div>` : ''}
+    ${s.key_facts?.length ? `<div class="dsec"><h6>关键事实</h6><ul>${s.key_facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+    ${s.outbound_angle ? `<div class="dsec"><h6>出海视角</h6><div class="angle">${esc(s.outbound_angle)}</div></div>` : ''}
+    ${sg.length ? `<div class="dsec"><h6>关联签约</h6>${sg.map(g => `<div class="src" style="cursor:default"><span class="t t2">${esc(g.action_label)}</span><div>${esc(g.group_name)} · ${esc(g.brand)}<small>${esc(g.rooms_text)} · ${esc(g.deal_model_label)} · 预计开业 ${esc(g.expected_open)} · 合作方 ${esc(g.partner)}</small></div></div>`).join('')}</div>` : ''}
+    ${(s.brands || []).length ? `<div class="dsec"><h6>涉及品牌</h6><div style="display:flex;gap:6px;flex-wrap:wrap">${s.brands.map(b => `<span class="tag ink">${esc(b)}</span>`).join('')}</div></div>` : ''}
+    <div class="dsec"><h6>原文出处</h6>${src}</div>
+    <div class="pass-act" style="margin-top:20px"><button class="btn" data-fly="${s.id}">◎ 在 3D 地球上定位</button></div>`;
+}
+function openStory(id) { const s = D.story.get(id); if (!s) return; openDrawer(storyHtml(s)); markBrief(id); }
+function goStory(id, scroll) {
+  if (scroll) $('#stage').scrollIntoView(scrollOpt());
+  G.focus(id); markBrief(id);
+  setTimeout(() => openStory(id), scroll && !reduced() ? 700 : 200);
+}
+function flyOnly(id) { closeDrawer(); $('#stage').scrollIntoView(scrollOpt()); setTimeout(() => G.focus(id), reduced() ? 0 : 450); markBrief(id); }
+G.onPick(id => { G.focus(id); openStory(id); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-story]'); if (a) { const inDrawer = a.closest('#drawer'); if (inDrawer) closeDrawer(); goStory(a.dataset.story, true); return; }
+  const f = e.target.closest('[data-fly]'); if (f) { flyOnly(f.dataset.fly); return; }
+  const b = e.target.closest('[data-brand]'); if (b) { openBrand(b.dataset.brand); return; }
+  const g = e.target.closest('[data-group]'); if (g) { closeDrawer(); selectGroup(g.dataset.group, true); }
+});
+
+/* ================= 1. 今日速览 ================= */
+function renderOverview() {
+  const L = D.latest, m = L.summary.metrics, h = L.source_health || {};
+  $('#edDate').textContent = L.edition;
+  $('#mhKicker').textContent = `${L.edition} · 过去 ${L.window_hours} 小时 · 东南亚酒店晨报`;
+  const parts = L.summary.headline.split('，');
+  $('#mhTitle').innerHTML = `<em>${esc(parts[0])}</em>${parts.length > 1 ? '，<br>' + esc(parts.slice(1).join('，')) : ''}`;
+  $('#mhLede').textContent = L.summary.overview;
+  $('#metrics').innerHTML = [[m.stories_count, '今日报道'], [m.new_signings_count, '新签约项目'], [m.operating_signals_count, '经营信号'], [`${m.sources_ok}<small style="font-size:.5em;color:var(--ink3)">/${m.sources_total}</small>`, '信源在线']]
+    .map(([v, l]) => `<div class="metric glass"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#briefSub').textContent = `${m.stories_count} 条精选 · 按重要度排序 · 点击飞镜阅读`;
+  const list = [...L.stories].sort((a, b) => b.importance - a.importance);
+  $('#briefList').innerHTML = list.map(s => `<button class="bitem" data-bid="${s.id}">
+    <div class="meta">${catTag(s)}<span>${esc(s.country_zh)} · ${esc(s.city)}</span><span class="heat">热度 ${s.heat} ${trendTxt[s.heat_trend] || ''}</span></div>
+    <h5>${esc(s.title)}</h5><div class="meta">${esc((s.group_names || []).join(' / ') || s.category_label)} · ${esc(s.sources?.[0]?.name || '')} <span class="tag ${s.sources?.[0]?.tier === 'T2' ? 'gold' : ''}" style="margin-left:auto">${esc(s.sources?.[0]?.tier || '')}</span></div></button>`).join('');
+  $$('#briefList .bitem').forEach(b => {
+    b.onmouseenter = () => G.setHover(b.dataset.bid);
+    b.onmouseleave = () => G.setHover(null);
+    b.onclick = () => goStory(b.dataset.bid, false);
+  });
+  // 出海启示
+  const ins = L.outbound_insights || [];
+  $('#insTabs').innerHTML = ins.map((x, i) => `<button class="${i ? '' : 'on'}" data-i="${i}" aria-label="启示 ${i + 1}">0${i + 1}</button>`).join('');
+  const show = i => {
+    const x = ins[i];
+    $('#insBody').innerHTML = `<div class="fade-in"><div class="quote"><div class="qm">“</div><div><h3>${esc(x.title)}</h3>
+      <div class="countries">${(x.countries || []).map(c => `<span class="tag">${esc(ISO[c] || c)}</span>`).join('')}</div></div></div>
+      <div class="cols3"><div class="col"><h6><span class="n">01</span>机会</h6><p>${esc(x.thesis)}</p></div>
+      <div class="col"><h6><span class="n">02</span>行动</h6><p>${esc(x.action_for_china)}</p></div>
+      <div class="col"><h6><span class="n">03</span>风险</h6><p>${esc(x.risk_watch)}</p></div></div>
+      <div class="anchors">${anchorsHtml(x.anchored_story_ids || [])}</div></div>`;
+    $$('#insTabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  };
+  $('#insTabs').onclick = e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); };
+  if (ins.length) show(0);
+}
+function markBrief(id) { G.select(id); $$('#briefList .bitem').forEach(b => b.classList.toggle('on', b.dataset.bid === id)); }
+
+/* ================= 2. 签约雷达 ================= */
+const MODEL = { partnership: '多品牌战略合作', jv: '本土合资', conversion: '存量翻牌', new_build: '新建项目' };
+const sgState = { camp: 'all', country: '', model: '', view: 'cards' };
+function renderSignings() {
+  const S = D.signingsFile;
+  $('#sgSub').textContent = `近 ${S.window_days} 天滚动窗口累计 ${S.total} 笔签约与拓店动作，今日新增 ${D.latest.summary.metrics.new_signings_count} 笔。客房数未披露的项目不做估算。`;
+  const cs = [...new Set(D.signings.map(g => g.country_iso))];
+  $('#sgCountry').innerHTML = '<option value="">全部国家</option>' + cs.map(c => `<option value="${c}">${esc(ISO[c] || c)}</option>`).join('');
+  const ms = [...new Set(D.signings.map(g => g.deal_model))];
+  $('#sgModel').innerHTML = '<option value="">全部合作模式</option>' + ms.map(m => `<option value="${m}">${esc(MODEL[m] || D.signings.find(g => g.deal_model === m).deal_model_label)}</option>`).join('');
+  $('#sgCamp').onclick = e => { const b = e.target.closest('button'); if (!b) return; sgState.camp = b.dataset.v; $$('#sgCamp button').forEach(x => x.classList.toggle('on', x === b)); drawSignings(); };
+  $('#sgView').onclick = e => { const b = e.target.closest('button'); if (!b) return; sgState.view = b.dataset.v; $$('#sgView button').forEach(x => x.classList.toggle('on', x === b)); drawSignings(); };
+  $('#sgCountry').onchange = e => { sgState.country = e.target.value; drawSignings(); };
+  $('#sgModel').onchange = e => { sgState.model = e.target.value; drawSignings(); };
+  drawSignings();
+}
+function drawSignings() {
+  const list = D.signings.filter(g => (sgState.camp === 'all' || g.group_camp === sgState.camp) && (!sgState.country || g.country_iso === sgState.country) && (!sgState.model || g.deal_model === sgState.model))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.rooms || 0) - (a.rooms || 0));
+  $('#sgCount').textContent = `共 ${list.length} 笔`;
+  const out = $('#sgOut');
+  if (!list.length) { out.innerHTML = '<div class="empty glass">当前筛选条件下暂无签约，换个阵营或国家试试。</div>'; return; }
+  if (sgState.view === 'ledger') {
+    out.innerHTML = `<div class="glass ledger-wrap"><table class="ledger"><thead><tr><th>日期</th><th>集团</th><th>品牌</th><th>国家 · 城市</th><th>模式</th><th style="text-align:right">客房</th><th style="text-align:right">物业</th><th>预计开业</th><th>合作方</th><th></th></tr></thead><tbody>${list.map(g => `<tr>
+      <td class="mono">${esc(g.date.slice(5))}</td><td><b>${esc(g.group_name)}</b><br>${campTag(g.group_camp)}</td><td>${esc(g.brand)}</td><td>${esc(g.country_zh)}<br><small style="color:var(--ink3)">${esc(g.city)}</small></td>
+      <td>${esc(g.deal_model_label)}<br><small style="color:var(--ink3)">${esc(g.action_label)}</small></td><td class="num">${g.rooms ? fmt(g.rooms) : '<span style="color:var(--ink3)">未披露</span>'}</td><td class="num">${g.properties_count ?? '—'}</td>
+      <td>${esc(g.expected_open)}</td><td>${esc(g.partner)}</td><td style="white-space:nowrap"><button class="btn ghost" data-fly="${g.story_id}">飞至地球</button> <a class="btn ghost" href="${esc(g.source_url)}" target="_blank" rel="noopener noreferrer">原文</a></td></tr>`).join('')}</tbody></table></div>`;
+    return;
+  }
+  out.innerHTML = `<div class="passes">${list.map((g, i) => {
+    const st = D.story.get(g.story_id), cc = (CAMP[g.group_camp] || CAMP.global).c;
+    return `<article class="pass glass fade-in" style="animation-delay:${i * 60}ms"><div class="l"><span class="band" style="background:linear-gradient(${cc},${rgba(cc, 0.3)})"></span>
+      <div class="grp">${campTag(g.group_camp)}<span>${esc(g.action_label)}</span></div>
+      <h4>${esc(g.group_name)} · ${esc(g.city)}</h4><div class="brand">${esc(g.brand)}</div>
+      <div class="rooms">${g.rooms ? `<b>${fmt(g.rooms)}</b><span>间客房</span>` : `<b class="nd">未披露</b><span>客房数</span>`}${g.properties_count ? `<span style="margin-left:10px" class="mono">${g.properties_count} 家物业</span>` : ''}</div>
+      <p class="sum">${esc(g.summary)}</p></div>
+      <div class="r"><div class="route">${esc(g.origin_iso)}<small></small><svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M2 10 Q50 -4 94 10" fill="none" stroke="${cc}" stroke-dasharray="3 3"/><circle cx="94" cy="10" r="2.6" fill="${cc}"/></svg>${esc(g.country_iso)}</div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)"><span>${esc(st?.origin_city || '总部')}</span><span>${esc(g.country_zh)}</span></div>
+      <div class="kv"><div><span>合作模式</span><b>${esc(g.deal_model_label)}</b></div><div><span>预计开业</span><b class="mono">${esc(g.expected_open)}</b></div><div><span>档次</span><b>${esc(g.tier_label)}</b></div><div><span>合作方</span><b>${esc(g.partner)}</b></div></div>
+      <div class="pass-act"><button class="btn" data-fly="${g.story_id}">◎ 飞至 3D 地球</button><button class="btn ghost" data-read="${g.story_id}">阅读报道</button></div></div></article>`;
+  }).join('')}</div>`;
+  $$('[data-read]', out).forEach(b => b.onclick = () => openStory(b.dataset.read));
+}
+
+/* ================= 3. 经营要素 ================= */
+function renderFactors() {
+  const OF = D.latest.operating_factors, M = OF.macro;
+  $('#facSub').textContent = OF.overview;
+  const cny = M.fx.find(f => f.code === 'CNY'), base = cny ? cny.change_7d_pct : 0;
+  const fx = M.fx.filter(f => f.code !== 'CNY'), br = (M.commodities || [])[0];
+  const maxAbs = Math.max(...fx.map(f => Math.abs(f.change_7d_pct)), br ? Math.abs(br.change_pct) : 0, 0.3);
+  const bar = v => { const w = Math.abs(v) / maxAbs * 48; return `<span class="minibar"><i style="${v < 0 ? `right:50%` : `left:50%`};width:${w}%;background:${v < 0 ? 'var(--teal)' : 'var(--coral)'}"></i></span>`; };
+  const cards = fx.map(f => {
+    const rel = f.change_7d_pct - base;
+    const [cls, txt] = rel < -0.15 ? ['down', `赴${f.country_zh}成本略降`] : rel > 0.15 ? ['up', `赴${f.country_zh}成本略升`] : ['flat', '旅行成本基本持平'];
+    return `<div class="fxc glass" title="${esc(f.note)}"><div class="code">${esc(f.code)}</div><div class="nm">${esc(f.name)} · ${esc(f.country_zh)}</div>
+      <div class="rate">1 元 ≈ ${f.cny_to_local >= 100 ? fmt(Math.round(f.cny_to_local)) : f.cny_to_local}<br>1 美元 = ${fmt(f.usd_rate)}</div>
+      <div class="chg ${f.change_7d_pct < 0 ? 'down' : 'up'}">${f.change_7d_pct < 0 ? '▼' : '▲'} ${Math.abs(f.change_7d_pct).toFixed(2)}%${bar(f.change_7d_pct)}</div>
+      <span class="imp ${cls}" style="background:${cls === 'down' ? 'var(--teal-s)' : cls === 'up' ? 'var(--coral-s)' : 'rgba(27,35,43,.05)'}">${txt}</span></div>`;
+  });
+  if (br) cards.push(`<div class="fxc glass" title="${esc(br.note)}" style="background:linear-gradient(160deg,rgba(255,253,248,.9),rgba(184,135,58,.12))"><div class="code">${esc(br.code)}</div><div class="nm">${esc(br.name)}</div>
+      <div class="rate"><b style="font-size:20px;color:var(--ink)">${br.price}</b> ${esc(br.unit)}</div>
+      <div class="chg ${br.change_pct < 0 ? 'down' : 'up'}">${br.change_pct < 0 ? '▼' : '▲'} ${Math.abs(br.change_pct).toFixed(2)}%${bar(br.change_pct)}</div>
+      <span class="imp ${br.change_pct > 0 ? 'up' : 'down'}" style="background:${br.change_pct > 0 ? 'var(--coral-s)' : 'var(--teal-s)'}">航油成本${br.change_pct > 0 ? '小幅上行' : '小幅回落'}</span></div>`);
+  $('#fxStrip').innerHTML = cards.join('');
+  $('#fxNote').textContent = `汇率为近 7 日对美元变动；“旅行成本”按当地货币变动减去人民币同期变动（${base}%）折算，仅示方向。原油为日变动。数据时间 ${M.asof.slice(0, 16).replace('T', ' ')} UTC。`;
+  const SIG = { positive: ['#0F6E68', 0.8, '＋'], mixed: ['#B8873A', 0.52, '±'], negative: ['#C85A4A', 0.28, '－'] };
+  $('#factorGrid').innerHTML = OF.factors.map((f, i) => {
+    const [c, v, s] = SIG[f.signal] || SIG.mixed, C = 2 * Math.PI * 30;
+    return `<article class="fac glass"><span class="idx">0${i + 1}</span><div class="fac-top">
+      <svg class="ring" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="30" fill="none" stroke="rgba(27,35,43,.07)" stroke-width="6"/>
+      <circle class="arc" cx="37" cy="37" r="30" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" transform="rotate(-90 37 37)" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - v)}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) ${i * 90}ms"/>
+      <circle cx="37" cy="37" r="20" fill="${rgba(c, 0.08)}"/><text x="37" y="44" text-anchor="middle" font-size="20" fill="${c}" font-family="Songti SC,serif">${s}</text></svg>
+      <div><h4>${esc(f.label)}</h4><div class="sig" style="color:${c}">${esc(f.signal_label)}</div></div></div>
+      <p>${esc(f.summary)}</p><div class="links">${(f.story_ids || []).map(id => D.story.get(id)).filter(Boolean).map(s => `<button data-story="${s.id}">${esc(s.title)}</button>`).join('')}</div></article>`;
+  }).join('');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('.arc', e.target).forEach(a => a.style.strokeDashoffset = a.dataset.off); io.unobserve(e.target); } }), { threshold: 0.2 });
+  io.observe($('#factorGrid'));
+}
+
+/* ================= 4. 头部规模 ================= */
+let selGroup = null, sortKey = 'global_rooms';
+function drawScatter() {
+  const svg = $('#scatter'), w = Math.max(300, svg.parentElement.clientWidth - 36), small = w < 560, h = small ? 360 : 440;
+  const m = { l: 46, r: small ? 14 : 26, t: 18, b: 42 };
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h);
+  const x = d3.scaleLog([10000, 4e6], [m.l, w - m.r]), y = d3.scaleLinear([22, 58], [h - m.b, m.t]);
+  const r = d3.scaleSqrt([0, 15000], [0, small ? 17 : 26]);
+  const gs = [...D.groups].sort((a, b) => b.global_properties - a.global_properties);
+  const avg = d3.mean(gs, g => g.pipeline_ratio_pct);
+  const xt = [1e4, 3e4, 1e5, 3e5, 1e6], yt = [25, 30, 35, 40, 45, 50, 55];
+  let s = `<defs>${Object.entries(CAMP).map(([k, v]) => `<radialGradient id="bg-${k}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="${v.c}" stop-opacity=".28"/><stop offset="1" stop-color="${v.c}" stop-opacity=".5"/></radialGradient>`).join('')}</defs>`;
+  s += xt.map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${h - m.b}" stroke="rgba(184,135,58,.18)"/><text x="${x(v)}" y="${h - m.b + 18}" text-anchor="middle" font-size="11" fill="#8B8F93">${v >= 1e4 ? v / 1e4 + '万' : v}</text>`).join('');
+  s += yt.map(v => `<line x1="${m.l}" x2="${w - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(184,135,58,.14)"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#8B8F93">${v}%</text>`).join('');
+  s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(avg)}" y2="${y(avg)}" stroke="#B8873A" stroke-dasharray="4 4"/><text x="${m.l + 6}" y="${y(avg) + 15}" font-size="11" fill="#946A26">均值 ${avg.toFixed(1)}%</text>`;
+  s += `<text x="${m.l + 8}" y="${m.t + 14}" font-size="11.5" fill="#C85A4A" opacity=".75" font-family="Songti SC,serif">小而锐 · 扩张激进</text>${small ? '' : `<text x="${w - m.r - 6}" y="${m.t + 14}" text-anchor="end" font-size="11.5" fill="#0F6E68" opacity=".75" font-family="Songti SC,serif">大而进取 · 规模与管线双高</text>`}`;
+  s += `<text x="${(m.l + w - m.r) / 2}" y="${h - 4}" text-anchor="middle" font-size="11" fill="#4F5962">全球已开业客房（间，对数刻度）</text>`;
+  const boxes = [];
+  const nodes = gs.map(g => ({ g, cx: x(clamp(g.global_rooms, 10000, 4e6)), cy: y(g.pipeline_ratio_pct), r: Math.max(5, r(g.global_properties)) }));
+  nodes.forEach(n => boxes.push({ x: n.cx - n.r, y: n.cy - n.r, w: n.r * 2, h: n.r * 2 }));
+  const labels = [];
+  [...nodes].sort((a, b) => b.g.global_rooms - a.g.global_rooms).forEach(n => {
+    const tw = n.g.name_zh.length * 11.5 + 4;
+    for (const [dx, dy, a] of [[n.r + 4, 4, 'start'], [-n.r - 4, 4, 'end'], [0, -n.r - 5, 'middle'], [0, n.r + 14, 'middle']]) {
+      const bx = a === 'start' ? n.cx + dx : a === 'end' ? n.cx + dx - tw : n.cx - tw / 2, b = { x: bx, y: n.cy + dy - 11, w: tw, h: 14 };
+      if (b.x < m.l || b.x + b.w > w - 2 || b.y < 2 || b.y + b.h > h - m.b) continue;
+      if (boxes.some(o => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y)) continue;
+      boxes.push(b); labels.push(`<text x="${n.cx + dx}" y="${n.cy + dy}" text-anchor="${a}" font-size="11.5" fill="#1B232B" pointer-events="none" font-weight="600">${esc(n.g.name_zh)}</text>`); break;
+    }
+  });
+  s += nodes.map(n => `<g class="bub" data-gid="${n.g.id}" tabindex="0" role="button" aria-label="${esc(n.g.name_zh)}"><circle cx="${n.cx}" cy="${n.cy}" r="${n.r}" fill="url(#bg-${n.g.camp})" stroke="${CAMP[n.g.camp].c}" stroke-width="${selGroup === n.g.id ? 3 : 1.3}"/><circle cx="${n.cx}" cy="${n.cy}" r="2.2" fill="${CAMP[n.g.camp].c}"/></g>`).join('');
+  s += labels.join('');
+  svg.innerHTML = s;
+  const tip = $('#scTip');
+  $$('.bub', svg).forEach(el => {
+    const g = D.group.get(el.dataset.gid), n = nodes.find(n => n.g === g);
+    const showTip = () => {
+      tip.innerHTML = `<b>${esc(g.name_zh)}</b> ${campTag(g.camp)}<div style="color:var(--ink3);font-size:11px;margin:2px 0 8px">${esc(g.name_en)}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px" class="mono"><span>客房 ${wan(g.global_rooms)}</span><span>门店 ${fmt(g.global_properties)}</span><span>管线 ${wan(g.pipeline_rooms)}</span><span style="color:var(--teal)">占比 ${g.pipeline_ratio_pct}%</span></div>`;
+      const sx = svg.clientWidth / w, px = n.cx * sx, left = px + n.r * sx + 250 > svg.clientWidth ? px - n.r * sx - 240 : px + n.r * sx + 10;
+      tip.style.left = Math.max(4, svg.offsetLeft + left) + 'px'; tip.style.top = svg.offsetTop + Math.max(0, n.cy * sx - 40) + 'px'; tip.classList.add('show');
+      $$('.bub', svg).forEach(b => b.classList.toggle('dim', b !== el));
+    };
+    el.onmouseenter = showTip; el.onfocus = showTip;
+    el.onmouseleave = el.onblur = () => { tip.classList.remove('show'); $$('.bub', svg).forEach(b => b.classList.remove('dim')); };
+    el.onclick = () => selectGroup(g.id, false);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectGroup(g.id, false); } };
+  });
+}
+function groupDetail(g) {
+  const brands = D.brands.filter(b => b.group_id === g.id), rel = relatedStories(g.id);
+  return `<div class="kicker">${esc(g.camp_label)} · 集团档案</div><h4>${esc(g.name_zh)}</h4><div class="en">${esc(g.name_en)} · ${esc(g.ticker)} · 总部 ${esc(g.hq_country)}</div>
+    <div class="gstats"><div><b>${fmt(g.global_properties)}</b><span>全球门店</span></div><div><b>${wan(g.global_rooms)}</b><span>全球客房</span></div><div><b style="color:var(--teal)">${wan(g.pipeline_rooms)}</b><span>在建管线客房</span></div><div><b style="color:var(--gold)">${g.pipeline_ratio_pct}%</b><span>管线占比</span></div></div>
+    <p><strong>东南亚布局：</strong>${esc(g.sea_presence)}</p><p><strong>扩张模式：</strong>${esc(g.expansion_model)}</p>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px">${(g.sea_focus_countries || []).map(c => `<span class="tag">${esc(ISO[c] || c)}</span>`).join('')}</div>
+    ${brands.length ? `<p style="margin-top:14px"><strong>收录品牌：</strong></p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${brands.map(b => `<button class="tag gold" data-brand="${b.id}">${esc(b.name_zh)}</button>`).join('')}</div>` : ''}
+    ${rel.length ? `<div class="anchors" style="margin-top:14px">${anchorsHtml(rel.map(s => s.id))}</div>` : `<p style="margin-top:14px;color:var(--ink3)">今日暂无该集团直接相关报道。</p>`}
+    <p style="font-size:11px;color:var(--ink3);margin-top:14px">口径：${esc(g.as_of)} · ${esc(g.source)}</p>`;
+}
+function selectGroup(id, scroll) {
+  const g = D.group.get(id); if (!g) return; selGroup = id;
+  $('#gDetail').innerHTML = `<div class="fade-in">${groupDetail(g)}</div>`;
+  $$('#board .row').forEach(r => r.classList.toggle('on', r.dataset.gid === id));
+  $$('#scatter .bub').forEach(b => b.querySelector('circle').setAttribute('stroke-width', b.dataset.gid === id ? 3 : 1.3));
+  if (scroll) $('#scale').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  else if (innerWidth < 1180) $('#gDetail').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+}
+function drawBoard() {
+  const gs = [...D.groups].sort((a, b) => b[sortKey] - a[sortKey]);
+  const maxT = d3.max(gs, g => g.global_rooms + g.pipeline_rooms);
+  const val = g => sortKey === 'pipeline_ratio_pct' ? g.pipeline_ratio_pct + '%' : sortKey === 'global_properties' ? fmt(g.global_properties) : wan(g[sortKey]);
+  const sub = g => sortKey === 'global_rooms' ? `管线 ${wan(g.pipeline_rooms)}` : sortKey === 'pipeline_rooms' ? `占比 ${g.pipeline_ratio_pct}%` : sortKey === 'pipeline_ratio_pct' ? `管线 ${wan(g.pipeline_rooms)}` : `客房 ${wan(g.global_rooms)}`;
+  $('#board').innerHTML = gs.map((g, i) => `<button class="row ${selGroup === g.id ? 'on' : ''}" data-gid="${g.id}"><span class="rk">${String(i + 1).padStart(2, '0')}</span>
+    <span class="nm"><b>${esc(g.name_zh)}</b><span style="color:${CAMP[g.camp].c}">${esc(g.camp_label)}</span> <span>· ${esc(g.hq_country)}</span></span>
+    <span class="ratio" title="已开业 ${fmt(g.global_rooms)} 间 / 在建 ${fmt(g.pipeline_rooms)} 间"><i class="a" style="width:0" data-w="${g.global_rooms / maxT * 100}"></i><i class="b" style="width:0;left:${g.global_rooms / maxT * 100}%" data-w="${g.pipeline_rooms / maxT * 100}"></i></span>
+    <span class="v">${val(g)}<small>${sub(g)}</small></span></button>`).join('');
+  $$('#board .row').forEach(r => r.onclick = () => selectGroup(r.dataset.gid, false));
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#board .ratio i').forEach(i => i.style.width = i.dataset.w + '%')));
+}
+function renderScale() {
+  $('#bdSort').onclick = e => { const b = e.target.closest('button'); if (!b) return; sortKey = b.dataset.v; $$('#bdSort button').forEach(x => x.classList.toggle('on', x === b)); drawBoard(); };
+  drawScatter(); drawBoard(); selGroup = D.groups[0]?.id; selectGroupQuiet(selGroup);
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawScatter, 120); }).observe($('#scatter').parentElement);
+}
+function selectGroupQuiet(id) { const g = D.group.get(id); if (!g) return; $('#gDetail').innerHTML = groupDetail(g); $$('#board .row').forEach(r => r.classList.toggle('on', r.dataset.gid === id)); drawScatter(); }
+
+/* ================= 5. 品牌矩阵 ================= */
+const brState = { camp: 'all', country: '', q: '' };
+function renderBrands() {
+  const C = D.catalog;
+  $('#brSub').textContent = `收录 ${C.brands.length} 个可公开核实的主力品牌、${C.groups.length} 家集团，按七档 ADR 区间编排。红点表示今日有相关报道。`;
+  const cs = [...new Set(C.brands.flatMap(b => b.sea_countries || []))].sort((a, b) => (ISO[a] || a).localeCompare(ISO[b] || b, 'zh'));
+  $('#brCountry').innerHTML = '<option value="">全部东南亚国家</option>' + cs.map(c => `<option value="${c}">${esc(ISO[c] || c)}</option>`).join('');
+  $('#brCamp').onclick = e => { const b = e.target.closest('button'); if (!b) return; brState.camp = b.dataset.v; $$('#brCamp button').forEach(x => x.classList.toggle('on', x === b)); drawBrands(); };
+  $('#brCountry').onchange = e => { brState.country = e.target.value; drawBrands(); };
+  $('#brQ').oninput = e => { brState.q = e.target.value.trim().toLowerCase(); drawBrands(); };
+  drawBrands();
+}
+function drawBrands() {
+  const q = brState.q;
+  const list = D.brands.filter(b => (brState.camp === 'all' || b.camp === brState.camp) && (!brState.country || (b.sea_countries || []).includes(brState.country)) &&
+    (!q || [b.name_zh, b.name_en, b.group_name, b.positioning, b.sea_note].join(' ').toLowerCase().includes(q)));
+  $('#brCount').textContent = `匹配 ${list.length} 个品牌`;
+  const tiers = [...D.catalog.tiers].sort((a, b) => a.order - b.order);
+  $('#tiers').innerHTML = tiers.map(t => {
+    const bs = list.filter(b => b.tier === t.key);
+    return `<div class="tier"><div class="tier-l"><div class="no">TIER 0${t.order}</div><h4>${esc(t.label)}</h4><span>ADR ${esc(t.adr_band_usd)} · ${bs.length} 个</span></div>
+      <div class="bgrid">${bs.length ? bs.map(b => {
+        const news = relatedStories(b.group_id, b.name_en).length > 0, cs = b.sea_countries || [];
+        return `<button class="bcard glass" data-brand="${b.id}">${news ? '<span class="news" title="今日有相关报道"></span>' : ''}<div class="en">${esc(b.name_en)}</div><h5>${esc(b.name_zh)}</h5><p>${esc(b.positioning)}</p>
+        <div class="foot"><span style="color:${CAMP[b.camp]?.c}">${esc(b.group_name)}</span><span class="flags">${cs.slice(0, 4).map(c => `<i>${c}</i>`).join('')}${cs.length > 4 ? `<i>+${cs.length - 4}</i>` : ''}</span></div></button>`;
+      }).join('') : '<div class="count" style="padding:14px 0">当前筛选下此档暂无品牌</div>'}</div></div>`;
+  }).join('');
+}
+function openBrand(id) {
+  const b = D.brands.find(x => x.id === id); if (!b) return;
+  const g = D.group.get(b.group_id), t = D.tiers.get(b.tier), rel = relatedStories(b.group_id, b.name_en);
+  const sg = D.signings.filter(s => s.group_id === b.group_id);
+  openDrawer(`<div class="kicker">品牌档案 · ${esc(b.tier_label)}</div><h3>${esc(b.name_zh)}<br><span style="font-style:italic;color:var(--gold);font-size:18px">${esc(b.name_en)}</span></h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${campTag(b.camp)}<span class="tag ink">${esc(b.group_name)}</span>${t ? `<span class="tag gold">ADR ${esc(t.adr_band_usd)}</span>` : ''}</div>
+    <div class="dmeta"><div><b>${(b.sea_countries || []).length}</b><span>东南亚覆盖国</span></div><div><b>${g ? g.pipeline_ratio_pct + '%' : '—'}</b><span>集团管线占比</span></div><div><b style="color:var(--coral)">${rel.length}</b><span>今日相关报道</span></div></div>
+    <div class="angle">${esc(b.positioning)}</div>
+    <div class="dsec"><h6>东南亚落子</h6><p class="lead" style="font-size:13.5px">${esc(b.sea_note || '—')}</p><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${(b.sea_countries || []).map(c => `<span class="tag">${esc(ISO[c] || c)}</span>`).join('')}</div></div>
+    ${g ? `<div class="dsec"><h6>所属集团</h6><div class="src" style="cursor:default"><span class="t">${esc(g.camp_label.slice(0, 2))}</span><div><b>${esc(g.name_zh)}</b> · ${esc(g.ticker)}<small>全球客房 ${wan(g.global_rooms)} · 在建 ${wan(g.pipeline_rooms)} · ${esc(g.expansion_model)}</small></div></div><div class="pass-act"><button class="btn ghost" data-group="${g.id}">查看集团规模档案 →</button></div></div>` : ''}
+    ${sg.length ? `<div class="dsec"><h6>集团近期签约</h6>${sg.map(s => `<div class="src" style="cursor:default"><span class="t t2">${esc(s.action_label)}</span><div>${esc(s.brand)} · ${esc(s.country_zh)}${esc(s.city ? '·' + s.city : '')}<small>${esc(s.rooms_text)} · ${esc(s.deal_model_label)} · ${esc(s.expected_open)}</small></div></div>`).join('')}</div>` : ''}
+    <div class="dsec"><h6>今日新闻联动</h6>${rel.length ? `<div class="anchors" style="margin-top:0;border:0;padding-top:0">${anchorsHtml(rel.map(s => s.id))}</div>` : '<p style="font-size:13px;color:var(--ink3)">今日暂无该品牌或所属集团的直接相关报道。</p>'}</div>`);
+}
+
+/* ================= 导航与启动 ================= */
+function initNav() {
+  const links = $$('#nav a'), map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); const a = map.get(e.target.id); if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } } }), { rootMargin: '-40% 0px -55% 0px' });
+  $$('.sec').forEach(s => io.observe(s));
+}
+const getJSON = req => req.then(r => { if (!r.ok) throw new Error(r.url); return r.json(); });
+Promise.all([getJSON(fetch('../data/latest.json')), getJSON(fetch('../data/catalog.json')), getJSON(fetch('../data/signings.json')), getJSON(fetch('../data/countries.json'))])
+  .then(([latest, catalog, signingsFile, geo]) => {
+    D.latest = latest; D.catalog = catalog; D.signingsFile = signingsFile;
+    D.signings = signingsFile.items?.length ? signingsFile.items : (latest.signings_today || []);
+    D.groups = catalog.groups; D.brands = catalog.brands;
+    D.tiers = new Map(catalog.tiers.map(t => [t.key, t]));
+    latest.stories.forEach(s => D.story.set(s.id, s));
+    catalog.groups.forEach(g => D.group.set(g.id, g));
+    geo.features.forEach(f => { ISO[f.properties.iso] = f.properties.zh; });
+    renderOverview(); renderSignings(); renderFactors(); renderScale(); renderBrands(); initNav();
+    G.load(geo, latest, D.signings, catalog); G.start();
+    const h = latest.source_health || {};
+    $('#ftNote').textContent = `数据口径：${catalog.data_note}`;
+    $('#ftHealth').textContent = `信源健康 ${h.ok}/${h.total} · 抓取 ${h.items_fetched} 条 · 生成于 ${latest.generated_at.replace('T', ' ').slice(0, 16)} UTC`;
+    $('#loading').classList.add('hide');
+  })
+  .catch(() => { $('#loading div').textContent = '数据载入失败，请稍后刷新'; });
+})();
+</script>
+</body>
+</html>
