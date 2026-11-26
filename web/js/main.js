@@ -1,282 +1,208 @@
-// 旅界雷达前端主入口：数据加载、视图路由、历史版次切换与地图联动
+// 旅界雷达 · THE CONCIERGE FOLIO 主入口：数据加载、视图路由、版次切换、全局事件委托
 
-import { createDetailDrawer } from './detail.js';
-import { createAtlasMap } from './map.js';
-import { initThemeToggle } from './theme.js';
-import { countryName, esc } from './util.js';
-import { renderBrandsView } from './views/brands.js';
-import { renderFactorsView } from './views/factors.js';
-import { renderOverview } from './views/overview.js';
-import { renderScaleView } from './views/scale.js';
-import { renderSigningsView } from './views/signings.js';
+import { closeClips, closeCmdk, initCmdk, isClipsOpen, isCmdkOpen, openClips, openCmdk, paintClips } from './cmdk.js';
+import { createFolio } from './folio.js';
+import {
+  clipSnapshot, isClipped, on, setCatalog, setEdition, state, toggleClip,
+} from './store.js';
+import { initTheme } from './theme.js';
+import { copyText, debounce, esc, toast } from './util.js';
+import { renderBrands } from './views/brands.js';
+import { renderDesk, updateDeskFilter } from './views/desk.js';
+import { renderFactors } from './views/factors.js';
+import { renderPasses, syncPassesCountry } from './views/passes.js';
+import { drawBubbles, loadPkGroup, renderScale } from './views/scale.js';
 
-const VIEWS = ['overview', 'signings', 'factors', 'scale', 'brands'];
-
-const appState = {
-  view: 'overview',
-  edition: null,
-  catalog: null,
-  signings: null,
-  index: null,
-  countries: null,
-  selectedCountry: null,
-};
+const VIEWS = ['desk', 'passes', 'factors', 'scale', 'brands'];
+const RENDER = { passes: renderPasses, factors: renderFactors, scale: renderScale, brands: renderBrands };
+const rendered = new Set();
+let folio = null;
 
 async function fetchJson(url) {
   const res = await fetch(url, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}（${url}）`);
   return res.json();
 }
 
-function getHashView() {
-  const hash = (window.location.hash || '').replace(/^#/, '');
-  return VIEWS.includes(hash) ? hash : 'overview';
+const viewFromHash = () => {
+  const h = (window.location.hash || '').replace(/^#/, '');
+  return VIEWS.includes(h) ? h : 'desk';
+};
+
+function renderView(v) {
+  const el = document.getElementById(`view-${v}`);
+  if (!el || !state.edition) return;
+  if (v === 'desk') renderDesk(el, { onCountry: (iso) => setCountry(iso) });
+  else RENDER[v](el);
+  rendered.add(v);
+}
+
+function showView(v, { scroll = true } = {}) {
+  state.view = v;
+  for (const name of VIEWS) {
+    const el = document.getElementById(`view-${name}`);
+    if (el) el.hidden = name !== v;
+  }
+  document.querySelectorAll('[data-nav]').forEach((b) => {
+    const on = b.dataset.nav === v;
+    b.classList.toggle('is-active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  if (!rendered.has(v)) renderView(v);
+  else if (v === 'scale') drawBubbles();
+  if (scroll) window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function navigate(v) {
+  if (`#${v}` === window.location.hash) showView(v);
+  else window.location.hash = v;
+}
+
+function setCountry(iso, goDesk = false) {
+  state.country = iso && state.country !== iso ? iso : (goDesk && iso ? iso : null);
+  if (rendered.has('desk')) updateDeskFilter();
+  syncPassesCountry(state.country);
+  if (goDesk) {
+    navigate('desk');
+    requestAnimationFrame(() => document.querySelector('.board-sec')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+}
+
+function openInsight(id) {
+  navigate('desk');
+  requestAnimationFrame(() => {
+    const el = document.getElementById(`note-${id}`);
+    if (!el) { toast('该启示不在当前版次'); return; }
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('is-flash');
+    setTimeout(() => el.classList.remove('is-flash'), 1600);
+  });
+}
+
+function refreshStars() {
+  document.querySelectorAll('[data-clip]').forEach((b) => {
+    const on = isClipped(b.dataset.clip);
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? '取消收藏' : '收藏到剪报');
+    const label = b.querySelector('span');
+    if (label) label.textContent = on ? '已收藏' : '收藏到剪报';
+  });
+}
+
+// ---------- 全局点击委托 ----------
+function onClick(e) {
+  const t = e.target;
+  const clip = t.closest('[data-clip]');
+  if (clip) {
+    e.preventDefault();
+    e.stopPropagation();
+    const added = toggleClip(clip.dataset.clip);
+    toast(added ? '已收藏到剪报本' : '已从剪报本移除');
+    return;
+  }
+  const copy = t.closest('[data-copy]');
+  if (copy) {
+    e.stopPropagation();
+    const snap = clipSnapshot(copy.dataset.copy);
+    if (snap) copyText(snap.text, '简报已复制，可直接粘贴到微信或周报');
+    return;
+  }
+  const nav = t.closest('[data-nav]');
+  if (nav) { navigate(nav.dataset.nav); return; }
+  if (t.closest('[data-open-cmdk]')) { openCmdk(); return; }
+  if (t.closest('[data-open-clips]')) { openClips(); return; }
+  const pkl = t.closest('[data-pk-load]');
+  if (pkl) {
+    loadPkGroup(pkl.dataset.pkLoad);
+    folio.close();
+    navigate('scale');
+    requestAnimationFrame(() => document.querySelector('.pk')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    return;
+  }
+  const open = t.closest('[data-open-story],[data-open-signing],[data-open-brand],[data-open-group],[data-open-insight]');
+  if (open) {
+    const d = open.dataset;
+    let ok = true;
+    if (d.openStory) ok = folio.openStory(d.openStory);
+    else if (d.openSigning) ok = folio.openSigning(d.openSigning);
+    else if (d.openBrand) ok = folio.openBrand(d.openBrand);
+    else if (d.openGroup) ok = folio.openGroup(d.openGroup);
+    else if (d.openInsight) { folio.close(); openInsight(d.openInsight); }
+    if (!ok) toast('该条目不在当前版次中');
+    return;
+  }
+  if (t.closest('[data-country-clear]')) { setCountry(null); return; }
+  const c = t.closest('[data-country]');
+  if (c) setCountry(c.dataset.country);
+}
+
+function onKey(e) {
+  if (e.key === 'Escape') {
+    if (isCmdkOpen()) { closeCmdk(); return; }
+    if (folio.isOpen()) { folio.close(); return; }
+    if (isClipsOpen()) { closeClips(); return; }
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][tabindex="0"]') && !e.target.matches('button')) {
+    if (e.target.closest('svg')) return;
+    e.preventDefault();
+    e.target.click();
+  }
+}
+
+// ---------- 版次 ----------
+function fillEditions(index, current) {
+  const sel = document.getElementById('edition-select');
+  const eds = index?.editions?.length ? index.editions : [{ edition: current }];
+  sel.innerHTML = eds.map((e) => `<option value="${esc(e.edition)}"${e.edition === current ? ' selected' : ''}>${esc(e.edition)}${e.edition === index?.latest ? ' 最新' : ''}</option>`).join('');
+  sel.addEventListener('change', async () => {
+    const entry = eds.find((x) => x.edition === sel.value);
+    try {
+      const data = entry?.edition === index?.latest ? await fetchJson('data/latest.json') : await fetchJson(entry?.path || `data/editions/${sel.value}.json`);
+      applyEdition(data);
+      toast(`已切换到 ${sel.value} 版次`);
+    } catch (err) {
+      toast('该版次加载失败');
+      sel.value = state.edition?.edition || '';
+    }
+  });
+}
+
+function applyEdition(data) {
+  setEdition(data);
+  state.country = null;
+  rendered.clear();
+  folio?.close();
+  const h = data.source_health || {};
+  document.getElementById('footer-meta').textContent = `${data.edition} 版 · 信源在线 ${h.ok ?? '—'}/${h.total ?? '—'} · 抓取 ${h.items_fetched ?? '—'} 条 · 每日北京时间 07:30 更新`;
+  showView(viewFromHash(), { scroll: false });
 }
 
 async function init() {
-  initThemeToggle(document.getElementById('theme-toggle'));
+  initTheme();
+  folio = createFolio();
+  initCmdk({ folio, onCountry: (iso) => setCountry(iso, true), onInsight: openInsight });
+  document.addEventListener('click', onClick);
+  document.addEventListener('keydown', onKey);
+  on('clips', () => { refreshStars(); paintClips(); });
+  window.addEventListener('hashchange', () => showView(viewFromHash()));
+  window.addEventListener('resize', debounce(() => { if (state.view === 'scale') drawBubbles(); }, 200));
 
-  const mapFilterBanner = document.getElementById('map-filter-banner');
-  const mapFilterText = document.getElementById('map-filter-text');
-  const mapFilterClear = document.getElementById('map-filter-clear');
-
-  let atlasMap = null;
-
-  const drawer = createDetailDrawer({
-    onLocateStory(story) {
-      switchView('overview');
-      if (atlasMap && story) {
-        atlasMap.setHighlightedStory(story.id, true);
-      }
-      const stage = document.getElementById('map-stage');
-      if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    },
-    onSelectStory(storyId) {
-      const st = (appState.edition?.stories || []).find((s) => s.id === storyId);
-      if (st) drawer.openStory(st);
-    },
-  });
-
-  function updateCountryFilterUI() {
-    if (!mapFilterBanner || !mapFilterText) return;
-    if (appState.selectedCountry) {
-      mapFilterText.textContent = `已筛选：${countryName(appState.selectedCountry)}`;
-      mapFilterBanner.hidden = false;
-    } else {
-      mapFilterBanner.hidden = true;
-    }
-  }
-
-  function refreshOverview() {
-    updateCountryFilterUI();
-    renderOverview({
-      edition: appState.edition,
-      selectedCountry: appState.selectedCountry,
-      onHoverStory(story, shouldFly) {
-        if (atlasMap) atlasMap.setHighlightedStory(story ? story.id : null, shouldFly);
-      },
-      onOpenStory(story) {
-        drawer.openStory(story);
-      },
-    });
-  }
-
-  function renderAllViews() {
-    refreshOverview();
-
-    renderSigningsView({
-      container: document.getElementById('view-signings'),
-      signingsData: appState.signings,
-      edition: appState.edition,
-      onOpenStory: (st) => drawer.openStory(st),
-    });
-
-    renderFactorsView({
-      container: document.getElementById('view-factors'),
-      edition: appState.edition,
-      onOpenStory: (st) => drawer.openStory(st),
-    });
-
-    renderScaleView({
-      container: document.getElementById('view-scale'),
-      catalog: appState.catalog,
-    });
-
-    renderBrandsView({
-      container: document.getElementById('view-brands'),
-      catalog: appState.catalog,
-      edition: appState.edition,
-      signingsData: appState.signings,
-      onOpenBrand: (brand, ctx) => drawer.openBrand(brand, ctx),
-    });
-
-    updateFooter();
-  }
-
-  function updateFooter() {
-    const healthEl = document.getElementById('footer-health');
-    const updatedEl = document.getElementById('footer-updated');
-    const health = appState.edition?.source_health;
-    if (healthEl && health) {
-      healthEl.textContent = `${health.ok}/${health.total} 信源正常 · 监测 ${health.items_fetched || 0} 条原始情报`;
-    }
-    if (updatedEl && appState.edition?.edition) {
-      updatedEl.textContent = `当前版次 ${appState.edition.edition}`;
-    }
-  }
-
-  function switchView(nextView, pushHash = true) {
-    const view = VIEWS.includes(nextView) ? nextView : 'overview';
-    appState.view = view;
-
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
-      const active = btn.getAttribute('data-view') === view;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-
-    document.querySelectorAll('.view-panel').forEach((panel) => {
-      const active = panel.getAttribute('data-view-panel') === view;
-      panel.hidden = !active;
-      panel.classList.toggle('is-active', active);
-    });
-
-    if (pushHash && window.location.hash !== `#${view}`) {
-      history.replaceState(null, '', `#${view}`);
-    }
-
-    if (view === 'overview' && atlasMap) {
-      requestAnimationFrame(() => atlasMap.resize());
-    }
-  }
-
-  // 初始化交互地图
-  atlasMap = createAtlasMap({
-    canvas: document.getElementById('atlas-canvas'),
-    stage: document.getElementById('map-stage'),
-    tooltipEl: document.getElementById('map-tooltip'),
-    onSelectStory(story) {
-      drawer.openStory(story);
-    },
-    onSelectCountry(iso) {
-      appState.selectedCountry = iso;
-      atlasMap.setSelectedCountry(iso);
-      refreshOverview();
-    },
-  });
-
-  if (mapFilterClear) {
-    mapFilterClear.addEventListener('click', () => {
-      appState.selectedCountry = null;
-      atlasMap.setSelectedCountry(null);
-      refreshOverview();
-    });
-  }
-
-  // 地图图层切换
-  document.querySelectorAll('#map-lens .seg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const lens = btn.getAttribute('data-lens');
-      document.querySelectorAll('#map-lens .seg-btn').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-      });
-      atlasMap.setLens(lens);
-    });
-  });
-
-  // 地图区域快捷视角
-  document.querySelectorAll('#map-regions .seg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const region = btn.getAttribute('data-region');
-      document.querySelectorAll('#map-regions .seg-btn').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-      });
-      atlasMap.setRegion(region);
-    });
-  });
-
-  // 缩放按钮
-  const zoomInBtn = document.getElementById('map-zoom-in');
-  const zoomOutBtn = document.getElementById('map-zoom-out');
-  const zoomResetBtn = document.getElementById('map-zoom-reset');
-  if (zoomInBtn) zoomInBtn.addEventListener('click', () => atlasMap.zoomBy(1.35));
-  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => atlasMap.zoomBy(0.74));
-  if (zoomResetBtn) {
-    zoomResetBtn.addEventListener('click', () => {
-      document.querySelectorAll('#map-regions .seg-btn').forEach((b) => {
-        b.classList.toggle('is-active', b.getAttribute('data-region') === 'sea');
-      });
-      atlasMap.setRegion('sea');
-    });
-  }
-
-  // 顶部导航绑定
-  document.querySelectorAll('.nav-tab').forEach((btn) => {
-    btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
-  });
-  const brandHome = document.getElementById('brand-home');
-  if (brandHome) {
-    brandHome.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchView('overview');
-    });
-  }
-  window.addEventListener('hashchange', () => switchView(getHashView(), false));
-
-  // 并行加载全部数据
   try {
-    const [latest, catalog, signings, index, countries] = await Promise.all([
+    const [index, latest, catalog, ledger] = await Promise.all([
+      fetchJson('data/index.json').catch(() => null),
       fetchJson('data/latest.json'),
       fetchJson('data/catalog.json'),
-      fetchJson('data/signings.json'),
-      fetchJson('data/index.json'),
-      fetchJson('data/countries.json'),
+      fetchJson('data/signings.json').catch(() => null),
     ]);
-
-    appState.edition = latest;
-    appState.catalog = catalog;
-    appState.signings = signings;
-    appState.index = index;
-    appState.countries = countries;
-
-    // 填充版次日期选择器
-    const editionSel = document.getElementById('edition-select');
-    if (editionSel) {
-      const editions = Array.isArray(index.editions) && index.editions.length
-        ? index.editions
-        : [{ edition: latest.edition, path: 'data/latest.json' }];
-
-      editionSel.innerHTML = editions.map((ed) => (
-        `<option value="${esc(ed.path)}" ${ed.edition === latest.edition ? 'selected' : ''}>${esc(ed.edition)}</option>`
-      )).join('');
-
-      editionSel.addEventListener('change', async (e) => {
-        const path = e.target.value;
-        try {
-          const nextEdition = await fetchJson(path);
-          appState.edition = nextEdition;
-          appState.selectedCountry = null;
-          atlasMap.setSelectedCountry(null);
-          atlasMap.setData({ edition: nextEdition });
-          renderAllViews();
-        } catch (err) {
-          console.error('切换版次失败:', err);
-        }
-      });
-    }
-
-    atlasMap.setData({ countries, edition: latest });
-    renderAllViews();
-    switchView(getHashView(), false);
+    setCatalog(catalog, ledger);
+    state.index = index;
+    fillEditions(index, latest.edition);
+    document.getElementById('boot').remove();
+    applyEdition(latest);
   } catch (err) {
-    console.error('数据加载失败:', err);
-    const headerEl = document.getElementById('rail-header');
-    if (headerEl) {
-      headerEl.innerHTML = `
-        <h1 class="briefing-headline">数据加载异常</h1>
-        <p class="briefing-overview">未能读取今日情报数据，请刷新页面重试。</p>
-      `;
-    }
+    const boot = document.getElementById('boot');
+    if (boot) boot.innerHTML = `<span class="boot-err">今日案头加载失败：${esc(err.message)}。请稍后刷新重试。</span>`;
   }
 }
 

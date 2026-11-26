@@ -47,6 +47,8 @@ COUNTRY_IATA: dict[str, str] = {
 }
 
 ASEAN_CORE: tuple[dict[str, str], ...] = (
+    {"iso": "CHN", "zh": "中国内地", "hub_code": "SZX·SHA", "hub_city": "深圳 / 上海", "fx_code": "CNY",
+     "default_note": "国内酒管大本营与出海母港：ADR 承压倒逼品质升级与存量整合，加速向东南亚输出供应链与轻资产模型"},
     {"iso": "VNM", "zh": "越南", "hub_code": "PQC·SGN", "hub_city": "富国岛 / 胡志明", "fx_code": "VND",
      "default_note": "头部本土财团主导海岛度假大单，工业带中端商旅供给存在结构性缺口"},
     {"iso": "THA", "zh": "泰国", "hub_code": "BKK·HKT", "hub_city": "曼谷 / 普吉", "fx_code": "THB",
@@ -104,7 +106,9 @@ def build_destinations(
         fx_val = fx_row.get("cny_to_local")
         fx_7d = fx_row.get("change_7d_pct")
 
-        if c_signings and new_rooms >= 500:
+        if iso == "CHN":
+            pulse_label, pulse_signal = ("母港大盘与出海双线", "positive") if c_stories else ("国内大盘跟踪", "neutral")
+        elif c_signings and new_rooms >= 500:
             pulse_label, pulse_signal = "大单签约升温", "positive"
         elif any(s.get("category") == "outbound" for s in c_stories):
             pulse_label, pulse_signal = "中资出海活跃", "positive"

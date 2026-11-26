@@ -80,14 +80,14 @@
       "name_en": "Jin Jiang International",
       "camp": "china",
       "camp_label": "中国出海",
-      "hq_country": "中国",
+      "hq_country": "中国（上海/深圳）",
       "hq_iso": "CHN",
       "ticker": "SSE: 600754",
       "global_properties": 14100,
       "global_rooms": 1390000,
       "pipeline_rooms": 380000,
       "pipeline_ratio_pct": 27.3,
-      "sea_presence": "中国出海东南亚最激进集团之一，借合资平台覆盖马、印、越、老六国",
+      "sea_presence": "上海集团与深圳中国区双核统筹，国内门店规模居首，借 RJJ 等合资平台强攻马、印、越、老六国",
       "sea_focus_countries": [
         "MYS",
         "IDN",
@@ -96,7 +96,7 @@
         "KHM",
         "PHL"
       ],
-      "expansion_model": "本土合资平台（如 RJJ）+ 轻资产特许输出 + 欧洲卢浮协同",
+      "expansion_model": "国内多品牌加盟基本盘 + 东南亚本土合资轻资产（RJJ）+ 欧洲卢浮与丽笙协同",
       "as_of": "2025年报/2026公开口径",
       "source": "锦江酒店年报 / 公开披露",
       "brand_count": 40
@@ -992,7 +992,107 @@
         "LAO",
         "PHL"
       ],
-      "sea_note": "依托 RJJ 合资平台快速落地吉隆坡、雅加达等地"
+      "sea_note": "深圳中国区统筹出海主力，依托 RJJ 合资平台快速落地吉隆坡、雅加达等地"
+    },
+    {
+      "id": "vienna",
+      "name_zh": "维也纳国际 / 维也纳",
+      "name_en": "Vienna International / Vienna",
+      "group_id": "jinjiang",
+      "group_name": "锦江国际",
+      "camp": "china",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "positioning": "中国中高端与中端规模第一国民商旅大牌",
+      "sea_countries": [
+        "MYS",
+        "IDN",
+        "VNM"
+      ],
+      "sea_note": "深圳大本营绝对主力现金牛，正借集团东南亚渠道推进品牌出海落地"
+    },
+    {
+      "id": "xana-jamesjoyce",
+      "name_zh": "希岸 / 喆啡",
+      "name_en": "Xana Hotelle / James Joyce Coffetel",
+      "group_id": "jinjiang",
+      "group_name": "锦江国际",
+      "camp": "china",
+      "tier": "lifestyle",
+      "tier_label": "生活方式",
+      "positioning": "强差异化主题与女性/咖啡生活方式中端",
+      "sea_countries": [
+        "MYS",
+        "THA",
+        "IDN"
+      ],
+      "sea_note": "深圳总部孵化的高辨识度生活方式线，契合东南亚年轻自由行与商旅审美"
+    },
+    {
+      "id": "campanile-kyriad",
+      "name_zh": "康铂 / 凯里亚德",
+      "name_en": "Campanile / Kyriad",
+      "group_id": "jinjiang",
+      "group_name": "锦江国际",
+      "camp": "china",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "法式基因国际中端商旅与社交餐饮",
+      "sea_countries": [
+        "IDN",
+        "VNM",
+        "MYS"
+      ],
+      "sea_note": "锦江卢浮系国际品牌，天然具备海外认知度与翻牌适配力"
+    },
+    {
+      "id": "radisson-parkplaza",
+      "name_zh": "丽笙 / 丽亭 / 丽芮",
+      "name_en": "Radisson / Park Plaza / Radisson RED",
+      "group_id": "jinjiang",
+      "group_name": "锦江国际",
+      "camp": "china",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "positioning": "国际化高端商务与潮奢度假矩阵",
+      "sea_countries": [
+        "THA",
+        "VNM",
+        "IDN",
+        "PHL"
+      ],
+      "sea_note": "锦江海外高端拼图，在越南、泰国与菲律宾已有成熟度假与商旅项目"
+    },
+    {
+      "id": "hanting",
+      "name_zh": "汉庭酒店",
+      "name_en": "Hanting Hotel",
+      "group_id": "hworld",
+      "group_name": "华住集团",
+      "camp": "china",
+      "tier": "economy",
+      "tier_label": "经济型",
+      "positioning": "中国国民级高效率标准化经济型标杆",
+      "sea_countries": [
+        "SGP",
+        "MYS"
+      ],
+      "sea_note": "国内极致单店模型与集采效率基准，出海东南亚的潜力样本"
+    },
+    {
+      "id": "feiman-homeinn-neo",
+      "name_zh": "扉缦 / 如家商旅",
+      "name_en": "Feiman / Homeinn Neo",
+      "group_id": "btg",
+      "group_name": "首旅如家",
+      "camp": "china",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "首旅如家中端与中高端迭代主力",
+      "sea_countries": [
+        "THA"
+      ],
+      "sea_note": "国内中端存量翻牌主力线"
     },
     {
       "id": "fairfield",

@@ -4,15 +4,15 @@
   "generated_at": "2026-11-26T00:05:00Z",
   "window_hours": 24,
   "summary": {
-    "headline": "东南亚度假与轻资产翻牌升温，国际巨头打包落子越南，中国酒管加速大马印尼布局",
-    "overview": "今日监测到东南亚酒店市场多起标志性多品牌签约与轻资产落地，越南富国岛、泰国普吉与马来西亚吉隆坡成为核心增量节点。同时，泰铢走弱叠加中泰免签延续支撑赴泰旅游性价比，但印尼与泰国部分核心度假区建筑及人力成本上行，推动集团普遍提高翻牌转换占比。",
+    "headline": "中国酒管深耕存量提质与轻改升级，深圳—吉隆坡等东南亚轻资产出海走廊加速成型",
+    "overview": "国内酒店市场进入存量提质周期，ADR 承压推动锦江、华住、首旅如家与亚朵加速老店轻改与中高端结构升级，同时将成熟供应链与数智化底座向东南亚输出。海外侧，希尔顿打包落子越南富国岛、锦江酒店（中国区）深圳总部协同合资平台推进马印越拓店，雅高与洲际在泰国、印尼加码存量翻牌，免签与冬春航季持续托举区域客流。",
     "metrics": {
-      "stories_count": 10,
+      "stories_count": 12,
       "sea_stories_count": 10,
-      "new_signings_count": 6,
-      "operating_signals_count": 3,
-      "sources_ok": 14,
-      "sources_total": 16
+      "new_signings_count": 7,
+      "operating_signals_count": 4,
+      "sources_ok": 16,
+      "sources_total": 18
     }
   },
   "stories": [
@@ -94,7 +94,7 @@
       "id": "st-20261126-02",
       "event_key": "jinjiang-riyaz-sea-expansion",
       "title": "锦江酒店借合资公司加速东南亚六国轻资产拓店，瞄准马印越中端空白",
-      "summary": "锦江酒店（中国区）依托与马来西亚本土酒管伙伴设立的合资平台，持续推进马来西亚、印度尼西亚、越南与老挝等东南亚多国落地。旗下锦江都城、麗枫、7天等主力品牌采用轻资产特许与本土化适配策略切入核心商旅与旅游节点。",
+      "summary": "锦江酒店（中国区）依托深圳总部统筹与马来西亚本土酒管伙伴设立的合资平台，持续推进马来西亚、印度尼西亚、越南与老挝等东南亚多国落地。旗下锦江都城、麗枫、7天等主力品牌采用轻资产特许与本土化适配策略切入核心商旅与旅游节点。",
       "category": "outbound",
       "category_label": "中国酒管出海",
       "factor": null,
@@ -110,9 +110,9 @@
       "lat": 3.139,
       "lng": 101.6869,
       "origin_iso": "CHN",
-      "origin_city": "上海",
-      "origin_lat": 31.2304,
-      "origin_lng": 121.4737,
+      "origin_city": "深圳",
+      "origin_lat": 22.5431,
+      "origin_lng": 114.0579,
       "groups": [
         "jinjiang"
       ],
@@ -160,6 +160,88 @@
             "claim": "主力输出锦江都城、麗枫、7天等经济与中端品牌，结合数智化与全球集采供应链优势",
             "source_name": "环球旅讯",
             "tier": "T1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "st-20261126-11",
+      "event_key": "jinjiang-shenzhen-hq-brand-upgrade-sea-bridge",
+      "title": "锦江酒店中国区深圳总部深化中端矩阵焕新，打通国内供应链向东南亚输出通道",
+      "summary": "锦江酒店（中国区）以深圳总部为核心统筹维也纳国际、麗枫、希岸、喆啡与康铂等主力中端及生活方式品牌产品迭代，重点推进存量老店轻改造升级与单店造价优化，同时将国内验证成熟的 GPP 全球采购平台与数智化运营标准复制到东南亚合资项目。",
+      "category": "competitor",
+      "category_label": "竞品大事件",
+      "factor": null,
+      "importance": 91,
+      "heat": 87,
+      "heat_trend": "up",
+      "sea_relevance": 68,
+      "is_deep": true,
+      "evidence_level": "strong",
+      "country_iso": "CHN",
+      "country_zh": "中国内地",
+      "city": "深圳 / 上海",
+      "lat": 22.5431,
+      "lng": 114.0579,
+      "origin_iso": "CHN",
+      "origin_city": "深圳总部",
+      "origin_lat": 22.5431,
+      "origin_lng": 114.0579,
+      "groups": [
+        "jinjiang"
+      ],
+      "group_names": [
+        "锦江国际"
+      ],
+      "brands": [
+        "维也纳国际",
+        "麗枫酒店",
+        "希岸酒店",
+        "康铂酒店"
+      ],
+      "tier": "upscale",
+      "published_at": "2026-11-25T13:30:00Z",
+      "first_seen_date": "2026-11-26",
+      "day_span": 1,
+      "iata_code": "SZX",
+      "key_facts": [
+        "锦江以「上海集团 + 深圳中国区」双核推进品牌矩阵聚焦，中端与中高端成为核心利润与升级引擎",
+        "国内打磨成熟的模块化筹建、GPP 全球采购与会员体系，正成为东南亚轻资产合资落地的核心底座"
+      ],
+      "outbound_angle": "国内大本营的供应链降本与快装翻牌能力，正是中国酒管在东南亚抗衡欧美巨头高造价体系的底层筹码。",
+      "sources": [
+        {
+          "name": "环球旅讯",
+          "tier": "T1",
+          "title": "锦江酒店（中国区）多品牌产品升级与东南亚双循环协同观察",
+          "url": "https://www.traveldaily.cn/hotel/",
+          "published_at": "2026-11-25T13:30:00Z"
+        },
+        {
+          "name": "迈点网",
+          "tier": "T2",
+          "title": "国内头部酒管中端品牌迭代与存量翻牌趋势追踪",
+          "url": "https://www.meadin.com/",
+          "published_at": "2026-11-25T12:10:00Z"
+        }
+      ],
+      "deep_analysis": {
+        "read_minutes": 4,
+        "lede": "对坐镇深圳的锦江中国区而言，国内存量升级与东南亚拓展并非两条割裂战线，而是同一套供应链与产品力的双循环放大器。",
+        "deal_structure": "在国内侧，锦江酒店（中国区）持续梳理 40 余个品牌矩阵，将研发与筹建资源向维也纳国际、麗枫、希岸、喆啡及康铂等高复购主力线集中，推行分层轻改造方案以压缩投资人单房改造周期与资本开支；在出海侧，通过深圳总部与东南亚合资平台（RJJ Hotels）协同，把国内已跑通的模块化家具集采、PMS 数字化中台与品牌标准直接导入马来西亚、印尼、越南等市场。",
+        "competitive_impact": "国内中端酒店已从「跑马圈地拼开店数」转入「拼单店 RevPAR、老店翻新效率与加盟商回本周期」的精细化阶段。相比华住强调极简大单品效率、亚朵主打零售与体验溢价，锦江的优势在于多品牌阶梯覆盖（从 7 天到维也纳、丽笙）及横跨欧亚的卢浮/丽笙国际网络，协同效率的高低将直接决定其国内外盈利弹性。",
+        "china_playbook": "总部跨区域团队可把国内已成熟的「45–90 天轻改造翻牌工程包」沉淀为英文/本地化标准手册，优先在粤港澳大湾区与东南亚航线直达的吉隆坡、槟城、雅加达及胡志明落地样板店，用可量化的单房造价差与回本测算打动当地华人及本土业主。",
+        "risk_redlines": "多品牌并行时最忌内部同商圈左右互搏，以及把国内高密度装修标准原样照搬到东南亚导致当地消防、机电与气候防潮水土不服；跨境集采也需提前核算东盟各国关税、认证与清关周期。",
+        "evidence_points": [
+          {
+            "claim": "锦江酒店（中国区）持续聚焦主力中端与生活方式品牌迭代及存量门店焕新升级",
+            "source_name": "环球旅讯",
+            "tier": "T1"
+          },
+          {
+            "claim": "国内集采供应链与标准化筹建能力正向东南亚合资轻资产项目协同输出",
+            "source_name": "迈点网",
+            "tier": "T2"
           }
         ]
       }
@@ -235,6 +317,161 @@
             "claim": "经济生活方式品牌 greet 落地泰国曼谷，主攻设计感性价比细分市场",
             "source_name": "TTG Asia",
             "tier": "T1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "st-20261126-06",
+      "event_key": "sea-visa-aviation-q4-demand",
+      "title": "东南亚多国免签效应与冬春航季加密共振，区域入境客流维持高位",
+      "summary": "随着中泰、中马、中新互免签证常态化以及冬春航季东南亚国际航班运力持续加密，泰国、马来西亚和越南主要枢纽机场国际旅客吞吐量保持稳步增长，直接拉动核心旅游城市年末旺季入住率。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "visa_demand",
+      "importance": 87,
+      "heat": 85,
+      "heat_trend": "up",
+      "sea_relevance": 96,
+      "is_deep": true,
+      "evidence_level": "strong",
+      "country_iso": "THA",
+      "country_zh": "泰国",
+      "city": "曼谷",
+      "lat": 13.7563,
+      "lng": 100.5018,
+      "origin_iso": "CHN",
+      "origin_city": "广州",
+      "origin_lat": 23.1291,
+      "origin_lng": 113.2644,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": null,
+      "published_at": "2026-11-25T05:10:00Z",
+      "first_seen_date": "2026-11-25",
+      "day_span": 2,
+      "key_facts": [
+        "冬春航季中国与东南亚二线城市直飞航线恢复速度加快",
+        "泰国、马来西亚与新加坡免签走廊持续提升自由行与商旅频次"
+      ],
+      "outbound_angle": "航线密度决定中端商旅酒店的淡季托底能力，选址应优先紧跟中资制造业园区与新开通直飞航线城市。",
+      "sources": [
+        {
+          "name": "TTG Asia",
+          "tier": "T1",
+          "title": "Winter flight schedules and visa-free corridors lift ASEAN hotel occupancy",
+          "url": "https://www.ttgasia.com/",
+          "published_at": "2026-11-25T05:10:00Z"
+        }
+      ],
+      "iata_code": "BKK",
+      "deep_analysis": {
+        "read_minutes": 3,
+        "lede": "免签决定了「想去」，冬春航季运力决定了「能去且买得起票」——航空运力是预测东南亚酒店入住率最领先的硬指标。",
+        "deal_structure": "中泰、中马、中新互免签证进入常态化运行周期，叠加冬春航季中国二线城市直飞曼谷、吉隆坡、胡志明与巴厘岛航班加密，以及泰铢近 7 日温和走弱、布伦特原油回稳带来的航油成本缓释，共同托举四季度东南亚核心旅游城市入境客流与入住率。",
+        "competitive_impact": "航线恢复呈现出明显的「商旅+自由行强于传统低价跟团游」结构变化：位置便利、交通直达地铁或机场的标准化中高端酒店受益最显著，而远离市中心的传统大巴团酒店仍在承压。",
+        "china_playbook": "做东南亚选址测算时，把「未来 12 个月直飞国际航班座位数（ASK）与中资企业设厂密度」作为一级筛选因子，优先落子新增直飞航线覆盖的城市商圈与产业走廊。",
+        "risk_redlines": "单一依赖中国出境游客源的城市抗波动能力较弱，任何签证政策微调或舆情风波都会冲击入住率；健康门店结构应保证欧美/亚太/本土客源合计不低于 50%。",
+        "evidence_points": [
+          {
+            "claim": "中泰、中马、中新互免签证常态化叠加冬春航季加密，持续拉动区域年末入住率",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          },
+          {
+            "claim": "中国二线城市直飞东南亚航线恢复速度加快，带动商旅与自由行客源增长",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "st-20261126-12",
+      "event_key": "china-domestic-adr-soft-conversion-cycle",
+      "title": "中国酒店市场进入存量提质周期：ADR 承压倒逼中端轻改造翻牌与海外第二增长曲线",
+      "summary": "随着中国内地酒店供给恢复至高位、商旅预算趋于理性，行业整体平均房价（ADR）与 RevPAR 进入温和筑底阶段。锦江、华住、首旅如家与亚朵等头部集团普遍收紧低效新签，转向存量翻牌、会员直订提效及东南亚轻资产出海寻找增量。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "revpar_pricing",
+      "importance": 86,
+      "heat": 83,
+      "heat_trend": "flat",
+      "sea_relevance": 66,
+      "is_deep": true,
+      "evidence_level": "strong",
+      "country_iso": "CHN",
+      "country_zh": "中国内地",
+      "city": "上海 / 深圳",
+      "lat": 31.2304,
+      "lng": 121.4737,
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "groups": [
+        "jinjiang",
+        "hworld",
+        "btg",
+        "atour"
+      ],
+      "group_names": [
+        "锦江国际",
+        "华住集团",
+        "首旅如家",
+        "亚朵集团"
+      ],
+      "brands": [
+        "维也纳国际",
+        "全季",
+        "汉庭",
+        "亚朵",
+        "扉缦"
+      ],
+      "tier": "midscale",
+      "published_at": "2026-11-25T07:45:00Z",
+      "first_seen_date": "2026-11-26",
+      "day_span": 1,
+      "iata_code": "SHA",
+      "key_facts": [
+        "国内核心一二线城市中端酒店供给密集，ADR 修复放缓促使投资人更看重单店 GOP 与回本周期",
+        "头部酒管将战略重心转向「高标准轻翻牌 + 会员私域复购 + 东南亚增量市场」三条主线"
+      ],
+      "outbound_angle": "国内 ADR 承压正是推动中国头部酒管把过剩工程能力与成熟中端模型加速外溢至东南亚的结构性动因。",
+      "sources": [
+        {
+          "name": "环球旅讯",
+          "tier": "T1",
+          "title": "中国酒店业存量整合加速：头部集团转向高质量发展与出海探索",
+          "url": "https://www.traveldaily.cn/hotel/",
+          "published_at": "2026-11-25T07:45:00Z"
+        },
+        {
+          "name": "迈点网",
+          "tier": "T2",
+          "title": "中端酒店投资回本周期与存量物业翻牌策略分析",
+          "url": "https://www.meadin.com/",
+          "published_at": "2026-11-25T06:20:00Z"
+        }
+      ],
+      "deep_analysis": {
+        "read_minutes": 3,
+        "lede": "读懂东南亚中资酒管出海的节奏，必须先看清中国内地大本营的经营周期：国内存量博弈越激烈，海外第二曲线的战略权重越高。",
+        "deal_structure": "中国内地酒店市场在经历疫后补偿性反弹后，新开供给集中释放叠加企业差旅控费，导致一二线核心商圈 ADR 普遍承压。面对投资人更严苛的 ROI 诉求，头部集团开始主动淘汰低质老店、升级中端 3.5/4.0 版本产品，并通过轻改造缩短停业期，同时依托高占比自有会员渠道压低 OTA 佣金侵蚀。",
+        "competitive_impact": "行业分化正在加剧：缺乏会员池、集采优势与收益管理能力的区域单体及尾部连锁加速出清，为锦江、华住、首旅如家与亚朵释放出大量位置优良的存量物业；另一方面，国内成熟运营团队与供应链产能也在顺势向东南亚高成长旅游和工业带城市寻找更高 RevPAR 溢价。",
+        "china_playbook": "国内与海外团队应建立统一的「投资回报标尺」：国内盯紧老店翻新后的 ADR 抬升幅度与会员直订占比，海外则利用国内低成本供应链做降维输出，避开纯拼房量的低毛利内耗。",
+        "risk_redlines": "在国内 ADR 承压期切忌为了保开业指标放松物业选址底线或过度补贴加盟费，否则会在 2–3 年后集中暴露业主亏损与解约风险。",
+        "evidence_points": [
+          {
+            "claim": "国内酒店供给高位与差旅预算趋紧促使头部集团强化存量提质与轻改造翻牌",
+            "source_name": "环球旅讯",
+            "tier": "T1"
+          },
+          {
+            "claim": "国内竞争饱和与投资回报诉求推动连锁酒管将东南亚视为核心第二增长曲线",
+            "source_name": "迈点网",
+            "tier": "T2"
           }
         ]
       }
@@ -380,72 +617,6 @@
           {
             "claim": "洲际同步拓展印尼日惹等新兴二线商旅节点与泰国生活方式赛道",
             "source_name": "Hotel Management Network",
-            "tier": "T1"
-          }
-        ]
-      }
-    },
-    {
-      "id": "st-20261126-06",
-      "event_key": "sea-visa-aviation-q4-demand",
-      "title": "东南亚多国免签效应与冬春航季加密共振，区域入境客流维持高位",
-      "summary": "随着中泰、中马、中新互免签证常态化以及冬春航季东南亚国际航班运力持续加密，泰国、马来西亚和越南主要枢纽机场国际旅客吞吐量保持稳步增长，直接拉动核心旅游城市年末旺季入住率。",
-      "category": "operating",
-      "category_label": "经营要素",
-      "factor": "visa_demand",
-      "importance": 87,
-      "heat": 85,
-      "heat_trend": "up",
-      "sea_relevance": 96,
-      "is_deep": true,
-      "evidence_level": "strong",
-      "country_iso": "THA",
-      "country_zh": "泰国",
-      "city": "曼谷",
-      "lat": 13.7563,
-      "lng": 100.5018,
-      "origin_iso": "CHN",
-      "origin_city": "广州",
-      "origin_lat": 23.1291,
-      "origin_lng": 113.2644,
-      "groups": [],
-      "group_names": [],
-      "brands": [],
-      "tier": null,
-      "published_at": "2026-11-25T05:10:00Z",
-      "first_seen_date": "2026-11-25",
-      "day_span": 2,
-      "key_facts": [
-        "冬春航季中国与东南亚二线城市直飞航线恢复速度加快",
-        "泰国、马来西亚与新加坡免签走廊持续提升自由行与商旅频次"
-      ],
-      "outbound_angle": "航线密度决定中端商旅酒店的淡季托底能力，选址应优先紧跟中资制造业园区与新开通直飞航线城市。",
-      "sources": [
-        {
-          "name": "TTG Asia",
-          "tier": "T1",
-          "title": "Winter flight schedules and visa-free corridors lift ASEAN hotel occupancy",
-          "url": "https://www.ttgasia.com/",
-          "published_at": "2026-11-25T05:10:00Z"
-        }
-      ],
-      "iata_code": "BKK",
-      "deep_analysis": {
-        "read_minutes": 3,
-        "lede": "免签决定了「想去」，冬春航季运力决定了「能去且买得起票」——航空运力是预测东南亚酒店入住率最领先的硬指标。",
-        "deal_structure": "中泰、中马、中新互免签证进入常态化运行周期，叠加冬春航季中国二线城市直飞曼谷、吉隆坡、胡志明与巴厘岛航班加密，以及泰铢近 7 日温和走弱、布伦特原油回稳带来的航油成本缓释，共同托举四季度东南亚核心旅游城市入境客流与入住率。",
-        "competitive_impact": "航线恢复呈现出明显的「商旅+自由行强于传统低价跟团游」结构变化：位置便利、交通直达地铁或机场的标准化中高端酒店受益最显著，而远离市中心的传统大巴团酒店仍在承压。",
-        "china_playbook": "做东南亚选址测算时，把「未来 12 个月直飞国际航班座位数（ASK）与中资企业设厂密度」作为一级筛选因子，优先落子新增直飞航线覆盖的城市商圈与产业走廊。",
-        "risk_redlines": "单一依赖中国出境游客源的城市抗波动能力较弱，任何签证政策微调或舆情风波都会冲击入住率；健康门店结构应保证欧美/亚太/本土客源合计不低于 50%。",
-        "evidence_points": [
-          {
-            "claim": "中泰、中马、中新互免签证常态化叠加冬春航季加密，持续拉动区域年末入住率",
-            "source_name": "TTG Asia",
-            "tier": "T1"
-          },
-          {
-            "claim": "中国二线城市直飞东南亚航线恢复速度加快，带动商旅与自由行客源增长",
-            "source_name": "TTG Asia",
             "tier": "T1"
           }
         ]
@@ -707,18 +878,51 @@
       "lat": 3.139,
       "lng": 101.6869,
       "origin_iso": "CHN",
-      "origin_lat": 31.2304,
-      "origin_lng": 121.4737,
+      "origin_lat": 22.5431,
+      "origin_lng": 114.0579,
       "rooms": null,
       "rooms_text": "未披露",
       "properties_count": null,
       "expected_open": "分批落地",
       "partner": "RIYAZ / RJJ Hotels",
-      "summary": "通过本土合资公司推进马印越老多国中端与经济型轻资产落地",
+      "summary": "深圳中国区统筹本土合资平台，推进马印越老多国中端与经济型轻资产落地",
       "source_name": "环球旅讯",
       "source_url": "https://www.traveldaily.cn/hotel/",
       "iata_code": "KUL",
-      "origin_code": "SHA"
+      "origin_code": "SZX"
+    },
+    {
+      "id": "sg-20261126-07",
+      "date": "2026-11-26",
+      "story_id": "st-20261126-11",
+      "group_id": "jinjiang",
+      "group_name": "锦江国际",
+      "group_camp": "china",
+      "brand": "维也纳国际 / 麗枫 / 希岸 / 康铂",
+      "tier": "upscale",
+      "tier_label": "中高端与生活方式",
+      "action": "conversion",
+      "action_label": "焕新与签约",
+      "deal_model": "franchise",
+      "deal_model_label": "国内轻改特许升级",
+      "country_iso": "CHN",
+      "country_zh": "中国内地",
+      "city": "全国核心一二线",
+      "lat": 22.5431,
+      "lng": 114.0579,
+      "origin_iso": "CHN",
+      "origin_lat": 22.5431,
+      "origin_lng": 114.0579,
+      "rooms": null,
+      "rooms_text": "多城轻改推进",
+      "properties_count": null,
+      "expected_open": "2026-2027",
+      "partner": "国内存量物业投资人",
+      "summary": "深圳中国区总部统筹主力中端老店轻改升级，同步向东南亚输出集采供应链标准",
+      "source_name": "环球旅讯",
+      "source_url": "https://www.traveldaily.cn/hotel/",
+      "iata_code": "CHN",
+      "origin_code": "SZX"
     },
     {
       "id": "sg-20261126-03",
@@ -854,7 +1058,7 @@
     }
   ],
   "operating_factors": {
-    "overview": "免签与冬春航季加密持续托举客流，但造价、人工和 OTA 佣金压力正重塑酒店盈利模型。",
+    "overview": "中国内地进入存量提质与 ADR 温和筑底期；东南亚受免签与冬春航季托举客流，但造价、人工与 OTA 佣金压力正共同重塑国内外酒店盈利模型。",
     "factors": [
       {
         "key": "visa_demand",
@@ -881,8 +1085,9 @@
         "label": "RevPAR与房价",
         "signal": "mixed",
         "signal_label": "高位分化",
-        "summary": "新加坡与头部海岛度假村 ADR 维持高位，中端城市商务市场竞争趋于白热化。",
+        "summary": "中国内地核心城市 ADR 温和筑底倒逼存量轻改，新加坡与东南亚头部海岛度假村维持高位，区域分化显著。",
         "story_ids": [
+          "st-20261126-12",
           "st-20261126-04",
           "st-20261126-10"
         ]
@@ -1010,6 +1215,24 @@
   },
   "outbound_insights": [
     {
+      "id": "ins-04",
+      "title": "国内存量提质倒逼「双循环」：深圳总部供应链与快装能力正成为东南亚降维筹码",
+      "thesis": "中国内地核心商圈 ADR 进入温和筑底周期，头部酒管在国内打磨出的 45–90 天轻改造方案、低人房比运营和 GPP 全球采购能力，恰好直击东南亚新建造价高企、独立老店翻牌慢的痛点。",
+      "action_for_china": "把国内维也纳、麗枫、希岸等主力品牌的轻翻牌工程包做成东南亚本地化版本，由深圳/上海总部与吉隆坡、雅加达合资团队协同交付，将单房筹建成本压至国际竞品 70%–80%。",
+      "risk_watch": "跨境供应链输出必须前置核算东盟各国关税、机电消防标准与潮湿气候建材适配，切忌照搬国内高密度工期假设。",
+      "anchored_story_ids": [
+        "st-20261126-11",
+        "st-20261126-12",
+        "st-20261126-02"
+      ],
+      "countries": [
+        "CHN",
+        "MYS",
+        "IDN",
+        "VNM"
+      ]
+    },
+    {
       "id": "ins-01",
       "title": "「轻改造翻牌 + 本土合资」已成为当前出海东南亚的最优破局组合",
       "thesis": "从今天希尔顿、洲际、万豪与锦江的同步动作看，国际巨头因高造价将 30%–40% 新签转向存量翻牌，而锦江借力马来西亚本土合资公司迅速打通多国牌照与物业。中国酒管若自带模块化供应链做轻翻牌，可把改造工期和单房成本压到国际竞品以下。",
@@ -1065,15 +1288,15 @@
     "corridors": [
       {
         "id": "cor-01",
-        "from_label": "上海",
-        "from_lat": 31.2304,
-        "from_lng": 121.4737,
+        "from_label": "深圳",
+        "from_lat": 22.5431,
+        "from_lng": 114.0579,
         "to_label": "吉隆坡",
         "to_iso": "MYS",
         "to_lat": 3.139,
         "to_lng": 101.6869,
         "group_camp": "china",
-        "label": "锦江轻资产出海",
+        "label": "锦江深圳总部 → 吉隆坡轻资产出海",
         "story_id": "st-20261126-02"
       },
       {
@@ -1146,17 +1369,43 @@
         "stories": 1,
         "signings": 1,
         "heat": 81
+      },
+      "CHN": {
+        "stories": 2,
+        "signings": 1,
+        "heat": 91
       }
     }
   },
   "source_health": {
-    "ok": 14,
+    "ok": 16,
     "failed": 2,
-    "total": 16,
-    "items_fetched": 184,
-    "comparable_sources": 14
+    "total": 18,
+    "items_fetched": 218,
+    "comparable_sources": 16
   },
   "destinations": [
+    {
+      "iso": "CHN",
+      "zh": "中国内地",
+      "hub_code": "SZX·SHA",
+      "hub_city": "深圳 / 上海",
+      "stories_count": 2,
+      "signings_count": 1,
+      "new_rooms": 0,
+      "heat": 87,
+      "fx_code": "CNY",
+      "fx_cny_to_local": 1.0,
+      "fx_7d_pct": -0.13,
+      "pulse_label": "母港大盘与出海双线",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "锦江国际",
+        "华住集团",
+        "首旅如家"
+      ],
+      "market_note": "国内酒管大本营与出海母港：ADR 承压倒逼品质升级与存量整合，加速向东南亚输出供应链与轻资产模型"
+    },
     {
       "iso": "VNM",
       "zh": "越南",
