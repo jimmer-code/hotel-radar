@@ -263,10 +263,10 @@
       "hq_country": "美国",
       "hq_iso": "USA",
       "ticker": "NYSE: H",
-      "global_properties": 1528,
-      "global_rooms": 372763,
+      "global_properties": 1584,
+      "global_rooms": 380217,
       "pipeline_rooms": 158000,
-      "pipeline_ratio_pct": 42.4,
+      "pipeline_ratio_pct": 41.6,
       "sea_presence": "聚焦奢华、生活方式与高端度假村，在建占比极高",
       "sea_focus_countries": [
         "THA",
@@ -276,8 +276,8 @@
         "MYS"
       ],
       "expansion_model": "高净值客群与轻资产并购（Standard / Alila）切入精品度假",
-      "as_of": "在营取SEC年报 / 储备取2026Q3（截至2026-09-30）",
-      "source": "Hyatt SEC 年报 / Q3 2026 财报",
+      "as_of": "2026Q3（截至2026-09-30；在营与储备同期，储备约15.8万间）",
+      "source": "Hyatt Q3 2026 财报",
       "brand_count": 29
     },
     {
@@ -392,10 +392,10 @@
       "hq_country": "泰国",
       "hq_iso": "THA",
       "ticker": "SET: CENTEL",
-      "global_properties": 51,
-      "global_rooms": 11137,
-      "pipeline_rooms": 7845,
-      "pipeline_ratio_pct": 70.4,
+      "global_properties": 52,
+      "global_rooms": 11393,
+      "pipeline_rooms": 8555,
+      "pipeline_ratio_pct": 75.1,
       "sea_presence": "泰国老牌龙头，深度覆盖泰国全境及越南、老挝、马尔代夫",
       "sea_focus_countries": [
         "THA",
@@ -403,8 +403,8 @@
         "LAO"
       ],
       "expansion_model": "家庭度假村标杆 + 中端商务品牌 COSI",
-      "as_of": "2025年末在营 / 2026Q3含在建共85家18,982间",
-      "source": "CENTEL 财报 / Centara 官网",
+      "as_of": "2026Q3（截至2026-09-30；在营52家/11,393间，在建41家/8,555间，合计93家/19,948间）",
+      "source": "CENTEL 2026Q3 财报",
       "brand_count": 6
     },
     {
