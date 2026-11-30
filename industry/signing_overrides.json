@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "note": "签约台账人工更正表。流水线每次合并 signings.json 时按 id（含 merged_ids）套用 set 中的字段；只收录经公开来源核实的更正，并写明 reason 与 verified。需要把两条不同 id 判为同一事件时，在两条记录上设置相同 canonical_id。",
+  "overrides": [
+    {
+      "match_ids": ["sg-20261130-03"],
+      "reason": "抽取时集团与品牌缺失；该酒店为原 Bertam Resort 翻牌，2026-11-16 以万豪 Tribute Portfolio 开业，282 间",
+      "verified": "2026-11-30",
+      "source": "2026-11-30 数据审计（万豪 Tribute Portfolio 开业披露）",
+      "set": {
+        "group_id": "marriott", "group_name": "万豪国际", "group_camp": "global",
+        "brand": "Tribute Portfolio", "hotel_name": "The Bertam Penang",
+        "tier": "upper_upscale", "tier_label": "高端",
+        "deal_model": "conversion", "deal_model_label": "翻牌改造",
+        "origin_iso": "USA", "origin_code": "USA", "origin_lat": 38.9072, "origin_lng": -77.0369,
+        "expected_open": "2026-11-16",
+        "summary": "The Bertam Penang 以万豪 Tribute Portfolio 品牌开业，原 Bertam Resort 翻牌，282 间客房"
+      }
+    },
+    {
+      "match_ids": ["sg-20261127-02", "sg-20261130-01", "sg-20261130-02"],
+      "reason": "同一开业事件跨日 3 次入账；客房数并非未披露，锦江官方披露 126 间，公开报道开业日 2026-11-16",
+      "verified": "2026-11-30",
+      "source": "锦江酒店官网 https://www.jinjianghotels.com.cn/cn/col45/219",
+      "set": {
+        "hotel_name": "琅勃拉邦锦江都城酒店", "rooms": 126, "rooms_text": "126间",
+        "expected_open": "2026-11-16",
+        "summary": "锦江都城东南亚首店在老挝琅勃拉邦开业，126 间客房"
+      }
+    },
+    {
+      "match_ids": ["sg-20261128-03", "sg-20261129-03"],
+      "reason": "voco Muar 位于柔佛州麻坡（Muar），不是新山",
+      "verified": "2026-11-30",
+      "source": "Hotel Management Network：IHG expands in Malaysia with official opening of voco Muar",
+      "set": {"city": "麻坡", "lat": 2.0442, "lng": 102.5689, "hotel_name": "voco Muar"}
+    },
+    {
+      "match_ids": ["sg-20261128-04", "sg-20261129-04"],
+      "reason": "集团名缺失（原值 unknown）",
+      "verified": "2026-11-30",
+      "source": "原始报道标题",
+      "set": {"group_name": "文华东方酒店集团", "hotel_name": "Mandarin Oriental Manila"}
+    },
+    {
+      "match_ids": ["sg-20261128-02", "sg-20261129-02"],
+      "reason": "补酒店名，便于事件指纹匹配",
+      "verified": "2026-11-30",
+      "source": "Hotel Management Network：Accor opens Mercure Jakarta Thamrin",
+      "set": {"hotel_name": "Mercure Jakarta Thamrin"}
+    }
+  ]
+}

@@ -237,11 +237,54 @@ def cmd_check(args: argparse.Namespace) -> int:
             row["path"] = f"watchlist/transactions:{row.get('path', '$')}"
             issues.append(row)
 
+    issues.extend(_ledger_issues(_load_json(data_dir / "signings.json")))
     errors = _print_issues(issues)
     if errors:
         _log(f"✗ 校验未通过：{errors} 个错误")
         return 1
     _log(f"✓ 校验通过：{data_dir}（stories={len(latest.get('stories') or [])}）")
+    return 0
+
+
+def _ledger_issues(ledger: dict) -> list[dict]:
+    """签约台账：收录范围、同事件重复、total 与明细一致。"""
+    from .signings import dedupe_events, ledger_rejection
+
+    items = [row for row in ledger.get("items") or [] if isinstance(row, dict)] if ledger else []
+    issues = [{"rule": "signing_ledger_scope", "severity": "error", "path": f"signings.items[{idx}]",
+               "message": f"{row.get('id')}：{reason}"}
+              for idx, row in enumerate(items) if (reason := ledger_rejection(row))]
+    if len(dedupe_events(items)) != len(items):
+        issues.append({"rule": "signing_ledger_duplicates", "severity": "error", "path": "signings.items",
+                       "message": f"台账含同一事件的重复记录：{len(items)} 条只对应 {len(dedupe_events(items))} 个事件"})
+    if ledger and ledger.get("total") != len(items):
+        issues.append({"rule": "signing_ledger_total", "severity": "error", "path": "signings.total",
+                       "message": f"total={ledger.get('total')} 与明细 {len(items)} 条不一致"})
+    return issues
+
+
+def cmd_ledger(args: argparse.Namespace) -> int:
+    """按收录范围、事件指纹与人工更正重建 signings.json（不联网、不调 LLM）。"""
+    from datetime import date
+
+    from .edition import WINDOW_DAYS, write_json_atomic
+    from .signings import clean_ledger, load_overrides
+
+    path = Path(args.data) / "signings.json"
+    ledger = _load_json(path)
+    items = [row for row in ledger.get("items") or [] if isinstance(row, dict)]
+    anchor = date.fromisoformat(args.anchor) if args.anchor else None
+    kept, rejected = clean_ledger(items, anchor=anchor, window_days=WINDOW_DAYS, overrides=load_overrides())
+    for row in rejected:
+        _log(f"  剔除 {row.get('id')}：{row.get('_reject_reason')}")
+    for row in kept:
+        if row.get("merged_ids"):
+            _log(f"  合并 {row.get('id')} ← {', '.join(row['merged_ids'])}")
+    _log(f"台账 {len(items)} 条 → 收录 {len(kept)} 条（剔除 {len(rejected)} 条）")
+    if args.dry_run:
+        return 0
+    write_json_atomic(path, {**ledger, "schema_version": ledger.get("schema_version", 1),
+                             "window_days": WINDOW_DAYS, "total": len(kept), "items": kept})
     return 0
 
 
@@ -269,6 +312,12 @@ def build_parser() -> argparse.ArgumentParser:
     check = sub.add_parser("check", help="校验已有 latest.json、catalog.json 与月度投研数据")
     check.add_argument("--data", default=str(config.REPO_DIR / "web" / "data"), help="数据目录")
     check.set_defaults(func=cmd_check)
+
+    ledger = sub.add_parser("ledger", help="按收录范围与事件去重重建签约台账 signings.json")
+    ledger.add_argument("--data", default=str(config.REPO_DIR / "web" / "data"), help="数据目录")
+    ledger.add_argument("--anchor", default=None, help="90 天窗口锚点日期 YYYY-MM-DD，默认不裁剪")
+    ledger.add_argument("--dry-run", action="store_true", help="只打印剔除与合并结果，不写文件")
+    ledger.set_defaults(func=cmd_ledger)
     return parser
 
 

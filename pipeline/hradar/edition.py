@@ -163,7 +163,7 @@ def render_llms_txt(edition: dict, catalog: dict | None = None, site_url: str = 
         lines.append(
             f"- {row.get('date', '')}｜{row.get('group_name', '')}｜{row.get('brand', '')}｜"
             f"{row.get('country_zh', '')}{row.get('city', '')}｜{row.get('action_label') or row.get('action', '')}｜"
-            f"{row.get('rooms_text') or '未披露'}｜{row.get('summary', '')}"
+            f"{row.get('rooms_text') or '房量待核实'}｜{row.get('summary', '')}"
         )
 
     factors = edition.get("operating_factors") if isinstance(edition.get("operating_factors"), dict) else {}
@@ -197,37 +197,16 @@ def render_llms_txt(edition: dict, catalog: dict | None = None, site_url: str = 
     return "\n".join(lines)
 
 
-def _signing_identity(row: dict) -> tuple[str, tuple[Any, ...]]:
-    return (
-        str(row.get("id") or ""),
-        (row.get("group_id"), row.get("country_iso"), row.get("city"), row.get("brand"), row.get("date")),
-    )
-
-
 def merge_signing_ledger(existing: list[dict], new_items: list[dict], anchor: date) -> list[dict]:
-    """按 id 或业务五元组去重合并，并只保留 anchor 往前 90 天内的记录。"""
-    merged: list[dict] = []
-    for row in [*existing, *new_items]:
-        if not isinstance(row, dict):
-            continue
-        rid, business_key = _signing_identity(row)
-        kept: list[dict] = []
-        for old in merged:
-            old_id, old_key = _signing_identity(old)
-            same = (rid and old_id == rid) or old_key == business_key
-            if not same:
-                kept.append(old)
-        kept.append(row)
-        merged = kept
+    """合并旧台账与当日签约：按收录范围过滤、按事件指纹去重，只保留 anchor 往前 90 天。
 
-    cutoff = anchor - timedelta(days=WINDOW_DAYS)
-    fresh: list[dict] = []
-    for row in merged:
-        day = _parse_date(row.get("date"))
-        if day is None or day >= cutoff:
-            fresh.append(row)
-    fresh.sort(key=lambda r: (_parse_date(r.get("date")) or date.min, str(r.get("id") or "")), reverse=True)
-    return fresh
+    旧台账同样重新过滤与去重，历史上混入的非东南亚/非离散/重复记录会在下一轮自动清掉。
+    """
+    from .signings import clean_ledger, load_overrides
+
+    rows = [row for row in [*existing, *new_items] if isinstance(row, dict)]
+    kept, _rejected = clean_ledger(rows, anchor=anchor, window_days=WINDOW_DAYS, overrides=load_overrides())
+    return kept
 
 
 def _existing_signings(out_dir: Path, prev_state: dict | None) -> list[dict]:
