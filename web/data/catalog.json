@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-26",
-  "data_note": "规模数据综合各上市集团最新公开年报/季报及 HOTELS Magazine、MKG 公开行业榜单口径，按财报季复核更新；非上市集团采用官方披露约数并标注。品牌矩阵只收录可公开核实的主力品牌，不代表集团全部品牌。",
+  "updated_at": "2026-11-30",
+  "data_note": "规模数据统一优先采用各上市集团 2026 年三季报（截至 2026-09-30）官方披露口径；不按季度披露或非上市集团采用最新一期官方财报/官网披露并逐条标注截止期。凡财报仅披露待开业门店数、未直接披露在建储备客房数者，在建储备一律留空标“未披露”，不作估算。品牌矩阵只收录可公开核实的主力品牌，不代表集团全部品牌。",
   "tiers": [
     {
       "key": "luxury",
@@ -56,10 +56,10 @@
       "hq_country": "美国",
       "hq_iso": "USA",
       "ticker": "NASDAQ: MAR",
-      "global_properties": 9360,
-      "global_rooms": 1706000,
-      "pipeline_rooms": 577000,
-      "pipeline_ratio_pct": 33.8,
+      "global_properties": 10200,
+      "global_rooms": 1834000,
+      "pipeline_rooms": 634000,
+      "pipeline_ratio_pct": 34.6,
       "sea_presence": "东南亚奢华与精选服务双龙头，重仓泰国、印尼、越南、新加坡与马来西亚",
       "sea_focus_countries": [
         "THA",
@@ -70,23 +70,23 @@
         "PHL"
       ],
       "expansion_model": "轻资产管理与特许 + 翻牌转换（占比超30%）+ Bonvoy 会员导流",
-      "as_of": "2025年报/2026公开口径",
-      "source": "Marriott IR / HOTELS",
+      "as_of": "2026Q3（截至2026-09-30）",
+      "source": "Marriott Q3 2026 财报",
       "brand_count": 30
     },
     {
       "id": "jinjiang",
-      "name_zh": "锦江国际",
-      "name_en": "Jin Jiang International",
+      "name_zh": "锦江酒店",
+      "name_en": "Jin Jiang Hotels (SSE: 600754)",
       "camp": "china",
       "camp_label": "中国出海",
       "hq_country": "中国（上海/深圳）",
       "hq_iso": "CHN",
       "ticker": "SSE: 600754",
-      "global_properties": 14100,
-      "global_rooms": 1390000,
-      "pipeline_rooms": 380000,
-      "pipeline_ratio_pct": 27.3,
+      "global_properties": 14576,
+      "global_rooms": 1406461,
+      "pipeline_rooms": 332469,
+      "pipeline_ratio_pct": 23.6,
       "sea_presence": "上海集团与深圳中国区双核统筹，国内门店规模居首，借 RJJ 等合资平台强攻马、印、越、老六国",
       "sea_focus_countries": [
         "MYS",
@@ -97,8 +97,8 @@
         "PHL"
       ],
       "expansion_model": "国内多品牌加盟基本盘 + 东南亚本土合资轻资产（RJJ）+ 欧洲卢浮与丽笙协同",
-      "as_of": "2025年报/2026公开口径",
-      "source": "锦江酒店年报 / 公开披露",
+      "as_of": "2026Q3（截至2026-09-30，600754上市公司口径，不含未并表海外丽笙）",
+      "source": "锦江酒店 2026 三季报（600754）",
       "brand_count": 40
     },
     {
@@ -110,10 +110,10 @@
       "hq_country": "美国",
       "hq_iso": "USA",
       "ticker": "NYSE: HLT",
-      "global_properties": 8900,
-      "global_rooms": 1310000,
-      "pipeline_rooms": 503000,
-      "pipeline_ratio_pct": 38.4,
+      "global_properties": 9600,
+      "global_rooms": 1400000,
+      "pipeline_rooms": 543100,
+      "pipeline_ratio_pct": 38.8,
       "sea_presence": "在建占比行业领先，强攻越南、泰国海岛度假村及新加坡商旅枢纽",
       "sea_focus_countries": [
         "VNM",
@@ -123,9 +123,9 @@
         "MYS"
       ],
       "expansion_model": "绑定头部综合体开发商多品牌打包 + 生活方式品牌扩容",
-      "as_of": "2025年报/2026公开口径",
-      "source": "Hilton IR / HOTELS",
-      "brand_count": 24
+      "as_of": "2026Q3（截至2026-09-30）",
+      "source": "Hilton Q3 2026 财报",
+      "brand_count": 28
     },
     {
       "id": "hworld",
@@ -136,10 +136,10 @@
       "hq_country": "中国",
       "hq_iso": "CHN",
       "ticker": "NASDAQ: HTHT",
-      "global_properties": 12200,
-      "global_rooms": 1190000,
-      "pipeline_rooms": 310000,
-      "pipeline_ratio_pct": 26.1,
+      "global_properties": 14026,
+      "global_rooms": 1381324,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
       "sea_presence": "以新加坡为亚太桥头堡，借华住国际与全季/城际稳步评估东南亚门户",
       "sea_focus_countries": [
         "SGP",
@@ -148,8 +148,8 @@
         "IDN"
       ],
       "expansion_model": "极致轻资产加盟 + 自研数智化底座与全球集采供应链",
-      "as_of": "2025年报/2026公开口径",
-      "source": "H World IR",
+      "as_of": "2026Q3（截至2026-09-30；待开业2,806家，财报未披露储备客房数）",
+      "source": "H World Q3 2026 财报",
       "brand_count": 31
     },
     {
@@ -161,10 +161,10 @@
       "hq_country": "英国",
       "hq_iso": "GBR",
       "ticker": "LSE: IHG",
-      "global_properties": 6850,
-      "global_rooms": 1020000,
-      "pipeline_rooms": 334000,
-      "pipeline_ratio_pct": 32.7,
+      "global_properties": 7186,
+      "global_rooms": 1060000,
+      "pipeline_rooms": 353000,
+      "pipeline_ratio_pct": 33.3,
       "sea_presence": "突破百万客房门槛，泰国、越南、印尼与新加坡均衡深耕",
       "sea_focus_countries": [
         "THA",
@@ -174,8 +174,8 @@
         "MYS"
       ],
       "expansion_model": "高端度假与假日智选双轨 + 高占比存量翻牌（voco 等）",
-      "as_of": "2025年报/2026公开口径",
-      "source": "IHG IR / HOTELS",
+      "as_of": "2026Q3（截至2026-09-30）",
+      "source": "IHG Q3 2026 经营简报",
       "brand_count": 19
     },
     {
@@ -187,10 +187,10 @@
       "hq_country": "法国",
       "hq_iso": "FRA",
       "ticker": "EPA: AC",
-      "global_properties": 5780,
-      "global_rooms": 872000,
-      "pipeline_rooms": 235000,
-      "pipeline_ratio_pct": 26.9,
+      "global_properties": 5857,
+      "global_rooms": 885219,
+      "pipeline_rooms": 273000,
+      "pipeline_ratio_pct": 30.8,
       "sea_presence": "东南亚布局最早最深的欧美巨头之一，印尼与越南绝对优势明显",
       "sea_focus_countries": [
         "IDN",
@@ -201,8 +201,8 @@
         "PHL"
       ],
       "expansion_model": "全档次品牌矩阵（奢华 Ennismore + 中端诺富特/美居 + 经济宜必思）",
-      "as_of": "2025年报/2026公开口径",
-      "source": "Accor IR",
+      "as_of": "2026Q3（截至2026-09-30）",
+      "source": "Accor Q3 2026 财报",
       "brand_count": 45
     },
     {
@@ -214,10 +214,10 @@
       "hq_country": "美国",
       "hq_iso": "USA",
       "ticker": "NYSE: WH",
-      "global_properties": 8350,
-      "global_rooms": 865000,
-      "pipeline_rooms": 252000,
-      "pipeline_ratio_pct": 29.1,
+      "global_properties": 8500,
+      "global_rooms": 864400,
+      "pipeline_rooms": 264000,
+      "pipeline_ratio_pct": 30.5,
       "sea_presence": "在中端与经济特许赛道发力，越南、泰国与印尼度假公寓项目多",
       "sea_focus_countries": [
         "VNM",
@@ -227,8 +227,8 @@
         "MYS"
       ],
       "expansion_model": "纯特许加盟为主，品牌授权灵活度高",
-      "as_of": "2025年报/2026公开口径",
-      "source": "Wyndham IR",
+      "as_of": "2026Q3（截至2026-09-30，不含破产Revo客房）",
+      "source": "Wyndham Q3 2026 财报",
       "brand_count": 25
     },
     {
@@ -240,18 +240,18 @@
       "hq_country": "中国",
       "hq_iso": "CHN",
       "ticker": "SSE: 600258",
-      "global_properties": 7100,
-      "global_rooms": 530000,
-      "pipeline_rooms": 140000,
-      "pipeline_ratio_pct": 26.4,
+      "global_properties": 8169,
+      "global_rooms": 570328,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
       "sea_presence": "以国内中高端升级为核心，海外尚处探索与生态合作阶段",
       "sea_focus_countries": [
         "THA",
         "SGP"
       ],
       "expansion_model": "标准加盟 + 中高端品牌升级（扉缦、如家商旅）",
-      "as_of": "2025年报/2026公开口径",
-      "source": "首旅酒店年报",
+      "as_of": "2026Q3（截至2026-09-30；储备店1,595家，财报未披露储备客房数）",
+      "source": "首旅酒店 2026 三季报（600258）",
       "brand_count": 20
     },
     {
@@ -263,10 +263,10 @@
       "hq_country": "美国",
       "hq_iso": "USA",
       "ticker": "NYSE: H",
-      "global_properties": 1450,
-      "global_rooms": 355000,
-      "pipeline_rooms": 138000,
-      "pipeline_ratio_pct": 38.9,
+      "global_properties": 1528,
+      "global_rooms": 372763,
+      "pipeline_rooms": 158000,
+      "pipeline_ratio_pct": 42.4,
       "sea_presence": "聚焦奢华、生活方式与高端度假村，在建占比极高",
       "sea_focus_countries": [
         "THA",
@@ -276,8 +276,8 @@
         "MYS"
       ],
       "expansion_model": "高净值客群与轻资产并购（Standard / Alila）切入精品度假",
-      "as_of": "2025年报/2026公开口径",
-      "source": "Hyatt IR",
+      "as_of": "在营取SEC年报 / 储备取2026Q3（截至2026-09-30）",
+      "source": "Hyatt SEC 年报 / Q3 2026 财报",
       "brand_count": 29
     },
     {
@@ -289,10 +289,10 @@
       "hq_country": "新加坡",
       "hq_iso": "SGP",
       "ticker": "SGX: 9CI (母公司凯德)",
-      "global_properties": 990,
-      "global_rooms": 168000,
-      "pipeline_rooms": 52000,
-      "pipeline_ratio_pct": 31.0,
+      "global_properties": 1000,
+      "global_rooms": 176000,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
       "sea_presence": "全球服务式公寓霸主，近年通过 lyf 与 Oakwood 强力切入酒店式住宿",
       "sea_focus_countries": [
         "SGP",
@@ -303,8 +303,8 @@
         "PHL"
       ],
       "expansion_model": "旅宿混合（长租+短住）轻资产管理，现金流抗周期极强",
-      "as_of": "2025年报/2026公开口径",
-      "source": "CapitaLand Investment IR",
+      "as_of": "2025年报/2026公开披露（1,000+物业/17.6万+套含在建，未单列储备）",
+      "source": "CapitaLand Investment / Ascott 官方披露",
       "brand_count": 14
     },
     {
@@ -317,9 +317,9 @@
       "hq_iso": "THA",
       "ticker": "SET: MINT",
       "global_properties": 560,
-      "global_rooms": 82000,
-      "pipeline_rooms": 28000,
-      "pipeline_ratio_pct": 34.1,
+      "global_rooms": 81000,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
       "sea_presence": "泰国本土国际巨头，安纳塔拉与 Avani 覆盖东南亚核心度假与都市节点",
       "sea_focus_countries": [
         "THA",
@@ -330,8 +330,8 @@
         "LAO"
       ],
       "expansion_model": "自有资产与轻资产管理并重，正向轻资产加速转型",
-      "as_of": "2025年报/2026公开口径",
-      "source": "Minor International IR",
+      "as_of": "2026Q3公开口径（在营560+家/8.1万间，含储备超660家，未单列总储备客房）",
+      "source": "Minor International IR / 官网",
       "brand_count": 8
     },
     {
@@ -343,10 +343,10 @@
       "hq_country": "印尼",
       "hq_iso": "IDN",
       "ticker": "私有",
-      "global_properties": 260,
-      "global_rooms": 46000,
-      "pipeline_rooms": 18000,
-      "pipeline_ratio_pct": 39.1,
+      "global_properties": 350,
+      "global_rooms": 45000,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
       "sea_presence": "东南亚最大私营酒管集团，印尼市占率压倒性领先，核心品牌 Aston",
       "sea_focus_countries": [
         "IDN",
@@ -355,7 +355,7 @@
         "VNM"
       ],
       "expansion_model": "本土化轻资产管理 + 强二三线城市渗透 + 自研酒店科技",
-      "as_of": "2025/2026公开披露",
+      "as_of": "2026公开披露（在建约200家，未披露储备客房数）",
       "source": "Archipelago 官方披露",
       "brand_count": 11
     },
@@ -368,10 +368,10 @@
       "hq_country": "中国",
       "hq_iso": "CHN",
       "ticker": "NASDAQ: ATAT",
-      "global_properties": 1750,
-      "global_rooms": 195000,
-      "pipeline_rooms": 75000,
-      "pipeline_ratio_pct": 38.5,
+      "global_properties": 2288,
+      "global_rooms": 254800,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
       "sea_presence": "中国中高端生活方式与零售复购标杆，海外出海策略受行业高度关注",
       "sea_focus_countries": [
         "SGP",
@@ -379,8 +379,8 @@
         "MYS"
       ],
       "expansion_model": "高溢价中高端加盟 + 睡眠场景零售第二曲线",
-      "as_of": "2025年报/2026公开口径",
-      "source": "Atour IR",
+      "as_of": "2026Q3（截至2026-09-30；待开业778家，财报未披露储备客房数）",
+      "source": "Atour Q3 2026 财报（NASDAQ: ATAT）",
       "brand_count": 6
     },
     {
@@ -392,10 +392,10 @@
       "hq_country": "泰国",
       "hq_iso": "THA",
       "ticker": "SET: CENTEL",
-      "global_properties": 95,
-      "global_rooms": 20500,
-      "pipeline_rooms": 8200,
-      "pipeline_ratio_pct": 40.0,
+      "global_properties": 51,
+      "global_rooms": 11137,
+      "pipeline_rooms": 7845,
+      "pipeline_ratio_pct": 70.4,
       "sea_presence": "泰国老牌龙头，深度覆盖泰国全境及越南、老挝、马尔代夫",
       "sea_focus_countries": [
         "THA",
@@ -403,8 +403,8 @@
         "LAO"
       ],
       "expansion_model": "家庭度假村标杆 + 中端商务品牌 COSI",
-      "as_of": "2025年报/2026公开口径",
-      "source": "CENTEL IR",
+      "as_of": "2025年末在营 / 2026Q3含在建共85家18,982间",
+      "source": "CENTEL 财报 / Centara 官网",
       "brand_count": 6
     },
     {
@@ -416,10 +416,10 @@
       "hq_country": "泰国",
       "hq_iso": "THA",
       "ticker": "SET: DUSIT",
-      "global_properties": 300,
-      "global_rooms": 14000,
-      "pipeline_rooms": 7500,
-      "pipeline_ratio_pct": 53.6,
+      "global_properties": 296,
+      "global_rooms": 13000,
+      "pipeline_rooms": 7750,
+      "pipeline_ratio_pct": 59.6,
       "sea_presence": "泰式款待文化代表，覆盖泰国、菲律宾、越南、新加坡与印尼精品别墅",
       "sea_focus_countries": [
         "THA",
@@ -429,9 +429,9 @@
         "IDN"
       ],
       "expansion_model": "酒店管理 + 精品别墅托管（Elite Havens）轻资产扩张",
-      "as_of": "2025年报/2026公开口径",
-      "source": "Dusit Thani IR",
-      "brand_count": 8
+      "as_of": "2026公开口径（含Elite Havens别墅；在建约7,750间）",
+      "source": "Dusit International 官方披露 / Q3 2026",
+      "brand_count": 9
     },
     {
       "id": "sunmei",
@@ -442,10 +442,10 @@
       "hq_country": "中国",
       "hq_iso": "CHN",
       "ticker": "私有",
-      "global_properties": 4600,
-      "global_rooms": 240000,
-      "pipeline_rooms": 65000,
-      "pipeline_ratio_pct": 27.1,
+      "global_properties": 4300,
+      "global_rooms": 206100,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
       "sea_presence": "主攻下沉市场经济型与中端，已推出海外专属品牌签约东南亚与中东",
       "sea_focus_countries": [
         "THA",
@@ -454,8 +454,8 @@
         "VNM"
       ],
       "expansion_model": "小体量快翻牌 + 智能硬件与供应链出海",
-      "as_of": "2025/2026公开披露",
-      "source": "行业公开披露",
+      "as_of": "2026中期公开披露（未单独披露储备客房数）",
+      "source": "尚美数智官方公开披露",
       "brand_count": 12
     },
     {
@@ -467,10 +467,10 @@
       "hq_country": "中国",
       "hq_iso": "CHN",
       "ticker": "私有",
-      "global_properties": 3800,
-      "global_rooms": 260000,
-      "pipeline_rooms": 90000,
-      "pipeline_ratio_pct": 34.6,
+      "global_properties": 3500,
+      "global_rooms": 200000,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
       "sea_presence": "以经济型与中端加盟见长，借华人商圈与东南亚二线城市小体量物业试水出海",
       "sea_focus_countries": [
         "MYS",
@@ -479,9 +479,34 @@
         "IDN"
       ],
       "expansion_model": "小体量加盟 + 供应链与筹建输出，追求单店回本周期",
-      "as_of": "2025/2026公开披露（约数）",
-      "source": "东呈集团官网 / 行业公开披露",
+      "as_of": "2025/2026公开口径（含筹建约数，未单独披露储备客房数）",
+      "source": "东呈集团官网 / 中国饭店协会榜单",
       "brand_count": 15
+    },
+    {
+      "id": "greentree",
+      "name_zh": "格林酒店集团",
+      "name_en": "GreenTree Hospitality Group",
+      "camp": "china",
+      "camp_label": "中国出海",
+      "hq_country": "中国",
+      "hq_iso": "CHN",
+      "ticker": "NYSE: GHG",
+      "global_properties": 4651,
+      "global_rooms": 333590,
+      "pipeline_rooms": null,
+      "pipeline_ratio_pct": null,
+      "sea_presence": "以品牌授权与特许加盟切入东南亚，2026 年 10 月 23 日在新山试营业 206 间客房区域首店，处于单点验证阶段",
+      "sea_focus_countries": [
+        "MYS",
+        "IDN",
+        "VNM",
+        "THA"
+      ],
+      "expansion_model": "经济型与中端特许加盟 + 品牌授权，依托区域业主与本地运营伙伴轻资产落地",
+      "as_of": "2026Q3（截至2026-09-30；待开业1,313家，财报未披露储备客房数）",
+      "source": "GreenTree Q3 2026 财报（NYSE: GHG）",
+      "brand_count": 5
     }
   ],
   "brands": [
@@ -519,7 +544,7 @@
         "MYS",
         "VNM"
       ],
-      "sea_note": "曼谷标杆开业，雅加达/吉隆坡在建"
+      "sea_note": "曼谷与吉隆坡已开业（吉隆坡 268 间套房、23 层，2026-10-30）；雅加达与越南项目在建或规划"
     },
     {
       "id": "park-hyatt",
@@ -951,9 +976,12 @@
       "tier_label": "中端",
       "positioning": "东方美学标准化国民中端",
       "sea_countries": [
-        "SGP"
+        "SGP",
+        "MYS",
+        "THA",
+        "LAO"
       ],
-      "sea_note": "新加坡乌节路海外标杆店验证口碑"
+      "sea_note": "新加坡乌节路海外标杆店验证口碑；吉隆坡市中心 101 间 2026Q4 开业，并布局芭堤雅与老挝"
     },
     {
       "id": "holiday-inn-exp",
@@ -980,7 +1008,7 @@
       "name_zh": "锦江都城 / 麗枫",
       "name_en": "Metropolo / Lavande",
       "group_id": "jinjiang",
-      "group_name": "锦江国际",
+      "group_name": "锦江酒店",
       "camp": "china",
       "tier": "midscale",
       "tier_label": "中端",
@@ -992,14 +1020,46 @@
         "LAO",
         "PHL"
       ],
-      "sea_note": "深圳中国区统筹出海主力，依托 RJJ 合资平台快速落地吉隆坡、雅加达等地"
+      "sea_note": "锦江都城老挝琅勃拉邦店 2026 年 11 月开业，成为东南亚首家；麗枫依托 RJJ 合资平台在吉隆坡、雅加达落地"
+    },
+    {
+      "id": "ginco",
+      "name_zh": "Ginco",
+      "name_en": "Ginco Hotels",
+      "group_id": "jinjiang",
+      "group_name": "锦江酒店",
+      "camp": "china",
+      "tier": "midscale",
+      "tier_label": "中端",
+      "positioning": "面向海外合作方输出的中端与度假品牌",
+      "sea_countries": [
+        "MYS",
+        "IDN",
+        "VNM"
+      ],
+      "sea_note": "以品牌授权与管理合同为主，配合区域业主做存量改造与度假项目"
+    },
+    {
+      "id": "renjoy",
+      "name_zh": "Renjoy",
+      "name_en": "Renjoy Hotels & Resorts",
+      "group_id": "jinjiang",
+      "group_name": "锦江酒店",
+      "camp": "china",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "positioning": "城市休闲与度假目的地中高端",
+      "sea_countries": [
+        "MYS"
+      ],
+      "sea_note": "马来西亚迪沙鲁 210 间项目已与 Techvance Hotel & Resort 签约改造，计划 2027H1 开业"
     },
     {
       "id": "vienna",
       "name_zh": "维也纳国际 / 维也纳",
       "name_en": "Vienna International / Vienna",
       "group_id": "jinjiang",
-      "group_name": "锦江国际",
+      "group_name": "锦江酒店",
       "camp": "china",
       "tier": "upscale",
       "tier_label": "中高端",
@@ -1016,7 +1076,7 @@
       "name_zh": "希岸 / 喆啡",
       "name_en": "Xana Hotelle / James Joyce Coffetel",
       "group_id": "jinjiang",
-      "group_name": "锦江国际",
+      "group_name": "锦江酒店",
       "camp": "china",
       "tier": "lifestyle",
       "tier_label": "生活方式",
@@ -1033,7 +1093,7 @@
       "name_zh": "康铂 / 凯里亚德",
       "name_en": "Campanile / Kyriad",
       "group_id": "jinjiang",
-      "group_name": "锦江国际",
+      "group_name": "锦江酒店",
       "camp": "china",
       "tier": "midscale",
       "tier_label": "中端",
@@ -1050,7 +1110,7 @@
       "name_zh": "丽笙 / 丽亭 / 丽芮",
       "name_en": "Radisson / Park Plaza / Radisson RED",
       "group_id": "jinjiang",
-      "group_name": "锦江国际",
+      "group_name": "锦江酒店",
       "camp": "china",
       "tier": "upper_upscale",
       "tier_label": "高端",
@@ -1061,7 +1121,7 @@
         "IDN",
         "PHL"
       ],
-      "sea_note": "锦江海外高端拼图，在越南、泰国与菲律宾已有成熟度假与商旅项目"
+      "sea_note": "锦江海外高端拼图；曼谷素坤逸 13 巷丽亭于 2026-11-11 开业，为 Park Inn 在曼谷的首店"
     },
     {
       "id": "hanting",
@@ -1183,11 +1243,26 @@
       "sea_note": "东呈出海主力，主打 60-100 间房存量物业"
     },
     {
+      "id": "greentree-inn",
+      "name_zh": "格林豪泰",
+      "name_en": "GreenTree Inn",
+      "group_id": "greentree",
+      "group_name": "格林酒店集团",
+      "camp": "china",
+      "tier": "economy",
+      "tier_label": "经济型",
+      "positioning": "高性价比标准化经济型连锁",
+      "sea_countries": [
+        "MYS"
+      ],
+      "sea_note": "2026-10-23 以品牌授权方式在新山试营业东南亚首店，206 间客房"
+    },
+    {
       "id": "7days",
       "name_zh": "7天酒店 / 锦江之星",
       "name_en": "7 Days / Jinjiang Inn",
       "group_id": "jinjiang",
-      "group_name": "锦江国际",
+      "group_name": "锦江酒店",
       "camp": "china",
       "tier": "economy",
       "tier_label": "经济型",
@@ -1198,7 +1273,7 @@
         "PHL",
         "LAO"
       ],
-      "sea_note": "切入东南亚大众商旅与华人圈客群"
+      "sea_note": "切入东南亚大众商旅与华人圈客群；雅加达 7 天优品项目在 HICAP 2026 发布，计划 2027H1 开业"
     },
     {
       "id": "thank-u",

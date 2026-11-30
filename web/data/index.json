@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "latest": "2026-11-26",
   "editions": [
     {
@@ -10,5 +10,28 @@
       "path": "data/editions/2026-11-26.json"
     }
   ],
-  "weekly": []
+  "weekly": [],
+  "latest_monthly": "2026-11",
+  "monthly": [
+    {
+      "month": "2026-11",
+      "title": "东南亚市场洞察",
+      "subtitle": "锦江酒店东南亚月度投研简报",
+      "cutoff_date": "2026-11-26",
+      "focus_trends": [
+        "利率、汇率与年末需求",
+        "新增高端酒店供应",
+        "中资品牌出海与存量翻牌"
+      ],
+      "markets": [
+        "MYS",
+        "IDN",
+        "VNM",
+        "THA",
+        "SGP",
+        "PHL"
+      ],
+      "path": "data/monthly/2026-11.json"
+    }
+  ]
 }
