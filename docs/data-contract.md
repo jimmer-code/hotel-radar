@@ -81,6 +81,14 @@
           "title": "Hilton Expands Strategic Partnership with Sun Group in Vietnam",
           "url": "https://www.hospitalitynet.org/...",
           "published_at": "2026-11-25T14:20:00Z"
+        },
+        {
+          "name": "Khmer Times",
+          "tier": "T2",
+          "title": "…",
+          "url": "https://news.google.com/rss/articles/…",
+          "via": "Google News",
+          "link_status": "aggregator"
         }
       ]
     }
@@ -116,6 +124,8 @@
       "expected_open": "2027-2029",
       "partner": "Sun Group",
       "summary": "一句话说明项目要点",
+      "hotel_name": "可选：单体项目的酒店名，用于事件去重",
+      "event_key": "可选：同一事件的稳定键",
       "source_name": "Hospitality Net",
       "source_url": "https://www.hospitalitynet.org/..."
     }
@@ -144,7 +154,10 @@
           "usd_rate": 34.42,
           "cny_to_local": 4.75,
           "change_7d_pct": -0.62,
-          "note": "泰铢近7日小幅走弱，利好中国赴泰旅游性价比"
+          "change_7d_from": "2026-11-19",
+          "change_7d_to": "2026-11-26",
+          "change_7d_source": "ECB（Frankfurter）",
+          "note": "泰铢近7日（11/19→11/26，ECB 同源）小幅走弱，利好中国赴泰旅游性价比"
         }
       ],
       "commodities": [
@@ -154,7 +167,11 @@
           "price": 73.4,
           "unit": "美元/桶",
           "change_pct": -1.1,
-          "note": "航油成本参考"
+          "asof": "2026-11-24",
+          "lag_days": 2,
+          "source": "FRED",
+          "is_realtime": false,
+          "note": "航油成本参考；截至 2026-11-24 的参考值（非实时报价，滞后 2 天）"
         }
       ]
     }
@@ -229,8 +246,11 @@
   - `market_data`（行业与业绩数据）
 - `story.heat_trend`: `"up" | "down" | "flat" | "new" | "unknown"`
 - `story.evidence_level`: `"strong" | "moderate" | "weak"`
+  - 证据等级只按可直达原文的来源计算。Google News 跳转链接（`news.google.com/rss/articles/…`）未解析出原文时不算可直达来源；一条报道的来源全是这类链接时，`evidence_level` 一律为 `weak`（写作阶段与校验闸门各做一次）。
+- `story.sources[]` 可选字段：`via`（经由的聚合器，目前只有 `"Google News"`）、`link_status`：`"direct"`（原文链接）| `"resolved"`（聚合链接已离线解出原文，`url` 即原文）| `"aggregator"`（只有聚合跳转链接）。`via` 存在时 `name` 是原始媒体名，不再写 “Google News”。
+- “未披露”是对外部事实的断言：只有原始素材明确写了 undisclosed / not disclosed / 未披露 等字样才可使用；素材没提到属于抽取不到，正文省略该项，结构化字段写 `null`，展示文案写“房量待核实”“模式待核实”“品牌待核实”“集团待核实”。
 - `signing.action`: `"signing" | "opening" | "conversion" | "jv" | "acquisition"`
-- `signing.deal_model`: `"new_build" | "conversion" | "franchise" | "management" | "jv" | "partnership" | "undisclosed"`
+- `signing.deal_model`: `"new_build" | "conversion" | "franchise" | "management" | "jv" | "partnership" | "undisclosed"`（`undisclosed` 的展示标签为“模式待核实”）
 - `signing.tier` / `brand.tier`: `"luxury" | "upper_upscale" | "upscale" | "midscale" | "economy" | "lifestyle" | "serviced_apt"`
 - `group_camp`: `"global" | "sea_local" | "china"`
 - `operating_factors.factors[].key`（固定 6 大经营因子）:
@@ -302,11 +322,29 @@
 }
 ```
 
+- `groups[].as_of` 必须是单一统计期：`global_properties` / `global_rooms` / `pipeline_rooms` 取同一期财报口径（如 “2026Q3（截至2026-09-30；…）”）。同一行混用季报期数（Q1–Q4）与“年报/年末”时，`hradar check` 给出警告。数字来自 `industry/catalog_seed.json`，由 `build_catalog()` 生成，不手改 `catalog.json`。
+
 ---
 
 ## 3. `web/data/signings.json`（累计东南亚签约与开业台账）
 
-跨日滚动累积（默认保留近 90 天去重记录），供「签约雷达」页筛选与统计。
+跨日滚动累积（默认保留近 90 天去重记录），供「签约雷达」页筛选与统计。`latest.json.signings_today` 遵循同样的收录与去重规则（写作阶段先过滤一次，发布合并台账时再清洗一次）。
+
+**收录范围**（`hradar/signings.py::ledger_rejection`，不满足即剔除）：
+
+- 只收东南亚 11 国：`BRN KHM IDN LAO MYS MMR PHL SGP THA TLS VNM`；国家缺失也剔除。
+- 只收离散事件：`action ∈ signing | opening | conversion | jv | acquisition`，且是具体项目。集团组合规模（“运营 85 家”“pipeline of …”）、开业计划、股权挂牌转让、多城市/全国汇总口径（城市含“/”“、”“及”“多城”“全国”“各地”“多国”等）、只有战略表述而无具体项目与房量的条目都不收。
+- 结构性兜底：`action=opening` 且 `properties_count > 3`，或 `rooms / properties_count < 15`，视为错抽，剔除（如 `sg-20261127-04` 把“雅高在泰运营 85 家/1,400 间”当成了开业）。
+
+**事件去重**（`same_event`，不确定时判为不同事件）：
+
+- 人工指定 `canonical_id` 时只看它；`id` 或 `event_key` 相同直接视为同一事件。
+- 否则要求：同国家；日期相差 ≤ 21 天；城市相容（一方缺失或互相包含）；事件类型同族（开业与翻牌在房量完全一致时视为同族）；房量相差 ≤ 3%；集团一致；品牌词有交集（集团母品牌词不计）。集团、品牌都缺失时用酒店名/摘要的中文双字与英文词重叠率 ≥ 0.5 判断。
+- 合并：`id` / `date` 取最早一条；其他字段取来源最可追溯的一条（官方新闻室 > 具体文章 > 媒体首页 > Google News 跳转/缺失），“未披露”等占位值不覆盖真实值。合并后的记录带 `report_dates`（各次报道日期）与 `merged_ids`（被并入的 id）。
+
+**人工更正**：`industry/signing_overrides.json` 的 `overrides[]` 按 `id` 或 `merged_ids` 命中，在清洗前与去重后各应用一次（可设 `canonical_id`、修正品牌/房量/城市/坐标等）。
+
+**维护命令**：`python -m hradar ledger --data ../web/data [--anchor YYYY-MM-DD] [--dry-run]` 对已有台账重新清洗；`python -m hradar check` 会报告台账里的范围外条目、重复事件与 `total` 不一致。
 
 ```json
 {
@@ -314,7 +352,7 @@
   "updated_at": "2026-11-26T00:05:00Z",
   "window_days": 90,
   "total": 24,
-  "items": [ /* 同 latest.json.signings_today 单条结构 */ ]
+  "items": [ /* 同 latest.json.signings_today 单条结构，另可带 canonical_id / report_dates / merged_ids */ ]
 }
 ```
 
@@ -412,6 +450,11 @@
 }
 ```
 
+`fx[]` 与 `commodities[]` 的口径字段（同样向后兼容）：
+
+- `fx[].change_7d_pct` 的两端必须同源、同一对日期：主币种用 ECB（Frankfurter）最新可得日与其前 7 天；VND 等 ECB 不覆盖的币种用 currency-api 同一对日期的日快照。`change_7d_from` / `change_7d_to` / `change_7d_source` 记录实际窗口与来源，`usd_rate` 即期值可以来自另一来源，但不参与 7 日涨跌计算。
+- `commodities[]` 中来自 FRED 等日频序列的 Brent、US10Y 是滞后参考值，带 `asof`（数据日期）、`lag_days`（相对生成日的滞后天数）、`source`、`is_realtime: false`，`note` 写明“截至 X 的参考值（非实时报价，滞后 N 天）”。前端在汇率备注里显示“口径 MM/DD→MM/DD”。
+
 ### 6.2 `web/data/watchlist.json`（开业与筹建项目月度滚动观察名单）
 
 跨月持久化的项目级状态机，记录东南亚重点筹建与开业项目。
@@ -456,6 +499,8 @@
 ```
 
 - `watchlist.items[].status` 枚举：`"opened"`（已开业）| `"confirmed"`（已确认）| `"planned"`（计划中）| `"delayed"`（推迟）| `"tbd"`（日期待核实）| `"watching"`（观察中）
+- 合并优先级：人工台账（种子与既有 watchlist）之间按 `last_verified` 取更新的一条为准，较新的人工更正可以把字段改成 `null`、把状态从 `confirmed` 降回 `planned`；`last_verified` 相同时沿用既有规则（优先级高者为准、状态取生命周期更靠后者）。签约台账派生的候选项不覆盖人工台账。
+- 校验（`validation/monthly_checks.py`）：状态仍为未开业但开业日期早于 `cutoff_date`、或进度说明写明已开业 → `watchlist_stale_status`；品牌与酒店名不符（如品牌 Marriott、名称“万怡”）→ `watchlist_brand_name_mismatch`；品牌与集团不符（如 NoMad 归雅高）→ `watchlist_brand_group_mismatch`。
 
 ### 6.3 `web/data/transactions.json`（酒店大宗投资与物业交易台账）
 
@@ -478,7 +523,7 @@
       "currency": "SGD",
       "deal_value_local": 468800000,
       "deal_value_display": "4.688 亿新元",
-      "deal_value_usd_m": 349.8,
+      "deal_value_usd_m": 349.9,
       "price_per_key_local": 986947,
       "price_per_key_display": "约 98.69 万新元/间",
       "price_per_key_usd_k": 736.5,
@@ -488,6 +533,10 @@
       "seller": null,
       "expected_close": "2027年第一季度",
       "conversion_lead": false,
+      "fx_usd_rate": 1.34,
+      "fx_rate_basis": "交易公告口径",
+      "fx_note": "美元换算按 1 美元≈1.34 新元（交易公告口径）",
+      "last_verified": "2026-11-30",
       "conversion_note": "新加坡门户核心资产定价锚，验证机构对高 ADR 城市的长期溢价认可",
       "summary": "CDLHT 将以每间客房约 98.69 万新元收购该 475 间房酒店，预计 2027Q1 完成交割。",
       "source_name": "城市发展酒店信托（新交所公告）",
@@ -496,6 +545,11 @@
   ]
 }
 ```
+
+- 换算规则：`fx_usd_rate` 为 1 美元兑本币（如 1.34 新元）。行内写了 `fx_usd_rate` 时固定用它，否则用生成时 `fx_snapshot` 的汇率并写回 `fx_usd_rate` / `fx_rate_basis`。`deal_value_usd_m = deal_value_local ÷ fx_usd_rate ÷ 10⁶`，`price_per_key_local = deal_value_local ÷ rooms`，`price_per_key_usd_k = price_per_key_local ÷ fx_usd_rate ÷ 10³`。`fx_note` 由程序生成，文案里出现的汇率必须与 `fx_usd_rate` 一致。
+- 其他可选字段：`rooms_note`（多物业房量拆分或口径说明）、`signed_date` / `closed_date`（签约与交割时间，`date` 为签约/公告月份）、`last_verified`。
+- 合并优先级：有 `id` 时只按 `id` 匹配；种子行 `last_verified` 更新时以种子为准（包括显式 `null`）。
+- 校验：`transaction_fx_consistency`（文案汇率≠实际汇率）、`transaction_price_per_key`（单房价≠金额/房量）、`transaction_usd_arithmetic`（美元金额或美元单房价与本币÷汇率不符）。
 
 ### 6.4 `web/data/monthly/YYYY-MM.json`（锦江东南亚月度投研报告）
 
@@ -647,7 +701,8 @@
     "long_term_watch_note": "越南/太阳集团：万豪拟冠牌 10 家酒店（约 4,500 间客房），雅高涉及约 5,300 间客房，属较长期观察项目，并非已确认开业供应。",
     "watchlist_items": [],
     "city_supply_summary": [
-      { "city": "吉隆坡", "country_iso": "MYS", "country_zh": "马来西亚", "projects": 4, "rooms": 1150, "dominant_tier": "奢华/高端" }
+      /* 只统计 watchlist_items 中 status≠opened 的未来供应，逐城项目数与房量须与观察名单一致（校验规则 city_supply_double_count） */
+      { "city": "吉隆坡", "country_iso": "MYS", "country_zh": "马来西亚", "projects": 3, "rooms": 781, "dominant_tier": "奢华" }
     ],
     "structural_trends": {
       "branded_residences_note": "泰国与越南持续领跑亚太品牌公寓供应（C9 Hotelworks 口径），高端度假村普遍采用酒店+住宅双轮回款。",
