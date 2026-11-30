@@ -16,8 +16,13 @@
    │     → validation/ (契约校验 + 确定性修辞净化 + 数字/实体溯源防幻觉闸门)
    │     → edition.py (latest.json / editions/YYYY-MM-DD.json / signings.json / catalog.json / index.json / feed.xml / llms.txt)
    │     → rsync 到 tencent /var/www/hotel-radar/data/
-   └── 前端（tencent 纯静态，零构建原生 ES Modules + 零 d3 Canvas 2D 点阵战略图 + 本地字体）
-         web/ (点阵战略版图与17集团切换 + 签约登机牌 + 深度动态/出海启示 + 经营晴雨与汇率 + 17集团天际线/PK + 48品牌空白矩阵 + 全屏沉浸研报 + 四套浅色主题：云瓷/粉笺/墨蓝/青瓷)
+   └── 前端（tencent 纯静态，零构建原生 ES Modules + 手写 SVG 图表 + 本地字体，零第三方库）
+         web/ 「旅界雷达」牛皮纸老报纸（京华老宋体 + Old Standard TT + Special Elite）：
+           #a1 第一版 要闻     头条、导读、今日数字、签约摘登、次条与简讯、本报评论；点标题展开剪报
+           #a2 第二版 签约·交易 每笔签约排成一张老机票（撕副券读全文）；月报在时加开业时刻表、交易券（翻面看折合）、城市在建榜
+           #a3 第三版 气象·汇市 经营晴雨表（六项经营要素）、市场温度计、外汇兑换水单；月报在时加央行利率、六国行情、成本与风险、九十日行事历
+           #a4 第四版 集团·品牌 三大阵营、全球客房榜（可排序）、集团档案卡、双雄擂台、阵营份额、品牌分布表
+           #m  增刊 月刊       月报封面、本期要点、GOP 压力测试、锦江三线（data/monthly/ 有当月或前两月的月报才出版）
 ```
 
 ## 目录分工
@@ -28,8 +33,8 @@
 | `docs/data-contract.md` | 流水线 ↔ 前端唯一数据契约（改字段先改这里） |
 | `pipeline/hradar/` | Python 流水线包：`config`/`industry`/`fetch`/`macro`/`catalog`/`llm`/`cluster`/`pipeline_stages/`/`validation/`/`edition` |
 | `pipeline/tests/` | pytest 测试集（含契约校验、防幻觉闸门、端到端 mock 与架构守卫） |
-| `web/` | 零构建纯静态前端（原生 ES Modules + Canvas 2D 点阵地图，零外部 CDN / 零 d3） |
-| `deploy/` | `publish.sh`、`run-remote.sh`、`hotel.caddy` |
+| `web/` | 零构建纯静态前端：`js/paper/main.js` 入口（报头、切版、事件分派），`data.js`（读 latest/catalog/index 与月报并归一），`front`/`deals`/`weather`/`groups`/`monthly.js` 各管一版，`clip.js` 剪报，`util.js` 公用；`css/paper.css` 版式、`paper-parts.css` 票证与仪表、`paper-fonts.css` 由脚本生成。旧版前端备份在 `web/prototypes-legacy-v1/`、`web/prototypes-legacy-v2/`（月度投研报告版，含 PDF 导出；均不发布） |
+| `deploy/` | `publish.sh`、`run-remote.sh`、`hotel.caddy`、`subset-fonts.py`（京华老宋体切子集） |
 
 ## 工程红线
 
@@ -46,7 +51,13 @@ cd pipeline && .venv/bin/pytest
 cd pipeline && .venv/bin/python -m hradar run --out ../web/data
 cd web && python3 -m http.server 8090
 bash deploy/publish.sh [all|web|seed-data|pipeline|caddy]
+# 只推月报（流水线不产月报，seed-data 会覆盖线上较新的 latest.json，别用它推月报）
+rsync -az web/data/monthly/ ubuntu@43.131.233.151:/var/www/hotel-radar/data/monthly/
+# 重切中文字体（UI 文案大改或底库加了生僻字时）；源字体取自 npm 包 @fontpkg/king-hwa-old-song@2.002.0，不进仓库
+~/.venvs/main/bin/python -I deploy/subset-fonts.py /path/京華老宋体v2.002.ttf [线上 latest.json 等额外文件]
 ```
+
+字体：京华老宋体作者声明可免费商用、可网页嵌入，但「不开源，勿修改字体文件或分发修改版」。按字切子集是否算修改没有明确说法，脚本保留了字体原有的版权与名称信息；若要严格合规，可向作者确认或改用思源宋体等 OFL 字体（换 `paper-fonts.css` 里的 KingHwa 两条即可）。
 
 ## 运维登记
 

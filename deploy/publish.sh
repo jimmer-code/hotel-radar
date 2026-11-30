@@ -30,9 +30,15 @@ fi
 
 if [[ $what == seed-data ]]; then
   # 仅首次上线或回填数据时使用：推送本地已校验的 data/ 与 feed.xml / llms.txt。
-  ssh "$WEB_HOST" 'mkdir -p /var/www/hotel-radar/data/editions'
+  ssh "$WEB_HOST" 'mkdir -p /var/www/hotel-radar/data/editions /var/www/hotel-radar/data/monthly'
   rsync -az web/data/editions/ "$WEB_HOST:/var/www/hotel-radar/data/editions/"
+  if [[ -d web/data/monthly ]]; then
+    rsync -az web/data/monthly/ "$WEB_HOST:/var/www/hotel-radar/data/monthly/"
+  fi
   rsync -az web/data/latest.json web/data/catalog.json web/data/signings.json web/data/index.json web/data/countries.json "$WEB_HOST:/var/www/hotel-radar/data/"
+  for extra in web/data/watchlist.json web/data/transactions.json; do
+    [[ -f "$extra" ]] && rsync -az "$extra" "$WEB_HOST:/var/www/hotel-radar/data/"
+  done
   rsync -az web/feed.xml web/llms.txt "$WEB_HOST:/var/www/hotel-radar/"
   echo "seed-data 已同步到 tencent:/var/www/hotel-radar/"
 fi
@@ -46,7 +52,7 @@ fi
 if [[ $what == pipeline || $what == all ]]; then
   ssh "$BOX" 'mkdir -p /data/home/hotel-radar/web/data/editions /data/home/hotel-radar/log'
   rsync -az --delete \
-    --exclude .venv/ --exclude .cache/ --exclude __pycache__/ --exclude hradar.egg-info/ \
+    --exclude .venv/ --exclude .cache/ --exclude .state/ --exclude .pytest_cache/ --exclude __pycache__/ --exclude hradar.egg-info/ \
     pipeline/ "$BOX:/data/home/hotel-radar/pipeline/"
   rsync -az --delete --exclude __pycache__/ industry/ "$BOX:/data/home/hotel-radar/industry/"
   rsync -az deploy/run-remote.sh "$BOX:/data/home/hotel-radar/run-remote.sh"

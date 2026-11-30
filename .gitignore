@@ -7,3 +7,4 @@ pipeline/.cache/
 .DS_Store
 *.egg-info/
 web/prototypes-*/
+.tmp/
