@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+import re
+
 from typing import Any, Iterable
 
 CATEGORY_VALUES = {"signing", "competitor", "operating", "outbound", "market_data"}
@@ -220,6 +222,10 @@ def validate_catalog_contract(catalog: dict) -> list[dict]:
     for idx, group in enumerate(_list_of_dicts(catalog.get("groups", []), "groups", errors)):
         _missing(group, CATALOG_GROUP_REQUIRED, f"groups[{idx}]", errors)
         _enum(group.get("camp"), GROUP_CAMP_VALUES, f"groups[{idx}].camp", errors)
+        as_of = str(group.get("as_of") or "")
+        if re.search(r"Q[1-4]", as_of) and re.search(r"年报|年末|20\d{2}年底", as_of):  # 同一行混用年报与季报期数
+            errors.append({"path": f"groups[{idx}].as_of", "severity": "warning",
+                           "message": f"{group.get('id')} 规模口径混用不同期数：{as_of}"})
     for idx, brand in enumerate(_list_of_dicts(catalog.get("brands", []), "brands", errors)):
         _missing(brand, CATALOG_BRAND_REQUIRED, f"brands[{idx}]", errors)
         _enum(brand.get("camp"), GROUP_CAMP_VALUES, f"brands[{idx}].camp", errors)

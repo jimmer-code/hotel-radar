@@ -50,8 +50,6 @@ def _load_editions(out_dir: Path, month: str) -> list[dict]:
         if isinstance(payload, dict):
             rows.append(payload)
     return sorted(rows, key=lambda row: str(row.get("edition") or ""))
-def _signing_key(row: dict) -> tuple[Any, ...]:
-    return (row.get("id") or "", row.get("group_id"), row.get("brand"), row.get("country_iso"), row.get("city"), row.get("date"))
 def _collect_signings(out_dir: Path, editions: list[dict]) -> list[dict]:
     rows = []
     ledger = _read_json(out_dir / "signings.json")
@@ -59,12 +57,9 @@ def _collect_signings(out_dir: Path, editions: list[dict]) -> list[dict]:
         rows.extend(_rows(ledger.get("items")))
     for edition in editions:
         rows.extend(_rows(edition.get("signings_today")))
-    merged: list[dict] = []
-    for row in rows:
-        key = _signing_key(row)
-        merged = [old for old in merged if _signing_key(old) != key]
-        merged.append(row)
-    return sorted(merged, key=lambda row: (str(row.get("date") or ""), str(row.get("id") or "")), reverse=True)
+    from .signings import clean_ledger, load_overrides
+    merged, _rejected = clean_ledger(rows, overrides=load_overrides())  # 与日报台账同一套收录范围、事件去重与人工更正
+    return merged
 def _month_signings(signings: list[dict], month: str) -> list[dict]:
     return [row for row in signings if str(row.get("date") or "").startswith(month)]
 def _cutoff_date(month: str, editions: list[dict]) -> str:
@@ -203,8 +198,10 @@ def _fill_missing(target: dict, defaults: dict) -> None:
         elif isinstance(target[key], dict) and isinstance(value, dict):
             _fill_missing(target[key], value)
 def _tx_key(row: dict) -> tuple[Any, ...]:
-    return (row.get("id") or "", row.get("date"), row.get("property_name"), row.get("city"), row.get("country_iso"))
+    # 有 id 只认 id：更正日期/名称时不会因业务键变化而生出重复交易
+    return ("id", row["id"]) if row.get("id") else ("biz", row.get("date"), row.get("property_name"), row.get("city"), row.get("country_iso"))
 def _merge_transactions(seed_items: list[dict], existing_items: list[dict]) -> list[dict]:
+    """既有台账默认覆盖种子；种子 last_verified 更晚（人工更正）时种子优先。"""
     merged: list[dict] = []
     for source_rows in (_rows(seed_items), _rows(existing_items)):
         for row in source_rows:
@@ -212,9 +209,11 @@ def _merge_transactions(seed_items: list[dict], existing_items: list[dict]) -> l
             for idx, old in enumerate(merged):
                 if _tx_key(old) != key:
                     continue
-                combined = copy.deepcopy(old)
-                for field, value in row.items():
-                    if value not in (None, "", [], {}) or field not in combined:
+                seed_newer = str(old.get("last_verified") or "") > str(row.get("last_verified") or "")
+                base, top = (row, old) if seed_newer else (old, row)
+                combined = copy.deepcopy(base)
+                for field, value in top.items():  # 更晚核实的种子更正可以显式置空字段
+                    if seed_newer or value not in (None, "", [], {}) or field not in combined:
                         combined[field] = copy.deepcopy(value)
                 merged[idx] = combined
                 break

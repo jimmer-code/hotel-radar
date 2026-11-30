@@ -6,6 +6,7 @@ import copy
 import re
 from typing import Any
 
+from .monthly_checks import run_monthly_checks
 from .normalizers import find_banlist, scrub_banlist
 
 REQUIRED_SECTIONS = (
@@ -132,6 +133,9 @@ def validate_monthly_report(report: dict, banlist: list[str] | None = None) -> t
                 f"观察名单状态 {row.get('status')!r} 非法；允许值：{sorted(WATCH_STATUSES)}",
                 scope="watchlist",
             ))
+
+    # 状态过期、品牌错配、已开业计入未来供应、交易换算算术
+    issues.extend(run_monthly_checks(cleaned))
 
     taxonomy = _taxonomy_for_banlist(banlist)
     scrubbed = _scrub_monthly_text(cleaned, taxonomy)

@@ -56,7 +56,13 @@ def _same_watch_item(left: dict, right: dict) -> bool:
     if _row_ids(left) & _row_ids(right):
         return True
     left_key, right_key = _business_key(left), _business_key(right)
-    return bool(left_key and right_key and left_key == right_key)
+    if left_key and right_key and left_key == right_key:
+        return True
+    # 名称写法不同（中文名 vs 英文原名）但同国同城、房量一致，视为同一项目
+    rooms = _num(left.get("rooms"))
+    return bool(rooms and rooms > 0 and rooms == _num(right.get("rooms"))
+                and _norm_text(left.get("city")) == _norm_text(right.get("city"))
+                and str(left.get("country_iso") or "").upper() == str(right.get("country_iso") or "").upper())
 
 
 def _valid_status(value: Any) -> str:
@@ -69,13 +75,19 @@ def _stronger_status(*values: Any) -> str:
     return max(statuses, key=lambda s: (WATCH_STATUS_RANK[s], s == "opened")) if statuses else "watching"
 
 
-def _merge_preferred(preferred: dict, fallback: dict) -> dict:
-    """preferred 字段优先，fallback 只补缺；状态按生命周期取更靠后的阶段。"""
+def _merge_preferred(preferred: dict, fallback: dict, status_override: bool = False) -> dict:
+    """preferred 字段优先，fallback 只补缺；状态按生命周期取更靠后的阶段。
+
+    status_override=True 表示 preferred 是更晚核实的人工更正：它写出的字段（包括显式置空）
+    与状态都直接以它为准（允许把误标的“已确认”改回“计划中”、清掉错误来源链接）。
+    """
     merged = copy.deepcopy(fallback)
     for key, value in preferred.items():
-        if key != "_source_ids" and (not _emptyish(value) or key not in merged):
+        if key != "_source_ids" and (status_override or not _emptyish(value) or key not in merged):
             merged[key] = copy.deepcopy(value)
-    if preferred.get("status") is not None or fallback.get("status") is not None:
+    if status_override and preferred.get("status") is not None:
+        merged["status"] = _valid_status(preferred.get("status"))
+    elif preferred.get("status") is not None or fallback.get("status") is not None:
         merged["status"] = _stronger_status(preferred.get("status"), fallback.get("status"))
     ids = _row_ids(preferred) | _row_ids(fallback)
     if ids:
@@ -101,6 +113,8 @@ def _candidate_from_signing(row: dict) -> dict | None:
     city = str(row.get("city") or "").strip()
     if iso not in SEA_ISOS or not _specific_city(city):
         return None
+    if str(row.get("group_id") or "").lower() == "jinjiang":
+        return None  # 锦江项目在 jinjiang_focus.sea_projects 单列，避免开业时刻表重复
     brand = str(row.get("brand") or "").strip()
     group_name = str(row.get("group_name") or "").strip()
     if not (brand or group_name):
@@ -158,8 +172,14 @@ def _finalize_watch_item(row: dict) -> dict:
     return item
 
 
+def _watch_rank(row: dict, priority: int) -> tuple:
+    """人工口径（种子 20 / 既有台账 30）按 last_verified 新者优先，同日再按来源优先级；签约候选（10）永远垫底。"""
+    curated = priority >= 20
+    return (curated, str(row.get("last_verified") or "") if curated else "", priority)
+
+
 def normalize_watchlist(items: list[dict], existing_items: list[dict] | None = None, signings: list[dict] | None = None) -> list[dict]:
-    """按 id 或 (hotel_name, city) 合并观察名单；existing 人工台账字段优先。"""
+    """按 id 或 (hotel_name, city) 合并观察名单；更晚核实的人工口径优先，同日既有台账优先。"""
     entries: list[tuple[dict, int]] = []
 
     def add(raw: dict, priority: int) -> None:
@@ -171,7 +191,12 @@ def normalize_watchlist(items: list[dict], existing_items: list[dict] | None = N
         for idx, (old, old_priority) in enumerate(entries):
             if not _same_watch_item(row, old):
                 continue
-            merged = _merge_preferred(row, old) if priority >= old_priority else _merge_preferred(old, row)
+            new_rank, old_rank = _watch_rank(row, priority), _watch_rank(old, old_priority)
+            newer_fix = new_rank[0] and old_rank[0] and new_rank[1] != old_rank[1]
+            if new_rank >= old_rank:
+                merged = _merge_preferred(row, old, status_override=newer_fix)
+            else:
+                merged = _merge_preferred(old, row, status_override=newer_fix)
             entries[idx] = (merged, max(priority, old_priority))
             return
         entries.append((row, priority))
@@ -187,12 +212,17 @@ def normalize_watchlist(items: list[dict], existing_items: list[dict] | None = N
     return [_finalize_watch_item(row) for row, _priority in entries]
 
 
+def counts_as_future_supply(row: dict) -> bool:
+    """已开业项目不再计入未来/在建供应。"""
+    return _valid_status(row.get("status")) != "opened" if row.get("status") is not None else True
+
+
 def compute_city_supply_summary(watchlist_items: list[dict]) -> list[dict]:
-    """按城市聚合项目数、客房数与主导档次，按客房数降序。"""
+    """按城市聚合未开业项目的项目数、客房数与主导档次，按客房数降序；已开业项目不计入。"""
     buckets: dict[tuple[str, str], dict] = {}
     for row in _rows(watchlist_items):
         city = str(row.get("city") or "").strip()
-        if not city:
+        if not city or not counts_as_future_supply(row):
             continue
         iso = str(row.get("country_iso") or "").strip().upper()
         bucket = buckets.setdefault((iso, city), {
@@ -237,22 +267,37 @@ def _price_display(value: int, currency: str) -> str:
     return f"约 {value:,} {name}/间"
 
 
+def _rate_text(rate: float) -> str:
+    return f"{rate:,.0f}" if rate >= 1000 else f"{rate:.4f}".rstrip("0").rstrip(".")
+
+
 def enrich_transactions(items: list[dict], fx_rates: dict[str, float] | None = None) -> list[dict]:
-    """重算单房价格与美元口径；fx_rates 主口径为「1 美元 = rate 本地货币」，小于 1 时按倒数兼容。"""
+    """重算单房价格与美元口径，金额、单房价、换算说明三者用同一个汇率。
+
+    行内已固定 ``fx_usd_rate``（1 美元 = rate 本地货币，交易披露时点）就用它；否则用
+    fx_rates 快照（主口径同上，小于 1 时按倒数兼容），并把实际用到的汇率写回行内。
+    """
     output: list[dict] = []
     for raw in _rows(items):
         row = copy.deepcopy(raw)
         rooms = _num(row.get("rooms"))
         deal_value = _num(row.get("deal_value_local"))
         currency = str(row.get("currency") or "").strip().upper()
+        pinned = _num(row.get("fx_usd_rate"))
+        rate = (pinned if pinned and pinned > 0 else None) or (_fx_rate(fx_rates, currency) if currency else None)
+        if rate and currency and currency != "USD" and deal_value and deal_value > 0:
+            if not pinned:
+                row["fx_usd_rate"] = round(rate, 4) if rate < 1000 else round(rate, 1)
+                row.setdefault("fx_rate_basis", "生成时汇率快照")
+            row["deal_value_usd_m"] = round(deal_value / rate / 1_000_000, 1)
+            row["fx_note"] = (f"美元换算按 1 美元≈{_rate_text(rate)} {CURRENCY_NAMES.get(currency, currency)}"
+                              f"（{row.get('fx_rate_basis') or '交易披露时点汇率'}）")
         if rooms and rooms > 0 and deal_value and deal_value > 0:
             price_local = int(round(deal_value / rooms))
             row["price_per_key_local"] = price_local
             if currency and not row.get("price_per_key_display"):
                 row["price_per_key_display"] = _price_display(price_local, currency)
-            rate = _fx_rate(fx_rates, currency) if currency else None
-            if rate:
-                row["deal_value_usd_m"] = round(deal_value / rate / 1_000_000, 1)
+            if rate and currency != "USD":
                 row["price_per_key_usd_k"] = round(price_local / rate / 1000, 1)
         output.append(row)
     return output
