@@ -11,6 +11,8 @@ from typing import Any, Mapping
 from .. import TaxonomyView, clean_text, iso_utc, parse_ts
 from ..destinations import city_coords, resolve_iata_code
 from ..llm import LLMError, text_hash
+from ..signings import is_placeholder, ledger_rejection, same_event
+from .evidence import clean_fact_list, evidence_level, evidence_text, strip_unsupported_undisclosed
 from .score import CATEGORIES, CATEGORY_LABELS, has_word
 
 TIER_LABELS = {"luxury": "奢华", "upper_upscale": "高端", "upscale": "中高端", "midscale": "中端",
@@ -18,7 +20,7 @@ TIER_LABELS = {"luxury": "奢华", "upper_upscale": "高端", "upscale": "中高
 TIERS = tuple(TIER_LABELS)
 ACTION_LABELS = {"signing": "新签约", "opening": "新开业", "conversion": "翻牌转换", "jv": "合资合作", "acquisition": "收购"}
 DEAL_MODEL_LABELS = {"new_build": "新建开发", "conversion": "翻牌改造", "franchise": "特许加盟",
-                     "management": "委托管理", "jv": "合资公司", "partnership": "多品牌战略合作", "undisclosed": "未披露"}
+                     "management": "委托管理", "jv": "合资公司", "partnership": "多品牌战略合作", "undisclosed": "模式待核实"}
 # 底库别名索引跳过 3 字符短码（lhg/rhg/ghg）且未收录部分旧称，这里按母集团兜底，避免阵营误判。
 GROUP_HINTS = {"louvre": "jinjiang", "carlson rezidor": "jinjiang", "radisson hospitality": "jinjiang",
                "park inn": "jinjiang", "park plaza": "jinjiang", "country inn": "jinjiang",
@@ -121,18 +123,6 @@ def _coords(row: Mapping, cluster: dict, view: TaxonomyView, taxonomy: Any, coun
     if clat is not None and clng is not None:
         return float(clat), float(clng)
     return 0.0, 0.0
-
-
-def _evidence_level(cluster: dict) -> str:
-    tiers = set((cluster.get("tier_counts") or {}).keys())
-    count = cluster["source_count"]
-    long_text = len(cluster.get("summary") or "") >= 500 or any(
-        len(item.get("summary") or "") >= 350 for item in cluster["items"])
-    if "T1" in tiers and (count >= 2 or long_text):
-        return "strong"
-    if "T1" in tiers or ("T2" in tiers and count >= 2) or count >= 4:
-        return "moderate"
-    return "weak"
 
 
 def _as_list(value: Any) -> list:
@@ -282,8 +272,9 @@ def _deep_analysis(row: Mapping, sources: list[dict]) -> dict | None:
 
 def _build_story(cluster: dict, row: Mapping, *, view: TaxonomyView, taxonomy: Any,
                  edition_date: str, now_iso: str) -> dict:
-    title = clean_text(row.get("title")) or cluster["title"]
-    summary = clean_text(row.get("summary")) or cluster.get("summary", "")[:500]
+    evidence = evidence_text(cluster)  # “未披露”只在原始素材明确写明时保留
+    title = strip_unsupported_undisclosed(clean_text(row.get("title")), evidence) or cluster["title"]
+    summary = strip_unsupported_undisclosed(clean_text(row.get("summary")), evidence) or cluster.get("summary", "")[:500]
     category = str(row.get("category") or cluster.get("category") or "competitor").lower()
     if category not in CATEGORIES:
         category = cluster.get("category") or "competitor"
@@ -308,15 +299,16 @@ def _build_story(cluster: dict, row: Mapping, *, view: TaxonomyView, taxonomy: A
         "importance": round(float(cluster.get("importance") or 0)),
         "heat": round(float(cluster.get("heat") or 0)), "heat_trend": cluster.get("heat_trend") or "unknown",
         "sea_relevance": round(float(cluster.get("sea_relevance") or 0)),
-        "is_deep": bool(cluster.get("is_deep")), "evidence_level": _evidence_level(cluster),
+        "is_deep": bool(cluster.get("is_deep")), "evidence_level": evidence_level(cluster),
         "country_iso": country_iso, "country_zh": view.country_zh(country_iso) or row.get("country_zh"),
         "city": city, "lat": lat, "lng": lng, "groups": groups, "group_names": group_names,
         "brands": _brand_names(row.get("brands"), cluster, view), "tier": tier,
         "published_at": cluster.get("published_at") or now_iso,
         "first_seen_date": cluster.get("first_seen_date") or edition_date, "day_span": int(cluster.get("day_span") or 1),
-        "key_facts": _key_facts(row, summary), "outbound_angle": clean_text(row.get("outbound_angle")) or None,
+        "key_facts": clean_fact_list(_key_facts(row, summary), evidence), "outbound_angle": clean_text(row.get("outbound_angle")) or None,
         "iata_code": resolve_iata_code(country_iso, city), "deep_analysis": _deep_analysis(row, cluster["sources"]),
-        "sources": [{key: src.get(key) for key in ("name", "tier", "title", "url", "published_at")} for src in cluster["sources"]],
+        "sources": [{key: src.get(key) for key in ("name", "tier", "title", "url", "published_at", "via", "link_status")
+                     if key in ("name", "tier", "title", "url", "published_at") or src.get(key)} for src in cluster["sources"]],
         "_camp": camp,
     }
 
@@ -340,7 +332,9 @@ def _build_signing(story: dict, cluster: dict, extra: Mapping, view: TaxonomyVie
     props = extra.get("properties_count") if isinstance(extra.get("properties_count"), (int, float)) else _properties(body)
     gid = (story["groups"] or [None])[0] or "unknown"
     entry = view.group(gid) or {}
-    brand = clean_text(extra.get("brand")) or " / ".join(story["brands"]) or "未披露"
+    brand = clean_text(extra.get("brand")) or " / ".join(story["brands"]) or "品牌待核实"
+    brand = "品牌待核实" if is_placeholder(brand) else brand
+    rooms_text = None if is_placeholder(extra.get("rooms_text")) else clean_text(extra.get("rooms_text"))
     action = _infer_action(body, extra.get("action"))
     deal_model = _infer_deal_model(body, extra.get("deal_model"))
     source = story["sources"][0] if story["sources"] else {}
@@ -356,12 +350,14 @@ def _build_signing(story: dict, cluster: dict, extra: Mapping, view: TaxonomyVie
         "lat": story["lat"], "lng": story["lng"], "origin_iso": story["origin_iso"],
         "origin_code": resolve_iata_code(story.get("origin_iso"), story.get("origin_city")) if story.get("origin_iso") else None,
         "origin_lat": story["origin_lat"], "origin_lng": story["origin_lng"],
-        "rooms": rooms, "rooms_text": f"约{rooms:,}间" if rooms else extra.get("rooms_text"),
+        "rooms": rooms, "rooms_text": f"约{rooms:,}间" if rooms else (rooms_text or None),
         "properties_count": int(props) if props else None,
         "expected_open": clean_text(extra.get("expected_open")) or _expected_open(body),
         "partner": clean_text(extra.get("partner")) or _partner(body),
-        "summary": clean_text(extra.get("summary")) or (story["key_facts"][0] if story["key_facts"] else story["title"]),
+        "summary": strip_unsupported_undisclosed(clean_text(extra.get("summary")), evidence_text(cluster))
+        or (story["key_facts"][0] if story["key_facts"] else story["title"]),
         "source_name": source.get("name"), "source_url": source.get("url"),
+        "hotel_name": clean_text(extra.get("hotel_name")) or None, "event_key": story.get("event_key"),
     }
 
 
@@ -412,16 +408,15 @@ def write_stories(scored: list[dict], *, llm: Any = None, taxonomy: Any = None,
         pairs.append((cluster, story))
 
     signings: list[dict] = []
-    seen: set = set()
     for cluster, story in pairs:
         if not _is_deal(story, cluster):
             continue
         extra = llm_signings.get(cluster["cluster_id"]) or {}
         record = _build_signing(story, cluster, extra, view, edition_date, len(signings) + 1)
-        key = (record["group_id"], record["country_iso"], record["city"], record["rooms"], record["story_id"])
-        if key in seen:
+        reason = ledger_rejection(record)  # 台账范围：东南亚 + 单一离散事件，见 data-contract §3
+        if reason or any(same_event(record, old) for old in signings):
+            _log(f"  [write] 签约不入台账 {story['id']}：{reason or '与当日已收录记录为同一事件'}")
             continue
-        seen.add(key)
         signings.append(record)
     for story in stories:
         story.pop("_camp", None)

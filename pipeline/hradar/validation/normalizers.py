@@ -180,18 +180,37 @@ def clamp_story_scores(edition: dict) -> None:
                 story[field] = _clamp_number(story[field])
 
 
+ROOMS_PENDING = "房量待核实"  # 抽取不到 ≠ 公开未披露，不能写成“未披露”
+
+
 def normalize_room_fields(edition: dict) -> None:
-    """缺失房量统一落成 rooms=null、rooms_text=未披露。"""
+    """缺失房量统一落成 rooms=null、rooms_text=房量待核实。"""
     for signing in edition.get("signings_today") or []:
         if not isinstance(signing, dict):
             continue
         rooms = signing.get("rooms")
         if rooms in (None, ""):
             signing["rooms"] = None
-            if not signing.get("rooms_text"):
-                signing["rooms_text"] = "未披露"
+            if not signing.get("rooms_text") or signing.get("rooms_text") == "未披露":
+                signing["rooms_text"] = ROOMS_PENDING
         elif not signing.get("rooms_text"):
             signing["rooms_text"] = f"{rooms}间"
+
+
+def cap_aggregator_evidence(edition: dict) -> None:
+    """来源全是未解析的 Google News 跳转链接时，证据等级不得高于 weak。"""
+    for story in edition.get("stories") or []:
+        if not isinstance(story, dict):
+            continue
+        sources = [s for s in story.get("sources") or [] if isinstance(s, dict)]
+        if sources and all(_aggregator_only(s) for s in sources) and story.get("evidence_level") != "weak":
+            story["evidence_level"] = "weak"
+
+
+def _aggregator_only(source: dict) -> bool:
+    if source.get("link_status") == "resolved":
+        return False
+    return "news.google.com" in str(source.get("url") or "").lower()
 
 
 def sort_story_sources(edition: dict) -> None:
@@ -323,6 +342,7 @@ def normalize_edition(edition: dict, taxonomy: dict | None = None) -> dict:
     deduplicate_stories(edition)
     clamp_story_scores(edition)
     normalize_room_fields(edition)
+    cap_aggregator_evidence(edition)
     sort_story_sources(edition)
     drop_invalid_insight_anchors(edition)
     recompute_summary_metrics(edition, taxonomy)

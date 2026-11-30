@@ -19,6 +19,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 
 from . import industry
+from .gnews import link_fields
 
 USER_AGENT = "Mozilla/5.0 (compatible; HotelRadarBot/0.1; +https://hotel.acity.me)"
 ACCEPT = "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5"
@@ -231,10 +232,13 @@ def parse_feed(data: bytes, source: dict) -> list[dict]:
         title = _text_of(_first_child(entry, ("title",)))
         if not title:
             continue
-        publisher = _text_of(_first_child(entry, ("source", "author")))
+        source_el = _first_child(entry, ("source", "author"))
+        publisher = _text_of(source_el)
         if publisher and title.endswith(" - " + publisher):
             title = title[: -(len(publisher) + 3)].strip()
-        url = _entry_link(entry)
+        # Google News 跳转链接：能离线解出原文就用原文 URL，否则保留跳转链接并标记 aggregator
+        links = link_fields(_entry_link(entry), publisher, source_el.get("url") if source_el is not None else None)
+        url = links.get("resolved_url") or _entry_link(entry)
         canon = canonical_url(url)
         items.append(
             {
@@ -256,6 +260,7 @@ def parse_feed(data: bytes, source: dict) -> list[dict]:
                 ),
                 "fetched_at": now_iso,
                 "is_roundup": is_roundup(title, patterns),
+                **links,
             }
         )
     return items

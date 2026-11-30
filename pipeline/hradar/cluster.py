@@ -18,6 +18,8 @@ from . import (
     tokenize, unpack_matches,
 )
 from . import config
+from .geo_hints import title_destination
+from .gnews import is_google_news
 
 MERGE_THRESHOLD = 0.50
 MEMORY_DAYS = 14
@@ -83,13 +85,16 @@ def normalize_item(raw: Any) -> dict:
         name = source.get("name") or "未知来源"
     tier = str(item.get("tier") or item.get("source_tier") or source.get("tier") or "T3").upper()
     published = item.get("published_at") or item.get("published") or item.get("date") or ""
+    url = str(item.get("url") or item.get("link") or "").strip()
     return {
         "source_id": str(item.get("source_id") or item.get("source_key") or source.get("id") or slugify(name)),
         "source_name": clean_text(name),
         "tier": tier if tier in TIER_WEIGHT else "T3",
         "title": clean_text(item.get("title") or item.get("headline")),
         "summary": clean_text(item.get("summary") or item.get("excerpt") or item.get("description") or item.get("content")),
-        "url": str(item.get("url") or item.get("link") or "").strip(),
+        "url": url,
+        "link_status": item.get("link_status") or ("aggregator" if is_google_news(url) else "direct"),
+        "publisher": clean_text(item.get("publisher")) if item.get("via") else None, "via": item.get("via"),
         "published_at": str(published),
         "published_ts": parse_ts(published),
         "is_roundup": bool(item.get("is_roundup") or item.get("roundup") or item.get("is_aggregate")),
@@ -111,7 +116,15 @@ def _item_entities(title: str, summary: str, view: TaxonomyView) -> dict:
         pass
     # 标题地理优先：避免正文提到"新加坡亚太总部"劫持越南/泰国签约标题
     country_iso, city, lat, lng = view.find_city(title)
-    if not country_iso:
+    source_markets, destination = title_destination(title, view)
+    if source_markets:  # 标题里的客源国不是事件地：只认剩下唯一的目的地国，否则留空
+        if country_iso != destination:
+            country_iso, city, lat, lng = destination, None, None, None
+        if not country_iso:
+            body = view.find_city(summary)
+            if body[0] and body[0] not in source_markets:
+                country_iso, city, lat, lng = body
+    elif not country_iso:
         title_country = view.find_country(title)
         body_iso, body_city, body_lat, body_lng = view.find_city(summary)
         if title_country:
@@ -133,9 +146,11 @@ def _source_entry(item: dict, primary_names: list[str]) -> dict:
     official = item["is_official"] or any(
         alias and alias.lower() in item["source_name"].lower() for alias in primary_names if alias
     )
+    via = item.get("via") if item.get("link_status") != "direct" else None
     return {
-        "name": item["source_name"], "tier": item["tier"], "title": item["title"], "url": item["url"],
-        "published_at": item["published_at"] or None, "summary": item["summary"], "official": official,
+        "name": item.get("publisher") or item["source_name"], "tier": item["tier"], "title": item["title"],
+        "url": item["url"], "published_at": item["published_at"] or None, "summary": item["summary"],
+        "official": official, "via": via, "link_status": item.get("link_status"),
     }
 
 

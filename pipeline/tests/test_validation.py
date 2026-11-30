@@ -83,7 +83,7 @@ def test_missing_rooms_are_normalized_to_undisclosed(seed_edition: dict) -> None
     signing.pop("rooms_text")
     cleaned, _ = validate_and_repair(seed_edition)
     assert cleaned["signings_today"][0]["rooms"] is None
-    assert cleaned["signings_today"][0]["rooms_text"] == "未披露"
+    assert cleaned["signings_today"][0]["rooms_text"] == "房量待核实"  # 抽取不到不等于公开未披露
 
 
 def test_story_sources_sorted_by_authority_tier(seed_edition: dict) -> None:
