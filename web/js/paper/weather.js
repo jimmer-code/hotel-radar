@@ -91,6 +91,7 @@ function memo() {
   const fx = fxList();
   if (!fx.length) return '';
   const asof = [...new Set(fx.map((f) => f.asof).filter(Boolean))].join(' / ');
+  const wins = [...new Set(fx.map((f) => f.win).filter(Boolean))];
   return `<div class="row">
     <section class="c7">
       ${sec('外汇兑换水单', '输入人民币金额，六国货币同步折算')}
@@ -100,7 +101,7 @@ function memo() {
           <span class="amt">¥<input id="amt" inputmode="decimal" autocomplete="off" value="${UI.amt}"></span>
           <span class="pre">${[1, 100, 10000].map((v) => `<button data-amt="${v}" aria-pressed="${UI.amt === v}">¥${v === 10000 ? '1万' : v}</button>`).join('')}</span></div>
         <table class="mt"><thead><tr><th>币种</th><th class="r">兑入金额</th><th class="r">七日</th><th>近期走势</th></tr></thead><tbody>${memoRows()}</tbody></table>
-        <p class="memo-note">按 ${esc(asof)} 汇率折算。七日为本币对美元涨跌，正数表示本币走强。点任一行，右边换成该币走势。</p>
+        <p class="memo-note">按 ${esc(asof)} 汇率折算。七日为本币对美元涨跌，正数表示本币走强${wins.length ? `，口径 ${esc(wins.join('；'))}` : ''}。点任一行，右边换成该币走势。</p>
         <div class="memo-stamp grit">旅界雷达<br>仅供参考<br>不作结算</div>
       </div>
     </section>

@@ -65,12 +65,15 @@ function normMonthly(m) {
 }
 
 // 汇率：今日数据（destinations）优先，月报快照补币名、美元汇率与历史走势
-function mergeFx(monthFx) {
+function mergeFx(monthFx, macroFx) {
   const fx = { ...monthFx };
+  // 七日涨跌的实际起止日与数据源（流水线写在 macro.fx 里；旧版次没有就不显示）
+  const win = Object.fromEntries((macroFx || []).filter((f) => f.change_7d_from && f.change_7d_to)
+    .map((f) => [f.code, `${f.change_7d_from.slice(5)}→${f.change_7d_to.slice(5)} ${f.change_7d_source || ''}`.trim()]));
   D.destinations.forEach((d) => {
     const code = d.fx_code;
     if (!code || code === 'CNY' || d.fx_cny_to_local == null) return;
-    fx[code] = { name: FXN[code] || code, series: [], ...fx[code], code, cny_to_local: d.fx_cny_to_local, change_7d_pct: d.fx_7d_pct, asof: D.edition };
+    fx[code] = { name: FXN[code] || code, series: [], ...fx[code], code, cny_to_local: d.fx_cny_to_local, change_7d_pct: d.fx_7d_pct, asof: D.edition, win: win[code] || null };
   });
   D.fx = fx;
 }
@@ -81,7 +84,7 @@ export async function loadPaper() {
   const monthly = await findMonthly(index, latest.edition);
   const { fx, M } = monthly ? normMonthly(monthly) : { fx: {}, M: null };
   D.M = M;
-  mergeFx(fx);
+  mergeFx(fx, latest.operating_factors?.macro?.fx);
   D.tiers = [...(catalog.tiers || [])].sort((a, b) => a.order - b.order);
   D.groups = catalog.groups || [];
   D.brands = catalog.brands || [];

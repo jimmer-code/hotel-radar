@@ -2,7 +2,12 @@
 
 口径（全部在本模块算好，LLM 不参与任何数字推导）：
 - usd_rate：1 美元兑当地货币，Frankfurter（ECB 参考价）优先，缺币种用 open.er-api 补。
-- change_7d_pct：当地货币对美元的 7 日升贬幅，正=走强、负=走弱。
+- change_7d_pct：当地货币对美元的 7 日升贬幅，正=走强、负=走弱。两端必须取自同一数据源：
+  ECB 覆盖的币种用 Frankfurter 的「最新参考日」与「参考日前 7 天」两档；ECB 不覆盖的
+  （越南盾）用 currency-api 同一对日期的两档；不跨源拼接。实际起止日期与数据源写入
+  change_7d_from / change_7d_to / change_7d_source，并写进 note。
+- 布伦特与美债 10Y 用 FRED 日频数据，天然滞后 1–5 个交易日；asof / lag_days 写明截至日，
+  note 明确是“截至某日的滞后参考值”，不是实时报价。
 - cny_to_local：1 元人民币兑当地货币 = usd_rate_local / usd_rate_cny。
 
 网络不可用时只降级字段，不抛异常；上一份成功结果会落盘到 .cache 供兜底。
@@ -16,7 +21,7 @@ import logging
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import asean_stats, config, industry
 
@@ -74,23 +79,45 @@ def _round_rate(value: float) -> float:
     return round(value, 2) if abs(value) >= 100 else round(value, 4)
 
 
-def _fetch_rates(now: datetime) -> tuple[dict[str, float], dict[str, float]]:
-    """返回 (今日 USD→local 汇率, 7 天前 USD→local 汇率)。"""
+def _date_or(value: object, fallback: date) -> date:
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return fallback
+
+
+def _fetch_rates(now: datetime) -> tuple[dict[str, float], dict[str, float], dict[str, dict]]:
+    """返回 (今日 USD→local 即期, 7 日前 USD→local, 每币种 7 日口径)。
+
+    口径字典 ``{code: {"source", "from", "to", "end"}}`` 里的 end 是同源窗口终点汇率，
+    7 日涨跌只用同源两端计算，避免即期用 A 源、7 日前用 B 源导致方向失真。
+    """
     symbols = ",".join(FX_CODES)
     today: dict[str, float] = {}
     week_ago: dict[str, float] = {}
+    basis: dict[str, dict] = {}
+    anchor = now.date()
     try:
         payload = _http_json(f"{FRANKFURTER_LATEST}?base=USD&symbols={symbols}")
         today.update({str(k).upper(): float(v) for k, v in (payload.get("rates") or {}).items()})
+        anchor = _date_or(payload.get("date"), anchor)
     except Exception as exc:  # noqa: BLE001
         log.warning("frankfurter 最新汇率不可得：%s", exc)
+    ecb_today = dict(today)
 
-    past = (now.date() - timedelta(days=7)).isoformat()
-    try:
-        payload = _http_json(f"{FRANKFURTER_DATE.format(date=past)}?base=USD&symbols={symbols}")
-        week_ago.update({str(k).upper(): float(v) for k, v in (payload.get("rates") or {}).items()})
-    except Exception as exc:  # noqa: BLE001
-        log.warning("frankfurter 历史汇率不可得：%s", exc)
+    past = anchor - timedelta(days=7)
+    if ecb_today:
+        try:
+            payload = _http_json(f"{FRANKFURTER_DATE.format(date=past.isoformat())}?base=USD&symbols={symbols}")
+            prev_day = _date_or(payload.get("date"), past)
+            for code, value in (payload.get("rates") or {}).items():
+                code = str(code).upper()
+                if code in ecb_today and float(value) > 0:
+                    week_ago[code] = float(value)
+                    basis[code] = {"source": "ECB 参考价", "from": prev_day.isoformat(),
+                                   "to": anchor.isoformat(), "end": ecb_today[code]}
+        except Exception as exc:  # noqa: BLE001
+            log.warning("frankfurter 历史汇率不可得：%s", exc)
 
     missing = [code for code in FX_CODES if code not in today]
     if missing:
@@ -103,31 +130,39 @@ def _fetch_rates(now: datetime) -> tuple[dict[str, float], dict[str, float]]:
         except Exception as exc:  # noqa: BLE001
             log.warning("open.er-api 兜底不可得：%s", exc)
 
-    # Frankfurter 不覆盖越南盾等币种，7 日前汇率用免费日更接口补
-    missing_prev = [code for code in FX_CODES if code in today and code not in week_ago]
-    if missing_prev:
+    # 没有同源 ECB 窗口的币种（越南盾等）：两端都取 currency-api 同一对日期
+    need = [code for code in FX_CODES if code in today and code not in basis]
+    if need:
         try:
-            payload = _http_json(CURRENCY_API_DATE.format(date=past))
-            rates = payload.get("usd") or {}
-            for code in missing_prev:
-                value = rates.get(code.lower())
-                if isinstance(value, (int, float)) and value > 0:
-                    week_ago[code] = float(value)
+            end_rates = _http_json(CURRENCY_API_DATE.format(date=anchor.isoformat())).get("usd") or {}
+            start_rates = _http_json(CURRENCY_API_DATE.format(date=past.isoformat())).get("usd") or {}
+            for code in need:
+                end_v, start_v = end_rates.get(code.lower()), start_rates.get(code.lower())
+                if all(isinstance(v, (int, float)) and v > 0 for v in (end_v, start_v)):
+                    week_ago[code] = float(start_v)
+                    basis[code] = {"source": "currency-api 日快照", "from": past.isoformat(),
+                                   "to": anchor.isoformat(), "end": float(end_v)}
         except Exception as exc:  # noqa: BLE001
-            log.warning("7 日前汇率兜底不可得：%s", exc)
-    return today, week_ago
+            log.warning("7 日窗口同源汇率不可得：%s", exc)
+    return today, week_ago, basis
 
 
-def _fx_note(name: str, code: str, change: float | None) -> str:
+def _md(day: str | None) -> str:
+    text = str(day or "")
+    return f"{int(text[5:7])}/{int(text[8:10])}" if len(text) >= 10 else text
+
+
+def _fx_note(name: str, code: str, change: float | None, window: dict | None = None) -> str:
     if code == "CNY":
         return "人民币计价基准货币"
     if change is None:
-        return f"{name}近7日汇率变动数据暂缺"
+        return f"{name}近7日汇率变动数据暂缺（无同源窗口）"
+    span = f"{_md(window.get('from'))}→{_md(window.get('to'))}，{window.get('source')}" if window else "近7日"
     if abs(change) < 0.3:
-        return f"{name}近7日对美元基本持平"
+        return f"{name}对美元基本持平（{span}）"
     if change < 0:
-        return f"{name}近7日对美元走弱{abs(change):.2f}%，中国客源换汇成本小幅下降"
-    return f"{name}近7日对美元走强{change:.2f}%，中国客源换汇成本上升"
+        return f"{name}对美元走弱{abs(change):.2f}%（{span}），中国客源换汇成本小幅下降"
+    return f"{name}对美元走强{change:.2f}%（{span}），中国客源换汇成本上升"
 
 
 def _currency_meta(taxonomy: dict) -> dict[str, dict]:
@@ -140,7 +175,7 @@ def _currency_meta(taxonomy: dict) -> dict[str, dict]:
 
 
 def _build_fx(
-    today: dict[str, float], week_ago: dict[str, float], taxonomy: dict
+    today: dict[str, float], week_ago: dict[str, float], taxonomy: dict, basis: dict[str, dict] | None = None
 ) -> list[dict]:
     meta = _currency_meta(taxonomy)
     pivot = today.get("CNY")
@@ -151,7 +186,9 @@ def _build_fx(
             continue
         country = meta.get(code, {})
         previous = week_ago.get(code)
-        change = round((previous / rate - 1.0) * 100.0, 2) if previous else None
+        window = (basis or {}).get(code) if basis is not None else None
+        end = (window or {}).get("end") or (rate if basis is None else None)
+        change = round((previous / end - 1.0) * 100.0, 2) if previous and end else None
         name = FX_NAMES.get(code) or str(country.get("name_zh") or code)
         rows.append(
             {
@@ -162,7 +199,10 @@ def _build_fx(
                 "usd_rate": _round_rate(rate),
                 "cny_to_local": _round_rate(rate / pivot) if pivot else None,
                 "change_7d_pct": change,
-                "note": _fx_note(name, code, change),
+                "change_7d_from": (window or {}).get("from") if change is not None else None,
+                "change_7d_to": (window or {}).get("to") if change is not None else None,
+                "change_7d_source": (window or {}).get("source") if change is not None else None,
+                "note": _fx_note(name, code, change, window if change is not None else None),
             }
         )
     return rows
@@ -241,6 +281,17 @@ def _us10y_quote(now: datetime) -> tuple[dict | None, str]:
     return None, ""
 
 
+def _lag_fields(stamp: str, now: datetime, source_label: str) -> dict:
+    lag = (now.date() - _date_or(stamp, now.date())).days
+    return {"asof": stamp, "lag_days": max(0, lag), "source": source_label, "is_realtime": False}
+
+
+def _lag_text(stamp: str, now: datetime, source_label: str) -> str:
+    lag = max(0, (now.date() - _date_or(stamp, now.date())).days)
+    suffix = f"，滞后 {lag} 天" if lag >= 1 else ""
+    return f"{source_label}截至 {stamp} 的参考值（非实时报价{suffix}）"
+
+
 def _build_commodities(now: datetime) -> list[dict]:
     quote: dict | None = None
     source_label = ""
@@ -272,7 +323,7 @@ def _build_commodities(now: datetime) -> list[dict]:
     else:
         change = quote.get("change_pct")
         stamp = quote.get("asof") or now.strftime("%Y-%m-%d")
-        change_text = f"，日变动{change:+.2f}%" if isinstance(change, (int, float)) else ""
+        change_text = f"，较前一交易日{change:+.2f}%" if isinstance(change, (int, float)) else ""
         items.append(
             {
                 "code": "BRENT",
@@ -280,7 +331,8 @@ def _build_commodities(now: datetime) -> list[dict]:
                 "price": quote.get("price"),
                 "unit": "美元/桶",
                 "change_pct": change,
-                "note": f"{source_label} {stamp} 报 {quote.get('price')} 美元/桶{change_text}，航油与机票成本参考",
+                **_lag_fields(stamp, now, source_label),
+                "note": f"{_lag_text(stamp, now, source_label)}：{quote.get('price')} 美元/桶{change_text}，航油与机票成本参考",
             }
         )
 
@@ -296,7 +348,8 @@ def _build_commodities(now: datetime) -> list[dict]:
                 "price": us10y.get("price"),
                 "unit": "%",
                 "change_pct": chg,
-                "note": f"{y_label} {stamp} 报 {us10y.get('price')}%{chg_txt}，美元酒店开发融资与资产 Cap Rate 锚",
+                **_lag_fields(stamp, now, y_label),
+                "note": f"{_lag_text(stamp, now, y_label)}：{us10y.get('price')}%{chg_txt}，美元酒店开发融资与资产 Cap Rate 锚",
             }
         )
     return items
@@ -353,6 +406,7 @@ def fetch_macro(now: datetime | None = None) -> dict:
     taxonomy = industry.load_taxonomy()
     today: dict[str, float] = {}
     week_ago: dict[str, float] = {}
+    basis: dict[str, dict] | None = {}
     commodities: list[dict] = []
     official_stats: dict = {}
     try:
@@ -360,13 +414,15 @@ def fetch_macro(now: datetime | None = None) -> dict:
             fx_future = pool.submit(_fetch_rates, moment)
             oil_future = pool.submit(_build_commodities, moment)
             stats_future = pool.submit(asean_stats.fetch_asean_official_stats, moment)
-            today, week_ago = fx_future.result()
+            rates = fx_future.result()
+            today, week_ago = rates[0], rates[1]
+            basis = rates[2] if len(rates) > 2 else None  # 兼容只返回两档的旧桩
             commodities = oil_future.result()
             official_stats = stats_future.result()
     except Exception as exc:  # noqa: BLE001 - 兜底，绝不让宏观层拖垮整轮
         log.warning("宏观数据抓取异常：%s", exc)
 
-    fx = _build_fx(today, week_ago, taxonomy) if today else []
+    fx = _build_fx(today, week_ago, taxonomy, basis) if today else []
     payload = {
         "asof": asof,
         "fx_base": "CNY",
