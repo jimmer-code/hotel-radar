@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-11-30",
   "notes": "行业实体底库。groups 用于把新闻正确归到集团（防止把丽思卡尔顿错记成希尔顿这类误归属）；cities/countries 只给确定性坐标，不让 LLM 临场编坐标；factors 固定 6 大经营因子；roundup_patterns 用于隔离周报/盘点类汇总稿，避免污染事件聚类。",
   "groups": [
     {
@@ -223,13 +223,39 @@
       "camp": "china",
       "hq_iso": "CHN",
       "aliases": [
-        "jinjiang", "jin jiang", "jinjiang international", "锦江", "锦江国际", "锦江酒店", "锦江集团",
-        "jinjiang inn", "锦江之星", "7 days inn", "7天酒店", "7天连锁", "lavande", "lavande hotels", "麗枫", "丽枫",
-        "metropolo", "锦江都城", "vienna hotel", "维也纳酒店", "golden tulip", "郁金香"
+        "jinjiang", "jin jiang", "jinjiang international", "jinjiang hotels", "锦江", "锦江国际", "锦江酒店", "锦江集团", "锦江酒店（中国区）",
+        "jinjiang inn", "锦江之星", "7 days inn", "7天酒店", "7天优品", "7 days premium", "7天连锁", "lavande", "lavande hotels", "麗枫", "丽枫",
+        "metropolo", "metropolo hotels", "锦江都城", "ginco", "ginco hotels", "renjoy", "renjoy hotels",
+        "louvre hotels", "louvre hotels group", "lhg", "卢浮酒店集团", "卢浮", "kyriad", "kyriad hotels", "凯里亚德",
+        "campanile", "康铂", "golden tulip", "郁金香", "tulip hotels", "tulip inn", "premier tulip",
+        "radisson hotel group", "rhg", "丽笙酒店集团", "丽笙", "radisson", "radisson blu", "radisson collection",
+        "park inn by radisson", "丽亭", "radisson rewards", "radisson individuals",
+        "vienna hotel", "维也纳酒店"
       ],
       "brands": [
-        {"id": "metropolo-lavande", "name": "Metropolo / Lavande", "name_zh": "锦江都城 / 麗枫", "tier": "midscale", "aliases": ["metropolo", "锦江都城", "lavande", "麗枫", "丽枫"]},
-        {"id": "7days", "name": "7 Days / Jinjiang Inn", "name_zh": "7天 / 锦江之星", "tier": "economy", "aliases": ["7 days inn", "7天酒店", "jinjiang inn", "锦江之星"]}
+        {"id": "metropolo-lavande", "name": "Metropolo / Lavande", "name_zh": "锦江都城 / 麗枫", "tier": "midscale", "aliases": ["metropolo", "metropolo hotels", "锦江都城", "lavande", "lavande hotels", "麗枫", "丽枫"]},
+        {"id": "7days", "name": "7 Days Premium / Jinjiang Inn", "name_zh": "7天优品 / 锦江之星", "tier": "economy", "aliases": ["7 days inn", "7 days premium", "7天酒店", "7天优品", "jinjiang inn", "锦江之星"]},
+        {"id": "ginco", "name": "Ginco Hotels", "name_zh": "Ginco", "tier": "midscale", "aliases": ["ginco", "ginco hotels"]},
+        {"id": "renjoy", "name": "Renjoy Hotels & Resorts", "name_zh": "Renjoy", "tier": "upscale", "aliases": ["renjoy", "renjoy hotels", "renjoy resorts"]},
+        {"id": "louvre-core", "name": "Louvre Hotels Group (Kyriad / Campanile / Golden Tulip / Tulip)", "name_zh": "卢浮酒店集团（凯里亚德 / 康铂 / 郁金香 / Tulip）", "tier": "midscale", "aliases": ["louvre hotels", "louvre hotels group", "卢浮酒店集团", "kyriad", "凯里亚德", "campanile", "康铂", "golden tulip", "郁金香", "tulip hotels", "tulip inn"]},
+        {"id": "radisson-core", "name": "Radisson Hotel Group (Radisson / Radisson Blu / Radisson Collection / Park Inn)", "name_zh": "丽笙酒店集团（丽笙 / 丽笙蓝标 / 丽笙精选 / 丽亭）", "tier": "upper_upscale", "aliases": ["radisson hotel group", "丽笙酒店集团", "radisson", "radisson blu", "radisson collection", "park inn by radisson", "丽亭", "radisson rewards"]}
+      ]
+    },
+    {
+      "id": "greentree",
+      "name_zh": "格林酒店集团",
+      "name_en": "GreenTree Hospitality Group",
+      "camp": "china",
+      "hq_iso": "CHN",
+      "aliases": [
+        "greentree", "greentree hospitality", "greentree hospitality group", "greentree inn",
+        "格林", "格林酒店", "格林酒店集团", "格林豪泰", "格林东方", "格林联盟", "格美", "格盟", "ghg"
+      ],
+      "brands": [
+        {"id": "greentree-inn", "name": "GreenTree Inn", "name_zh": "格林豪泰", "tier": "economy", "aliases": ["greentree inn", "格林豪泰"]},
+        {"id": "greentree-eastern", "name": "GreenTree Eastern", "name_zh": "格林东方", "tier": "upscale", "aliases": ["greentree eastern", "格林东方"]},
+        {"id": "gem-hotel", "name": "Gem Hotel", "name_zh": "格美", "tier": "midscale", "aliases": ["gem hotel", "格美"]},
+        {"id": "greentree-alliance", "name": "GreenTree Alliance", "name_zh": "格林联盟", "tier": "economy", "aliases": ["greentree alliance", "格林联盟"]}
       ]
     },
     {
@@ -313,6 +339,7 @@
   "cities": [
     {"name": "Bangkok", "name_zh": "曼谷", "iso": "THA", "lat": 13.7563, "lng": 100.5018, "aliases": ["bangkok", "曼谷", "bkk", "krung thep"]},
     {"name": "Phuket", "name_zh": "普吉", "iso": "THA", "lat": 7.8804, "lng": 98.3923, "aliases": ["phuket", "普吉", "普吉岛"]},
+    {"name": "Hat Yai", "name_zh": "合艾", "iso": "THA", "lat": 7.0084, "lng": 100.4767, "aliases": ["hat yai", "hadyai", "合艾", "宋卡", "songkhla"]},
     {"name": "Chiang Mai", "name_zh": "清迈", "iso": "THA", "lat": 18.7883, "lng": 98.9853, "aliases": ["chiang mai", "清迈"]},
     {"name": "Pattaya", "name_zh": "芭提雅", "iso": "THA", "lat": 12.9236, "lng": 100.8825, "aliases": ["pattaya", "芭提雅", "芭堤雅"]},
     {"name": "Koh Samui", "name_zh": "苏梅岛", "iso": "THA", "lat": 9.5120, "lng": 100.0136, "aliases": ["koh samui", "samui", "苏梅岛", "苏梅"]},
@@ -322,6 +349,10 @@
     {"name": "Yogyakarta", "name_zh": "日惹", "iso": "IDN", "lat": -7.7956, "lng": 110.3695, "aliases": ["yogyakarta", "jogja", "日惹"]},
     {"name": "Surabaya", "name_zh": "泗水", "iso": "IDN", "lat": -7.2575, "lng": 112.7521, "aliases": ["surabaya", "泗水"]},
     {"name": "Batam", "name_zh": "巴淡岛", "iso": "IDN", "lat": 1.1301, "lng": 104.0529, "aliases": ["batam", "巴淡", "巴淡岛"]},
+    {"name": "Bintan", "name_zh": "民丹岛", "iso": "IDN", "lat": 1.0456, "lng": 104.4940, "aliases": ["bintan", "bintan island", "民丹岛", "民丹", "lagoi", "拉古洼"]},
+    {"name": "Medan", "name_zh": "棉兰", "iso": "IDN", "lat": 3.5952, "lng": 98.6722, "aliases": ["medan", "棉兰"]},
+    {"name": "Semarang", "name_zh": "三宝垄", "iso": "IDN", "lat": -6.9667, "lng": 110.4167, "aliases": ["semarang", "三宝垄", "三寶壟"]},
+    {"name": "Cikarang", "name_zh": "芝卡朗", "iso": "IDN", "lat": -6.2615, "lng": 107.1520, "aliases": ["cikarang", "芝卡朗", "芝卡龍"]},
     {"name": "Phu Quoc", "name_zh": "富国岛", "iso": "VNM", "lat": 10.2899, "lng": 103.9840, "aliases": ["phu quoc", "富国岛", "富国"]},
     {"name": "Ho Chi Minh City", "name_zh": "胡志明市", "iso": "VNM", "lat": 10.8231, "lng": 106.6297, "aliases": ["ho chi minh", "ho chi minh city", "hcmc", "saigon", "西贡", "胡志明市", "胡志明"]},
     {"name": "Hanoi", "name_zh": "河内", "iso": "VNM", "lat": 21.0278, "lng": 105.8342, "aliases": ["hanoi", "河内"]},
@@ -333,6 +364,11 @@
     {"name": "Genting", "name_zh": "云顶", "iso": "MYS", "lat": 3.4236, "lng": 101.7935, "aliases": ["genting", "云顶", "云顶高原"]},
     {"name": "Langkawi", "name_zh": "兰卡威", "iso": "MYS", "lat": 6.3500, "lng": 99.8000, "aliases": ["langkawi", "兰卡威"]},
     {"name": "Johor Bahru", "name_zh": "新山", "iso": "MYS", "lat": 1.4927, "lng": 103.7414, "aliases": ["johor bahru", "johor", "新山"]},
+    {"name": "Desaru", "name_zh": "迪沙鲁", "iso": "MYS", "lat": 1.5383, "lng": 104.2642, "aliases": ["desaru", "desaru coast", "迪沙鲁", "迪沙魯"]},
+    {"name": "Subang", "name_zh": "梳邦", "iso": "MYS", "lat": 3.0567, "lng": 101.5851, "aliases": ["subang", "subang jaya", "梳邦", "梳邦再也", "苏邦"]},
+    {"name": "Malacca", "name_zh": "马六甲", "iso": "MYS", "lat": 2.1896, "lng": 102.2501, "aliases": ["malacca", "melaka", "马六甲"]},
+    {"name": "Pangkor", "name_zh": "邦咯岛", "iso": "MYS", "lat": 4.2267, "lng": 100.5736, "aliases": ["pangkor", "pulau pangkor", "邦咯", "邦咯岛"]},
+    {"name": "Kuching", "name_zh": "古晋", "iso": "MYS", "lat": 1.5533, "lng": 110.3592, "aliases": ["kuching", "古晋", "砂拉越", "sarawak"]},
     {"name": "Kota Kinabalu", "name_zh": "亚庇", "iso": "MYS", "lat": 5.9804, "lng": 116.0735, "aliases": ["kota kinabalu", "亚庇", "沙巴", "sabah"]},
     {"name": "Manila", "name_zh": "马尼拉", "iso": "PHL", "lat": 14.5995, "lng": 120.9842, "aliases": ["manila", "马尼拉", "metro manila"]},
     {"name": "Cebu", "name_zh": "宿务", "iso": "PHL", "lat": 10.3157, "lng": 123.8854, "aliases": ["cebu", "宿务", "宿霧"]},

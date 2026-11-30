@@ -156,6 +156,38 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_monthly(args: argparse.Namespace) -> int:
+    from .catalog import build_catalog
+    from .monthly import build_monthly_report, publish_monthly_report
+
+    started = time.perf_counter()
+    out_dir = Path(args.out)
+    _log(f"旅界雷达月度投研 {args.month} 开始")
+    report, issues = build_monthly_report(
+        args.month, out_dir, no_llm=bool(args.no_llm), offline=bool(args.offline_fallback)
+    )
+    errors = _print_issues(issues) if issues else 0
+    if issues:
+        _log("  月报校验存在上述问题")
+    else:
+        _log("  月报校验通过，无问题")
+    if errors:
+        _log(f"✗ 月报校验未通过：{errors} 个错误，未发布")
+        return 1
+    try:
+        catalog = build_catalog()
+    except Exception as exc:  # noqa: BLE001 - catalog 慢变量失败不应阻断月报
+        _log(f"  ⚠ catalog 生成失败，本次不更新 catalog.json：{exc}")
+        catalog = None
+    result = publish_monthly_report(out_dir, report, catalog=catalog)
+    _log(
+        "完成："
+        f"month={result['month']} watchlist={result['watchlist_total']} "
+        f"transactions={result['transactions_total']} 总耗时 {time.perf_counter() - started:.1f}s"
+    )
+    return 0
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     from .industry import load_taxonomy
     from .validation.gate import validate_and_repair, validate_catalog
@@ -169,6 +201,42 @@ def cmd_check(args: argparse.Namespace) -> int:
     taxonomy = load_taxonomy()
     _, issues = validate_and_repair(latest, raw_evidence_pool=None, taxonomy=taxonomy)
     issues = list(issues or []) + list(validate_catalog(catalog) or [])
+
+    from .validation.monthly_rules import REQUIRED_SECTIONS, validate_monthly_report
+
+    monthly_dir = data_dir / "monthly"
+    if monthly_dir.is_dir():
+        for path in sorted(monthly_dir.glob("*.json")):
+            payload = _load_json(path)
+            if not payload:
+                issues.append({"rule": "monthly_json", "severity": "error", "path": str(path), "message": "月报文件缺失或不是 JSON 对象"})
+                continue
+            _cleaned, monthly_issues = validate_monthly_report(payload)
+            for issue in monthly_issues:
+                row = dict(issue)
+                row["path"] = f"monthly/{path.name}:{row.get('path', '$')}"
+                issues.append(row)
+
+    ledger_files = [data_dir / "watchlist.json", data_dir / "transactions.json"]
+    existing_ledgers = [path for path in ledger_files if path.exists()]
+    if existing_ledgers:
+        watchlist_payload = _load_json(data_dir / "watchlist.json")
+        transactions_payload = _load_json(data_dir / "transactions.json")
+        probe = {"month": "2000-01", **{section: {} for section in REQUIRED_SECTIONS}}
+        probe["demand_performance"] = {"methodology_disclaimer": "ledger check"}
+        probe["investment_property"] = {
+            "disclaimer": "ledger check",
+            "transactions": transactions_payload.get("items") if isinstance(transactions_payload, dict) else [],
+        }
+        probe["supply_pipeline"] = {
+            "watchlist_items": watchlist_payload.get("items") if isinstance(watchlist_payload, dict) else []
+        }
+        _cleaned, ledger_issues = validate_monthly_report(probe)
+        for issue in ledger_issues:
+            row = dict(issue)
+            row["path"] = f"watchlist/transactions:{row.get('path', '$')}"
+            issues.append(row)
+
     errors = _print_issues(issues)
     if errors:
         _log(f"✗ 校验未通过：{errors} 个错误")
@@ -190,7 +258,15 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--state-dir", default=None, help="14 天事件记忆目录，默认 state/")
     run.set_defaults(func=cmd_run)
 
-    check = sub.add_parser("check", help="校验已有 latest.json 与 catalog.json")
+    monthly = sub.add_parser("monthly", help="构建并发布锦江东南亚月度投研报告")
+    monthly.add_argument("--month", required=True, help="月份，格式 YYYY-MM，例如 2026-11")
+    monthly.add_argument("--out", default=str(config.REPO_DIR / "web" / "data"), help="输出目录")
+    monthly.add_argument("--no-llm", action="store_true", help="完全不用 LLM，走确定性规则")
+    monthly.add_argument("--offline-fallback", action="store_true",
+                         help="不访问宏观/官方统计网络源，使用种子与既有台账兜底")
+    monthly.set_defaults(func=cmd_monthly)
+
+    check = sub.add_parser("check", help="校验已有 latest.json、catalog.json 与月度投研数据")
     check.add_argument("--data", default=str(config.REPO_DIR / "web" / "data"), help="数据目录")
     check.set_defaults(func=cmd_check)
     return parser

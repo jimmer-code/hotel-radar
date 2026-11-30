@@ -276,12 +276,14 @@ def _update_index(old_index: dict, edition: dict, anchor: date) -> dict:
         if day is None or day >= cutoff:
             fresh.append(row)
     fresh.sort(key=lambda r: str(r.get("edition") or ""), reverse=True)
-    return {
-        "schema_version": 1,
+    index = dict(old_index)
+    index.update({
+        "schema_version": 2,
         "latest": str(edition.get("edition") or (fresh[0].get("edition") if fresh else "")),
         "editions": fresh,
         "weekly": old_index.get("weekly") if isinstance(old_index.get("weekly"), list) else [],
-    }
+    })
+    return index
 
 
 def _prune_editions(editions_dir: Path, anchor: date) -> None:

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-26",
-  "notes": "只收录免费、无需注册的公开 RSS/Atom 源。T1 为旅业垂直媒体与集团官方新闻室（一手事实）；T2 为 Google News 定向主题聚合（覆盖面广、需二次溯源，权重低于 T1）。新增源必须补 owner_entity 与 focus，便于源健康时钟与可信度加权。",
+  "updated_at": "2026-11-30",
+  "notes": "只收录免费、无需注册的公开 RSS/Atom 源。T1 为旅业垂直媒体与集团官方新闻室（一手事实）；T2 为 Google News 定向主题聚合（覆盖面广、需二次溯源，权重低于 T1）。新增源必须补 owner_entity 与 focus，便于源健康时钟与可信度加权。2026-11-30 新增东南亚 6 国官方统计、酒店投资与 REITs、央行利率、用工税费、活动与锦江三线定向流。",
   "sources": [
     {
       "id": "hospitalitynet",
@@ -105,6 +105,30 @@
       "enabled": true
     },
     {
+      "id": "mingtiandi",
+      "name": "Mingtiandi",
+      "kind": "rss",
+      "url": "https://www.mingtiandi.com/feed/",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "Mingtiandi (亚太房地产与酒店投资媒体)",
+      "focus": "asia_hotel_investment",
+      "enabled": true,
+      "note": "2026-11-30 本机复核：RSS 返回 200 application/rss+xml，条目以亚太不动产与酒店交易为主。"
+    },
+    {
+      "id": "c9hotelworks",
+      "name": "C9 Hotelworks",
+      "kind": "rss",
+      "url": "https://c9hotelworks.com/feed/",
+      "tier": "T1",
+      "lang": "en",
+      "owner_entity": "C9 Hotelworks (泰国/亚太酒店咨询与市场研究)",
+      "focus": "sea_hotel_market_research",
+      "enabled": true,
+      "note": "2026-11-30 本机复核：RSS 返回 200 application/rss+xml；市场研究稿多为口径说明，引用时需标注统计期与样本。"
+    },
+    {
       "id": "gn-sea-signings-en",
       "name": "Google News · 东南亚酒店签约与开业（英文）",
       "kind": "google_news",
@@ -168,6 +192,259 @@
       "lang": "zh",
       "owner_entity": "Google News (聚合，原始媒体见条目 publisher)",
       "focus": "china_operating_factors",
+      "enabled": true
+    },
+    {
+      "id": "gn-my-tourism-stats",
+      "name": "Google News · 马来西亚旅游统计与酒店入住率",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22Tourism%20Malaysia%22%20OR%20DOSM%29%20%28tourist%20arrivals%20OR%20hotel%20occupancy%20OR%20RevPAR%29%20when%3A30d&hl=en-MY&gl=MY&ceid=MY:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 Tourism Malaysia / DOSM)",
+      "focus": "mys_tourism_stats_occupancy",
+      "enabled": true
+    },
+    {
+      "id": "gn-th-tourism-stats",
+      "name": "Google News · 泰国旅游统计与酒店入住率",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Thailand%20OR%20MOTS%20OR%20%22Ministry%20of%20Tourism%20and%20Sports%22%29%20%28foreign%20tourists%20OR%20tourist%20arrivals%20OR%20hotel%20occupancy%29%20when%3A30d&hl=en-TH&gl=TH&ceid=TH:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 泰国旅游与体育部 MOTS)",
+      "focus": "tha_tourism_stats_occupancy",
+      "enabled": true
+    },
+    {
+      "id": "gn-vn-tourism-stats",
+      "name": "Google News · 越南旅游统计与入境游客",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Vietnam%20OR%20VNAT%20OR%20%22Vietnam%20National%20Authority%20of%20Tourism%22%29%20%28international%20arrivals%20OR%20tourist%20arrivals%29%20when%3A30d&hl=en-VN&gl=VN&ceid=VN:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 越南国家旅游局 VNAT)",
+      "focus": "vnm_tourism_stats_arrivals",
+      "enabled": true
+    },
+    {
+      "id": "gn-id-tourism-stats",
+      "name": "Google News · 印尼旅游统计与星级酒店入住率",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28BPS%20OR%20%22Badan%20Pusat%20Statistik%22%29%20%28foreign%20tourist%20arrivals%20OR%20hotel%20occupancy%20OR%20%22tingkat%20hunian%22%29%20when%3A30d&hl=en-ID&gl=ID&ceid=ID:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 印尼中央统计局 BPS)",
+      "focus": "idn_tourism_stats_occupancy",
+      "enabled": true
+    },
+    {
+      "id": "gn-sg-tourism-stats",
+      "name": "Google News · 新加坡入境与 CoStar 酒店业绩",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Singapore%20OR%20%22Singapore%20Tourism%20Board%22%20OR%20STB%20OR%20CoStar%29%20%28international%20arrivals%20OR%20hotel%20occupancy%20OR%20RevPAR%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 新加坡旅游局 STB / CoStar)",
+      "focus": "sgp_arrivals_costar_metrics",
+      "enabled": true
+    },
+    {
+      "id": "gn-ph-tourism-stats",
+      "name": "Google News · 菲律宾旅游统计与入境游客",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Philippines%20OR%20%22Department%20of%20Tourism%22%20OR%20DOT%29%20%28foreign%20arrivals%20OR%20tourist%20arrivals%29%20when%3A30d&hl=en-PH&gl=PH&ceid=PH:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 菲律宾旅游部 DOT)",
+      "focus": "phl_tourism_stats_arrivals",
+      "enabled": true
+    },
+    {
+      "id": "gn-sea-hotel-investment-reits",
+      "name": "Google News · 东南亚酒店 REITs 与信托收购",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28CDLHT%20OR%20%22CDL%20Hospitality%20Trusts%22%20OR%20%22CapitaLand%20Ascott%20Trust%22%20OR%20%22SC%20Capital%22%29%20%28hotel%20OR%20REIT%29%20%28acquisition%20OR%20divestment%20OR%20sale%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始披露见 SGX 公告与媒体)",
+      "focus": "sea_hotel_reits_transactions",
+      "enabled": true
+    },
+    {
+      "id": "gn-sea-hotel-investment-advisors",
+      "name": "Google News · JLL/CBRE/HVS/C9 东南亚酒店投资研判",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28JLL%20OR%20CBRE%20OR%20HVS%20OR%20%22C9%20Hotelworks%22%29%20%28%22Southeast%20Asia%22%20OR%20ASEAN%29%20%28hotel%20investment%20OR%20hotel%20transaction%20OR%20hotel%20market%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 JLL / CBRE / HVS / C9 Hotelworks)",
+      "focus": "sea_hotel_investment_research",
+      "enabled": true
+    },
+    {
+      "id": "gn-sea-hotel-deals-edge",
+      "name": "Google News · 东南亚酒店交易与资管动态（The Edge / Mingtiandi）",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Mingtiandi%20OR%20%22The%20Edge%20Singapore%22%20OR%20%22Business%20Times%22%29%20%28hotel%20OR%20hospitality%29%20%28sale%20OR%20acquisition%20OR%20REIT%20OR%20%22management%20contract%22%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始媒体 The Edge Singapore / Mingtiandi / BT)",
+      "focus": "sea_hotel_deals_asset_management",
+      "enabled": true
+    },
+    {
+      "id": "gn-id-central-bank",
+      "name": "Google News · 印尼央行利率决议",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Bank%20Indonesia%20OR%20%22BI-Rate%22%20OR%20%22Bank%20Sentral%22%29%20%28rate%20decision%20OR%20interest%20rate%20OR%20%22suku%20bunga%22%29%20when%3A30d&hl=en-ID&gl=ID&ceid=ID:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 Bank Indonesia)",
+      "focus": "idn_policy_rate",
+      "enabled": true
+    },
+    {
+      "id": "gn-ph-central-bank",
+      "name": "Google News · 菲律宾央行利率决议",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22Bangko%20Sentral%20ng%20Pilipinas%22%20OR%20BSP%29%20%28policy%20rate%20OR%20interest%20rate%20OR%20%22reverse%20repurchase%22%29%20when%3A30d&hl=en-PH&gl=PH&ceid=PH:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 Bangko Sentral ng Pilipinas)",
+      "focus": "phl_policy_rate",
+      "enabled": true
+    },
+    {
+      "id": "gn-my-central-bank",
+      "name": "Google News · 马来西亚央行利率决议",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22Bank%20Negara%20Malaysia%22%20OR%20BNM%29%20%28%22overnight%20policy%20rate%22%20OR%20interest%20rate%29%20when%3A30d&hl=en-MY&gl=MY&ceid=MY:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 Bank Negara Malaysia)",
+      "focus": "mys_policy_rate",
+      "enabled": true
+    },
+    {
+      "id": "gn-th-central-bank",
+      "name": "Google News · 泰国央行利率决议",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22Bank%20of%20Thailand%22%20OR%20BOT%29%20%28policy%20rate%20OR%20interest%20rate%29%20when%3A30d&hl=en-TH&gl=TH&ceid=TH:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 Bank of Thailand)",
+      "focus": "tha_policy_rate",
+      "enabled": true
+    },
+    {
+      "id": "gn-sea-labor-tourism-tax",
+      "name": "Google News · 东南亚最低工资、旅游税与入境费",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Indonesia%20OR%20Malaysia%20OR%20Thailand%20OR%20Vietnam%20OR%20Philippines%29%20%28%22minimum%20wage%22%20OR%20%22tourism%20tax%22%20OR%20%22tourist%20fee%22%20OR%20%22tourist%20tax%22%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归各国劳工部/财政部/旅游局)",
+      "focus": "sea_labor_tourism_tax_policy",
+      "enabled": true
+    },
+    {
+      "id": "gn-th-flood-risk",
+      "name": "Google News · 泰南洪水与季风灾害",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Thailand%20OR%20%22Hat%20Yai%22%20OR%20Songkhla%20OR%20%22southern%20Thailand%22%29%20%28flood%20OR%20flooding%20OR%20monsoon%29%20when%3A14d&hl=en-TH&gl=TH&ceid=TH:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；预警口径归 泰国气象厅 / 防灾减灾厅)",
+      "focus": "tha_flood_monsoon_risk",
+      "enabled": true
+    },
+    {
+      "id": "gn-asean-summit",
+      "name": "Google News · 东盟峰会与区域经贸议程",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22ASEAN%20Summit%22%20OR%20%2249th%20ASEAN%20Summit%22%20OR%20%22ASEAN%20leaders%22%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 ASEAN 秘书处与主办国)",
+      "focus": "asean_summit_diplomacy",
+      "enabled": true
+    },
+    {
+      "id": "gn-id-events-concerts",
+      "name": "Google News · 雅加达大型演艺与活动",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Jakarta%20OR%20Indonesia%20OR%20%22GBK%22%29%20%28concert%20OR%20%22Guns%20N%20Roses%22%20OR%20BTS%20OR%20%22music%20event%22%29%20when%3A30d&hl=en-ID&gl=ID&ceid=ID:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 印尼旅游部与主办方)",
+      "focus": "idn_events_concerts",
+      "enabled": true
+    },
+    {
+      "id": "gn-my-visit-malaysia",
+      "name": "Google News · 马来西亚旅游年推广",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22Visit%20Malaysia%22%20OR%20%22Visit%20Malaysia%20Year%22%20OR%20%22Malaysia%20Year%20of%20Tourism%22%29%20when%3A30d&hl=en-MY&gl=MY&ceid=MY:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 Tourism Malaysia)",
+      "focus": "mys_visit_malaysia_campaign",
+      "enabled": true
+    },
+    {
+      "id": "gn-sg-f1",
+      "name": "Google News · 新加坡 F1 大奖赛",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22Singapore%20Grand%20Prix%22%20OR%20%22F1%20Singapore%22%20OR%20%22Formula%201%20Singapore%22%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 Singapore GP / STB)",
+      "focus": "sgp_f1_demand_event",
+      "enabled": true
+    },
+    {
+      "id": "gn-jinjiang-sea",
+      "name": "Google News · 锦江/卢浮/丽笙东南亚动态（英文）",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22Jin%20Jiang%22%20OR%20%22Jinjiang%20Hotels%22%20OR%20%22Louvre%20Hotels%22%20OR%20%22Radisson%20Hotel%20Group%22%29%20%28%22Southeast%20Asia%22%20OR%20Thailand%20OR%20Malaysia%20OR%20Vietnam%20OR%20Indonesia%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 锦江酒店 / 卢浮 / 丽笙官方稿)",
+      "focus": "jinjiang_sea_footprint",
+      "enabled": true
+    },
+    {
+      "id": "gn-greentree",
+      "name": "Google News · 格林酒店集团与格林豪泰",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%22GreenTree%20Hospitality%22%20OR%20%22GreenTree%20Inn%22%20OR%20%22%E6%A0%BC%E6%9E%97%E8%B1%AA%E6%B3%B0%22%20OR%20%22GreenTree%22%29%20%28hotel%20OR%20opening%20OR%20franchise%20OR%20signing%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归 GreenTree Hospitality Group)",
+      "focus": "greentree_expansion",
+      "enabled": true
+    },
+    {
+      "id": "gn-jj-lhg-rhg-brands",
+      "name": "Google News · 锦江三线品牌（Kyriad/Campanile/Park Inn/Radisson Blu/Metropolo/Renjoy/Ginco）",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28Kyriad%20OR%20Campanile%20OR%20%22Park%20Inn%22%20OR%20%22Radisson%20Blu%22%20OR%20Metropolo%20OR%20Renjoy%20OR%20Ginco%29%20%28hotel%20opening%20OR%20hotel%20signing%20OR%20hotel%20debut%29%20when%3A30d&hl=en-SG&gl=SG&ceid=SG:en",
+      "tier": "T2",
+      "lang": "en",
+      "owner_entity": "Google News (聚合；原始口径归各品牌官方新闻稿)",
+      "focus": "jinjiang_brand_network",
+      "enabled": true
+    },
+    {
+      "id": "gn-jinjiang-zh",
+      "name": "Google News · 锦江三线中文动态",
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28%E9%94%A6%E6%B1%9F%20OR%20%E9%94%A6%E6%B1%9F%E9%85%92%E5%BA%97%20OR%20%E9%8C%A6%E6%B1%9F%20OR%20%E9%BA%97%E6%9E%AB%20OR%20%E9%94%A6%E6%B1%9F%E9%83%BD%E5%9F%8E%20OR%207%E5%A4%A9%E4%BC%98%E5%93%81%20OR%20%E5%8D%A2%E6%B5%AE%E9%85%92%E5%BA%97%E9%9B%86%E5%9B%A2%20OR%20%E4%B8%BD%E7%AC%99%E9%85%92%E5%BA%97%29%20%28%E4%B8%9C%E5%8D%97%E4%BA%9A%20OR%20%E5%87%BA%E6%B5%B7%20OR%20%E7%AD%BE%E7%BA%A6%20OR%20%E5%BC%80%E4%B8%9A%29%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "tier": "T2",
+      "lang": "zh",
+      "owner_entity": "Google News (聚合；原始媒体见条目 publisher)",
+      "focus": "jinjiang_chinese_coverage",
       "enabled": true
     }
   ]

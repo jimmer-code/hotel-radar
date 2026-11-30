@@ -320,12 +320,13 @@
 
 ---
 
-## 4. `web/data/index.json`（历史日报 + 周报索引）
+## 4. `web/data/index.json`（历史日报 + 周报 + 月度研报索引）
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "latest": "2026-11-26",
+  "latest_monthly": "2026-11",
   "editions": [
     {
       "edition": "2026-11-26",
@@ -342,6 +343,17 @@
       "headline": "本周东南亚酒店市场回顾",
       "path": "data/weekly/2026-W48.json"
     }
+  ],
+  "monthly": [
+    {
+      "month": "2026-11",
+      "title": "东南亚市场洞察 · 2026年11月",
+      "subtitle": "锦江酒店东南亚月度投研简报",
+      "cutoff_date": "2026-11-26",
+      "focus_trends": ["利率、汇率与年末需求", "新增高端酒店供应"],
+      "markets": ["MYS", "IDN", "VNM", "THA", "SGP", "PHL"],
+      "path": "data/monthly/2026-11.json"
+    }
   ]
 }
 ```
@@ -351,3 +363,389 @@
 ## 5. 标准订阅与 AI 友好输出（借鉴 AIHOT）
 - `web/feed.xml`：标准 RSS 2.0，输出最新 20 条中文精选动态
 - `web/llms.txt`：纯文本 Markdown 索引，列出今日摘要、重点签约、经营要素与出海启示，便于 AI Agent 直接读取
+
+---
+
+## 6. 锦江定制版月度投研数据层（Monthly Research & Ledgers）
+
+面向 **锦江酒店（Jin Jiang Hotels）东南亚管理层、BD 开发与收益运营团队** 的月度深度研究契约。所有确定性统计（政策利率、汇率 90 日序列、年度目标进度、Price/Key 单房估值、城市新增房量）均由 Python 侧计算并附来源溯源。
+
+### 6.1 `operating_factors.macro` 扩展字段（向后兼容）
+
+在原有 `asof` / `fx_base` / `fx` / `commodities` 基础上，新增以下可选字段：
+
+```json
+{
+  "policy_rates": [
+    {
+      "iso": "IDN",
+      "country_zh": "印度尼西亚",
+      "central_bank": "印尼央行（BI）",
+      "rate_name": "BI-Rate",
+      "rate_pct": 6.00,
+      "prev_rate_pct": 5.75,
+      "change_bps": 25,
+      "decision_date": "2026-11-18",
+      "next_meeting_date": "2026-12-16",
+      "stance": "tightening",
+      "source": "BIS / Bank Indonesia",
+      "note": "加息 25 bps 稳汇率，推高本地项目融资成本"
+    }
+  ],
+  "fx_history": {
+    "base": "USD",
+    "window_days": 90,
+    "series": {
+      "IDR": [{ "date": "2026-09-01", "usd_rate": 16210.0, "cny_to_local": 2270.0 }]
+    }
+  },
+  "gdp_growth": [
+    {
+      "iso": "THA",
+      "country_zh": "泰国",
+      "actual_2025_pct": 2.44,
+      "forecast_2026_pct": 2.4,
+      "forecast_2027_pct": 2.1,
+      "source": "World Bank / 泰国央行"
+    }
+  ]
+}
+```
+
+### 6.2 `web/data/watchlist.json`（开业与筹建项目月度滚动观察名单）
+
+跨月持久化的项目级状态机，记录东南亚重点筹建与开业项目。
+
+```json
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-26T00:05:00Z",
+  "cutoff_date": "2026-11-26",
+  "note": "已公布开业日期均为预估；本月无新消息项目沿用上月口径并标注日期未重新确认。",
+  "total": 15,
+  "items": [
+    {
+      "id": "wl-kl-waldorf-astoria",
+      "hotel_name": "吉隆坡华尔道夫酒店",
+      "group_id": "hilton",
+      "group_name": "希尔顿集团",
+      "group_camp": "global",
+      "brand": "Waldorf Astoria",
+      "tier": "luxury",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": "吉隆坡",
+      "rooms": 268,
+      "rooms_unit": "间套房",
+      "floors": 23,
+      "owner": null,
+      "expected_open": "2026-10-30",
+      "expected_open_label": "2026年10月30日",
+      "status": "opened",
+      "status_label": "已开业",
+      "is_branded_residence": false,
+      "is_conversion": false,
+      "highlight_month": "2026-11",
+      "progress_note": "2026年10月30日已开业",
+      "source_name": "Hilton",
+      "source_url": "https://stories.hilton.com/",
+      "last_verified": "2026-11-26"
+    }
+  ]
+}
+```
+
+- `watchlist.items[].status` 枚举：`"opened"`（已开业）| `"confirmed"`（已确认）| `"planned"`（计划中）| `"delayed"`（推迟）| `"tbd"`（日期待核实）| `"watching"`（观察中）
+
+### 6.3 `web/data/transactions.json`（酒店大宗投资与物业交易台账）
+
+```json
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-26T00:05:00Z",
+  "note": "以上为公开披露的部分代表性交易案例，并非全市场交易总量统计。",
+  "total": 4,
+  "items": [
+    {
+      "id": "tx-202611-sgp-moxy-clarke-quay",
+      "date": "2026-11",
+      "property_name": "克拉码头 Moxy 酒店",
+      "country_iso": "SGP",
+      "country_zh": "新加坡",
+      "city": "新加坡",
+      "properties_count": 1,
+      "rooms": 475,
+      "currency": "SGD",
+      "deal_value_local": 468800000,
+      "deal_value_display": "4.688 亿新元",
+      "deal_value_usd_m": 349.8,
+      "price_per_key_local": 986947,
+      "price_per_key_display": "约 98.69 万新元/间",
+      "price_per_key_usd_k": 736.5,
+      "deal_type": "acquisition",
+      "deal_type_label": "资产收购",
+      "buyer": "城市发展酒店信托（CDLHT）",
+      "seller": null,
+      "expected_close": "2027年第一季度",
+      "conversion_lead": false,
+      "conversion_note": "新加坡门户核心资产定价锚，验证机构对高 ADR 城市的长期溢价认可",
+      "summary": "CDLHT 将以每间客房约 98.69 万新元收购该 475 间房酒店，预计 2027Q1 完成交割。",
+      "source_name": "城市发展酒店信托（新交所公告）",
+      "source_url": "https://www.sgx.com/"
+    }
+  ]
+}
+```
+
+### 6.4 `web/data/monthly/YYYY-MM.json`（锦江东南亚月度投研报告）
+
+完整覆盖 8 大核心投研章节，供前端交互式月报、图表可视化、2027 预算/GOPPAR 压力测试与一键高清 PDF 导出消费。
+
+```json
+{
+  "schema_version": 1,
+  "month": "2026-11",
+  "title": "东南亚市场洞察",
+  "english_title": "SOUTHEAST ASIA MARKET INSIGHTS",
+  "client_edition": "锦江酒店 · 东南亚定制版",
+  "cutoff_date": "2026-11-26",
+  "generated_at": "2026-11-30T09:00:00Z",
+  "markets": ["MYS", "IDN", "VNM", "THA", "SGP", "PHL"],
+  "focus_trends": ["利率、汇率与年末需求", "新增高端酒店供应"],
+  "executive_summary": {
+    "overview": "本期 2-3 句总领判断，串联客流分化、利率汇率成本压力、高端供应与锦江落地。",
+    "key_highlights": [
+      {
+        "id": "hl-01",
+        "index": "01",
+        "tag": "宏观与成本",
+        "title": "利率上调，货币走弱",
+        "fact": "印尼央行于 11 月 18 日将基准利率上调至 6.00%，同期印尼盾创历史新低；菲律宾央行已上调至 5.50%。",
+        "management_implication": "针对融资成本和汇率成本，对 2027 年预算进行压力测试。",
+        "target_section": "macro_cost",
+        "severity": "high",
+        "sources": [{ "name": "印尼央行 / 菲律宾央行", "url": null, "date": "2026-11-18" }]
+      }
+    ]
+  },
+  "demand_performance": {
+    "overview": "大多数市场入境游客仍在增长，但货币收紧、本币贬值与泰南洪水使年末表现出现分化。",
+    "methodology_disclaimer": "以下各市场数据来自各国旅游局、中央统计局及 CoStar 公开口径，统计周期与样本不同，不构成直接排名。",
+    "management_actions": ["围绕活动灵活定价", "按目的地细分客群", "监控取消订单", "仅与同期数据比较"],
+    "markets": [
+      {
+        "iso": "SGP",
+        "zh": "新加坡",
+        "arrivals_ytd_m": 14.0,
+        "arrivals_period": "2026年1–10月",
+        "arrivals_yoy_pct": -2.0,
+        "arrivals_target_m": 17.5,
+        "target_progress_pct": 80.0,
+        "china_arrivals_m": null,
+        "china_yoy_pct": null,
+        "china_share_pct": null,
+        "hotel_metrics": {
+          "period": "2026年10月",
+          "scope": "全市场（CoStar 公开口径）",
+          "currency": "SGD",
+          "occupancy_pct": 85.0,
+          "adr": 400.74,
+          "adr_yoy_pct": 5.3,
+          "revpar": 340.49,
+          "revpar_yoy_pct": 8.1,
+          "peak_note": "F1 周末平均房价峰值达 818.88 新元",
+          "driver_type": "adr_led",
+          "driver_label": "ADR 房价驱动"
+        },
+        "submarkets": [],
+        "labor_cost_note": null,
+        "policy_note": "10 月入境游客 140 万人次（+1%），平均房价与 RevPAR 双创历史新高。",
+        "monthly_trend": [
+          { "month": "2026-05", "arrivals_m": 1.35, "occupancy_pct": 79.2, "revpar": 265.0 }
+        ],
+        "sources": [{ "name": "新加坡旅游局 / CoStar", "date": "2026-11-17", "url": null }]
+      }
+    ]
+  },
+  "macro_cost": {
+    "overview": "经济增长保持稳定，但印尼与菲律宾加息、印尼盾创历史低位及能源高企，正同时推高酒店运营与融资成本。",
+    "asean_gdp_2026_pct": 4.7,
+    "asean_gdp_source": "东盟秘书处（2026年11月14日上调）",
+    "policy_rates": [],
+    "gdp_growth": [],
+    "fx_snapshot": [],
+    "fx_history": {},
+    "commodities": [],
+    "cost_pressures": [
+      {
+        "key": "labor",
+        "label": "人工",
+        "severity": "high",
+        "summary": "2027 年最低工资上调：马来西亚 2,000 令吉（+17.6%，6 月起）；雅加达 614 万印尼盾（+7.1%）。",
+        "markets": ["MYS", "IDN"],
+        "estimated_opex_impact_pct": 3.5
+      }
+    ],
+    "stress_test_defaults": {
+      "base_occupancy_pct": 68.0,
+      "base_adr_usd": 78.0,
+      "base_gop_margin_pct": 34.0,
+      "labor_share_of_rev_pct": 24.0,
+      "energy_share_of_rev_pct": 8.5,
+      "import_fnb_share_of_rev_pct": 11.0,
+      "debt_rate_pct": 6.0,
+      "default_labor_hike_pct": 10.0,
+      "default_energy_hike_pct": 12.0,
+      "default_fx_depreciation_pct": 6.0,
+      "default_rate_hike_bps": 50
+    },
+    "management_implications": [
+      "按更高的人工和融资成本，重新测算 2027 年预算。",
+      "审视管理费、采购及利润汇回中的汇率风险敞口。",
+      "尽可能锁定能源和食材供应合同。",
+      "优先布局增长和成本较为稳定的市场。"
+    ]
+  },
+  "competitive_landscape": {
+    "overview": "国际巨头借顶级奢华与大型综合体加速渗透马来西亚与越南，中资同行同步切入吉隆坡与新山中端赛道。",
+    "spotlight_opening": {
+      "hotel_name": "吉隆坡华尔道夫酒店",
+      "group_name": "希尔顿集团",
+      "city": "马来西亚吉隆坡",
+      "rooms": 268,
+      "rooms_unit": "间套房",
+      "floors": 23,
+      "opened_date": "2026-10-30",
+      "narrative": "希尔顿旗下奢华品牌登陆吉隆坡，叠加康莱德与新山 JW 万豪，2027 年前马来西亚高端供应快速增加。",
+      "jinjiang_implication": "在奢华酒店房价调整之际，坚持中端市场的性价比定位。"
+    },
+    "global_groups": [
+      {
+        "group_id": "marriott",
+        "group_name": "万豪国际",
+        "latest_moves": "与太阳集团（Sun Group）结盟，在越南合作 10 家酒店（约 4,500 间客房）；新山 JW 万豪酒店（410 间客房）将于 12 月 1 日开业。",
+        "key_partners": ["Sun Group", "YTL 杨忠礼集团"],
+        "markets": ["VNM", "MYS"]
+      }
+    ],
+    "sea_local_groups": [],
+    "china_peers": [
+      {
+        "group_id": "hworld",
+        "group_name": "华住集团",
+        "latest_moves": "吉隆坡市中心全季酒店（101 间客房）预计 2026Q4 开业；同时正在芭堤雅和老挝拓展。",
+        "entry_model": "轻资产直营/加盟标杆",
+        "markets": ["MYS", "THA", "LAO"]
+      }
+    ],
+    "other_notable_moves": []
+  },
+  "supply_pipeline": {
+    "overview": "马来西亚吉隆坡、新山与印尼雅加达/二线城市是 2026Q4–2027Q1 高端与中高端新开最密集区域。",
+    "window_label": "2026年10月27日至11月26日",
+    "month_highlights": [],
+    "long_term_watch_note": "越南/太阳集团：万豪拟冠牌 10 家酒店（约 4,500 间客房），雅高涉及约 5,300 间客房，属较长期观察项目，并非已确认开业供应。",
+    "watchlist_items": [],
+    "city_supply_summary": [
+      { "city": "吉隆坡", "country_iso": "MYS", "country_zh": "马来西亚", "projects": 4, "rooms": 1150, "dominant_tier": "奢华/高端" }
+    ],
+    "structural_trends": {
+      "branded_residences_note": "泰国与越南持续领跑亚太品牌公寓供应（C9 Hotelworks 口径），高端度假村普遍采用酒店+住宅双轮回款。",
+      "conversion_note": "受融资利率与建造成本高企影响，存量翻牌（Conversion）成为国际与中资品牌切入东南亚的核心方式。"
+    }
+  },
+  "investment_property": {
+    "overview": "尽管利率上升，机构与本土财团仍在持续收购新加坡、曼谷与马来西亚门户城市酒店资产。",
+    "disclaimer": "以上为公开披露的部分交易案例，并非交易总量统计。",
+    "transactions": [],
+    "investment_models": [
+      { "key": "acquisition", "label": "资产收购", "desc": "收购门户城市的标志性资产，锁定高 ADR 长期现金流。" },
+      { "key": "management", "label": "管理合同", "desc": "将本土业主物业资产与国际/中资运营商品牌及会员体系结合。" },
+      { "key": "conversion", "label": "改造 / 换牌", "desc": "将现有存量酒店更换为新品牌并重新定位，规避新建周期与造价风险。" }
+    ],
+    "jinjiang_implication": "关注中型城市酒店的买家，将其视为改牌和管理合同的潜在合作伙伴；在测算业主回报时，充分考虑利率上升的影响。"
+  },
+  "risk_radar": {
+    "overview": "季风洪水、中东能源冲击与本币贬值是年末主要运营风险，泰国出入境税费与多国加息需持续跟踪。",
+    "disruptions": [
+      {
+        "id": "rk-01",
+        "category": "disruption",
+        "type_label": "洪水",
+        "region": "泰国南部",
+        "severity": "high",
+        "summary": "11 月下旬泰南持续发布山洪预警；11/15–21 当周马来西亚赴泰游客下降 14.43%，合艾已在商场设立疏散点。",
+        "action": "密切关注预警，提供灵活改期服务，泰南拓展项目提前完善防灾预案。",
+        "source_name": "泰国气象厅 / 新海峡时报"
+      }
+    ],
+    "regulatory": [
+      {
+        "id": "rk-04",
+        "category": "regulatory",
+        "type_label": "出境税",
+        "region": "泰国",
+        "severity": "medium",
+        "effective_date": "待定（已暂缓）",
+        "summary": "原定 1,000 泰铢（上限 5,000 泰铢）出境税已暂缓实施以保障 Q4 旅游业。",
+        "action": "同步跟进 450 泰铢游客入境费（目标 2027 年实施）对入境成本的影响。",
+        "source_name": "泰国财政部"
+      }
+    ],
+    "management_priorities": ["每日跟踪预警", "完善应急预案", "关注泰国收费", "核查供应商成本"]
+  },
+  "events_calendar": {
+    "overview": "各国旅游主管部门正将国际演唱会、峰会、体育赛事与无现金支付/旅游年打包结合，以拉长停留天数并提升 ADR。",
+    "core_takeaway": "将客房套餐与各市场的演唱会、节庆活动及推广合作伙伴相结合，并提前规划旺季与未来 90 天档期。",
+    "items": [
+      {
+        "id": "ev-202611-idn-bts",
+        "title": "雅加达国际演唱会（Guns N' Roses / BTS）",
+        "country_iso": "IDN",
+        "country_zh": "印度尼西亚",
+        "city": "雅加达",
+        "category": "concert",
+        "category_label": "演艺演唱会",
+        "start_date": "2026-11-21",
+        "end_date": "2026-12-29",
+        "status": "upcoming",
+        "expected_attendance": "单场 2.2 万+（含外籍观众）",
+        "summary": "枪炮与玫瑰 11/21 登台 GBK Madya 体育场；防弹少年团（BTS）将于 12 月 26、27、29 日接档演出。",
+        "opportunity": "推出与演唱会联动的客房套餐及高需求日动态溢价。",
+        "source_name": "印尼旅游部 / Investortrust"
+      }
+    ]
+  },
+  "jinjiang_focus": {
+    "overview": "锦江酒店在老挝开出东南亚首家锦江都城酒店，迪沙鲁 Renjoy 与雅加达 7 天优品持续推进；卢浮与丽笙在会员打通与门店扩容上同步发力。",
+    "sea_six_brands": ["Ginco", "Renjoy", "锦江都城", "锦江之星", "麗枫", "7天优品"],
+    "sea_projects": [
+      {
+        "hotel_name": "琅勃拉邦锦江都城酒店",
+        "brand": "锦江都城",
+        "country_iso": "LAO",
+        "country_zh": "老挝",
+        "city": "琅勃拉邦",
+        "rooms": null,
+        "status": "opened",
+        "timeline": "2026年11月开业",
+        "summary": "锦江都城在东南亚首家门店于 11 月中旬开业；品牌源自 1930 年代上海，全球已有 250+ 门店。"
+      }
+    ],
+    "investor_activities": [
+      {
+        "date": "2026-11-17",
+        "title": "Jin Jiang Hotels: Exclusive Roundtable, Laos Edition",
+        "summary": "老挝专场投资者交流圆桌会举行，强化本地业主对接。"
+      }
+    ],
+    "louvre_updates": [],
+    "radisson_updates": [],
+    "sea_team_playbook": "在与业主、合作伙伴及媒体的沟通中，充分利用老挝锦江都城开业、马来西亚 Renjoy 首店签约翻牌、Radisson Rewards 会员体系打通等三线协同成果作为谈判背书。",
+    "sources": ["锦江酒店新闻稿（11月12日）", "The Edge Singapore", "Travel Weekly Asia", "HVS", "Republika", "卢浮酒店集团", "LoyaltyLobby", "丽笙酒店集团", "GlobeNewswire"]
+  },
+  "sources_index": [
+    { "name": "各国央行（BI/BSP/BNM/BOT）", "category": "宏观与利率" }
+  ]
+}
+```

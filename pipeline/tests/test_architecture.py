@@ -45,7 +45,11 @@ def test_web_index_has_no_external_cdn_or_google_fonts() -> None:
 
 
 def test_all_web_data_json_files_are_valid_json() -> None:
-    files = sorted((WEB / "data").glob("*.json")) + sorted((WEB / "data" / "editions").glob("*.json"))
+    files = (
+        sorted((WEB / "data").glob("*.json"))
+        + sorted((WEB / "data" / "editions").glob("*.json"))
+        + sorted((WEB / "data" / "monthly").glob("*.json"))
+    )
     assert files, "web/data 下应有 JSON 数据文件"
     invalid: dict[str, str] = {}
     for path in files:

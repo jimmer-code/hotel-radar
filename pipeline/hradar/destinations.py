@@ -25,6 +25,16 @@ CITY_IATA: dict[str, str] = {
     "兰卡威": "LGK", "langkawi": "LGK",
     "马尼拉": "MNL", "manila": "MNL",
     "宿务": "CEB", "cebu": "CEB",
+    "新山": "JHB", "johor bahru": "JHB", "迪沙鲁": "JHB", "desaru": "JHB",
+    "亚庇": "BKI", "kota kinabalu": "BKI", "沙巴": "BKI", "sabah": "BKI",
+    "梳邦": "SZB", "subang": "SZB",
+    "合艾": "HDY", "hat yai": "HDY",
+    "苏梅岛": "USM", "koh samui": "USM",
+    "民丹岛": "TNJ", "bintan": "TNJ",
+    "棉兰": "KNO", "medan": "KNO",
+    "三宝垄": "SRG", "semarang": "SRG",
+    "芝卡朗": "CGK", "cikarang": "CGK",
+    "长滩岛": "MPH", "boracay": "MPH",
     "金边": "PNH", "phnom penh": "PNH",
     "暹粒": "SAI", "siem reap": "SAI",
     "万象": "VTE", "vientiane": "VTE",
@@ -46,22 +56,43 @@ COUNTRY_IATA: dict[str, str] = {
     "FRA": "PAR", "JPN": "TYO", "KOR": "SEL",
 }
 
+# 底库 taxonomy.cities 尚未收录、但锦江东南亚拓展高频出现的城市坐标（城市中心近似值）。
+CITY_COORDS: dict[str, tuple[float, float]] = {
+    "迪沙鲁": (1.5330, 104.2500), "desaru": (1.5330, 104.2500),
+    "梳邦": (3.0567, 101.5851), "subang": (3.0567, 101.5851),
+    "合艾": (7.0084, 100.4767), "hat yai": (7.0084, 100.4767),
+    "民丹岛": (1.0500, 104.4800), "bintan": (1.0500, 104.4800),
+    "棉兰": (3.5952, 98.6722), "medan": (3.5952, 98.6722),
+    "三宝垄": (-6.9932, 110.4203), "semarang": (-6.9932, 110.4203),
+    "芝卡朗": (-6.2550, 107.1480), "cikarang": (-6.2550, 107.1480),
+}
+
 ASEAN_CORE: tuple[dict[str, str], ...] = (
     {"iso": "CHN", "zh": "中国内地", "hub_code": "SZX·SHA", "hub_city": "深圳 / 上海", "fx_code": "CNY",
-     "default_note": "国内酒管大本营与出海母港：ADR 承压倒逼品质升级与存量整合，加速向东南亚输出供应链与轻资产模型"},
+     "default_note": "国内酒管大本营与出海母港：中端房价承压、存量翻牌加速，供应链与轻资产模型向东南亚外溢"},
     {"iso": "VNM", "zh": "越南", "hub_code": "PQC·SGN", "hub_city": "富国岛 / 胡志明", "fx_code": "VND",
-     "default_note": "头部本土财团主导海岛度假大单，工业带中端商旅供给存在结构性缺口"},
+     "default_note": "本土财团主导海岛度假签约，胡志明与工业带中端商旅供给不足，翻牌与管理合同空间大"},
     {"iso": "THA", "zh": "泰国", "hub_code": "BKK·HKT", "hub_city": "曼谷 / 普吉", "fx_code": "THB",
-     "default_note": "中泰免签与冬春航季托举客流，翻牌改造与生活方式潮牌竞争加剧"},
+     "default_note": "免签与冬春航季托举客流，曼谷外府翻牌竞争加剧，泰南洪涝与用工成本是运营变量"},
     {"iso": "MYS", "zh": "马来西亚", "hub_code": "KUL·PEN", "hub_city": "吉隆坡 / 槟城", "fx_code": "MYR",
-     "default_note": "华人商旅与中资产业外溢强，成为中国连锁酒管合资轻资产出海首选门户"},
+     "default_note": "华人商旅与中资产业外溢强，新山—柔佛与吉隆坡中端供给缺口适合合资轻资产切入"},
     {"iso": "IDN", "zh": "印度尼西亚", "hub_code": "CGK·DPS", "hub_city": "雅加达 / 巴厘岛", "fx_code": "IDR",
-     "default_note": "东南亚最大单一开发市场，雅高与本土群岛集团双强领跑中端与经济型"},
+     "default_note": "东南亚最大单一开发市场，雅加达与二线城市中端供给不足，本土群岛与国际品牌双强"},
     {"iso": "SGP", "zh": "新加坡", "hub_code": "SIN", "hub_city": "新加坡", "fx_code": "SGD",
-     "default_note": "高 ADR 与亚太品牌溢价标杆门户，区域集团借旗舰店建立全东南亚背书"},
+     "default_note": "高 ADR 与品牌溢价标杆门户，酒店资产交易活跃，承担区域总部与旗舰店背书功能"},
     {"iso": "PHL", "zh": "菲律宾", "hub_code": "MNL·CEB", "hub_city": "马尼拉 / 宿务", "fx_code": "PHP",
-     "default_note": "本土商旅与海岛休闲并行，国际精选服务品牌借会员体系加速翻牌渗透"},
+     "default_note": "本土商旅与海岛休闲并行，马尼拉外溢城市与长滩岛存在翻牌机会，受机场容量与岛屿物流成本约束"},
 )
+
+
+def city_coords(city: str | None) -> tuple[float, float] | None:
+    """补底库未收录城市的坐标，未命中返回 None，交由调用方回退。"""
+    text = (city or "").strip().lower()
+    if text:
+        for token, coords in CITY_COORDS.items():
+            if token in text:
+                return coords
+    return None
 
 
 def resolve_iata_code(country_iso: str | None, city: str | None = None) -> str:
