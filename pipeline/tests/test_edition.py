@@ -183,3 +183,21 @@ def test_prev_state_can_seed_signings_and_index(seed_edition: dict, catalog: dic
     publish_edition(out, seed_edition, catalog, prev_state=prev_state)
     ledger = read_json(out / "signings.json")
     assert "sg-prev-state" in [row["id"] for row in ledger["items"]]
+
+
+def test_published_editions_have_no_undisclosed_claims_and_same_source_fx_window() -> None:
+    """2026-12-01 第二轮回填的回归：历史期摘要/要点不写“未披露”，七日汇率窗口同源且标注起止。"""
+    index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
+    by_day = {e["edition"]: e for e in index["editions"]}
+    for path in sorted((DATA / "editions").glob("????-??-??.json")):
+        edition = json.loads(path.read_text(encoding="utf-8"))
+        assert by_day[edition["edition"]]["headline"] == edition["summary"]["headline"], path.name
+        for story in edition["stories"]:
+            text = " ".join([story.get("title") or "", story.get("summary") or "", *story.get("key_facts", [])])
+            assert not re.search(r"未(?:披露|公开|透露|公布)", text), (path.name, story["id"])
+        for row in edition["operating_factors"]["macro"]["fx"]:
+            if row.get("change_7d_pct") is None:
+                continue
+            start, end = date.fromisoformat(row["change_7d_from"]), date.fromisoformat(row["change_7d_to"])
+            assert (end - start).days == 7 and row.get("change_7d_source"), (path.name, row["code"])
+            assert end < date.fromisoformat(edition["edition"]) + timedelta(days=1), (path.name, row["code"])

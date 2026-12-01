@@ -57,7 +57,8 @@ for f in latest.json catalog.json signings.json index.json; do
 done
 for ef in "$OUT"/editions/*.json; do
   [[ -f "$ef" ]] || continue
-  [[ -f "${ef}.gz" ]] || precompress "$ef"
+  # 历史版次只在 .gz 缺失或比 json 旧时重压（回填过的历史期会从 tencent 拉回更新的 json）
+  [[ -f "${ef}.gz" && ! "$ef" -nt "${ef}.gz" ]] || precompress "$ef"
 done
 for f in feed.xml llms.txt; do
   precompress "$APP/web/$f"

@@ -1087,8 +1087,11 @@
           "country_zh": "泰国",
           "usd_rate": 34.13,
           "cny_to_local": 5.1126,
-          "change_7d_pct": -0.66,
-          "note": "泰铢近7日对美元走弱0.66%，中国客源换汇成本小幅下降"
+          "change_7d_pct": -0.45,
+          "note": "泰铢对美元走弱0.45%（11/18→11/25，ECB 参考价），中国客源换汇成本小幅下降",
+          "change_7d_from": "2026-11-18",
+          "change_7d_to": "2026-11-25",
+          "change_7d_source": "ECB 参考价"
         },
         {
           "code": "SGD",
@@ -1098,7 +1101,10 @@
           "usd_rate": 1.2921,
           "cny_to_local": 0.1936,
           "change_7d_pct": -0.19,
-          "note": "新加坡元近7日对美元基本持平"
+          "note": "新加坡元对美元基本持平（11/18→11/25，ECB 参考价）",
+          "change_7d_from": "2026-11-18",
+          "change_7d_to": "2026-11-25",
+          "change_7d_source": "ECB 参考价"
         },
         {
           "code": "MYR",
@@ -1107,8 +1113,11 @@
           "country_zh": "马来西亚",
           "usd_rate": 4.1195,
           "cny_to_local": 0.6171,
-          "change_7d_pct": -0.17,
-          "note": "林吉特近7日对美元基本持平"
+          "change_7d_pct": -0.08,
+          "note": "林吉特对美元基本持平（11/18→11/25，ECB 参考价）",
+          "change_7d_from": "2026-11-18",
+          "change_7d_to": "2026-11-25",
+          "change_7d_source": "ECB 参考价"
         },
         {
           "code": "IDR",
@@ -1117,8 +1126,11 @@
           "country_zh": "印度尼西亚",
           "usd_rate": 18341.0,
           "cny_to_local": 2747.43,
-          "change_7d_pct": -0.44,
-          "note": "印尼盾近7日对美元走弱0.44%，中国客源换汇成本小幅下降"
+          "change_7d_pct": -0.47,
+          "note": "印尼盾对美元走弱0.47%（11/18→11/25，ECB 参考价），中国客源换汇成本小幅下降",
+          "change_7d_from": "2026-11-18",
+          "change_7d_to": "2026-11-25",
+          "change_7d_source": "ECB 参考价"
         },
         {
           "code": "VND",
@@ -1127,8 +1139,11 @@
           "country_zh": "越南",
           "usd_rate": 25765.94,
           "cny_to_local": 3859.66,
-          "change_7d_pct": -0.13,
-          "note": "越南盾近7日对美元基本持平"
+          "change_7d_pct": -0.27,
+          "note": "越南盾对美元基本持平（11/18→11/25，currency-api 日快照）",
+          "change_7d_from": "2026-11-18",
+          "change_7d_to": "2026-11-25",
+          "change_7d_source": "currency-api 日快照"
         },
         {
           "code": "PHP",
@@ -1137,8 +1152,11 @@
           "country_zh": "菲律宾",
           "usd_rate": 63.61,
           "cny_to_local": 9.5286,
-          "change_7d_pct": 0.13,
-          "note": "菲律宾比索近7日对美元基本持平"
+          "change_7d_pct": 0.09,
+          "note": "菲律宾比索对美元基本持平（11/18→11/25，ECB 参考价）",
+          "change_7d_from": "2026-11-18",
+          "change_7d_to": "2026-11-25",
+          "change_7d_source": "ECB 参考价"
         },
         {
           "code": "CNY",
@@ -1148,7 +1166,10 @@
           "usd_rate": 6.6757,
           "cny_to_local": 1.0,
           "change_7d_pct": -0.13,
-          "note": "人民币计价基准货币"
+          "note": "人民币计价基准货币",
+          "change_7d_from": "2026-11-18",
+          "change_7d_to": "2026-11-25",
+          "change_7d_source": "ECB 参考价"
         }
       ],
       "commodities": [
@@ -1375,7 +1396,7 @@
       "heat": 92,
       "fx_code": "VND",
       "fx_cny_to_local": 3859.66,
-      "fx_7d_pct": -0.13,
+      "fx_7d_pct": -0.27,
       "pulse_label": "大单签约升温",
       "pulse_signal": "positive",
       "top_groups": [
@@ -1394,7 +1415,7 @@
       "heat": 85,
       "fx_code": "THB",
       "fx_cny_to_local": 5.1126,
-      "fx_7d_pct": -0.66,
+      "fx_7d_pct": -0.45,
       "pulse_label": "客流与运营关注",
       "pulse_signal": "neutral",
       "top_groups": [
@@ -1413,7 +1434,7 @@
       "heat": 89,
       "fx_code": "MYR",
       "fx_cny_to_local": 0.6171,
-      "fx_7d_pct": -0.17,
+      "fx_7d_pct": -0.08,
       "pulse_label": "中资出海活跃",
       "pulse_signal": "positive",
       "top_groups": [
@@ -1432,7 +1453,7 @@
       "heat": 84,
       "fx_code": "IDR",
       "fx_cny_to_local": 2747.43,
-      "fx_7d_pct": -0.44,
+      "fx_7d_pct": -0.47,
       "pulse_label": "成本要素承压",
       "pulse_signal": "mixed",
       "top_groups": [
@@ -1471,7 +1492,7 @@
       "heat": 77,
       "fx_code": "PHP",
       "fx_cny_to_local": 9.5286,
-      "fx_7d_pct": 0.13,
+      "fx_7d_pct": 0.09,
       "pulse_label": "客流与运营关注",
       "pulse_signal": "neutral",
       "top_groups": [
