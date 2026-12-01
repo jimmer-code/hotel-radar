@@ -47,7 +47,7 @@ export const CLS = { luxury: 'F', upper_upscale: 'C', upscale: 'W', midscale: 'Y
 export const SCORE = { positive: 1, mixed: 0, neutral: 0, negative: -1 };
 export const WXL = { positive: '晴', mixed: '多云', neutral: '阴', negative: '阴雨' };
 export const sigOf = (v) => (v > 0.33 ? 'positive' : v < -0.33 ? 'negative' : 'mixed');
-export const groupName = (n) => (n && n !== 'unknown' ? n : '集团未披露');
+export const groupName = (n) => (n && n !== 'unknown' ? n : '集团待核实');
 
 export function wxIcon(sig) {
   const sun = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}"/>` + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<line x1="${cx}" y1="${cy - r - 4}" x2="${cx}" y2="${cy - r - 1.6}" transform="rotate(${a} ${cx} ${cy})"/>`).join('');
@@ -70,7 +70,7 @@ export const dateline = (s) => { const p = (s.city || s.country_zh || '').split(
 const CSHORT = { 印度尼西亚: '印尼', 中国内地: '中国' };
 export function place(s) {
   const cn = CSHORT[s.country_zh] || s.country_zh || '';
-  if (!s.city) return cn || '未披露';
+  if (!s.city) return cn || '待核实';
   const parts = s.city.split(/\s*\/\s*|及/), c = parts[0];
   return (c.startsWith(cn) ? c : `${cn}·${c}`) + (parts.length > 1 ? '等' : '');
 }

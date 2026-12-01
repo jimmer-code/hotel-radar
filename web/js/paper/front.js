@@ -94,7 +94,7 @@ export function render() {
       </section>` : ''}
       ${ins.length > 1 ? `<section><div class="kick">另有评论 ${ins.length - 1} 篇</div>
         <ul class="mini">${ins.slice(1).map((o) => `<li><span>${esc(o.title)}</span></li>`).join('')}</ul></section>` : ''}
-      <div class="ad"><b>本报启事</b>每日北京时间七时二十分截稿出版<br>RSS 与 llms.txt 同步刊行<div class="en"><a href="feed.xml">feed.xml</a> · <a href="llms.txt">llms.txt</a></div></div>
+      <div class="ad"><b>本报启事</b>每日北京时间七时二十分出版<br>RSS 与 llms.txt 同步刊行<div class="en"><a href="feed.xml">feed.xml</a> · <a href="llms.txt">llms.txt</a></div></div>
     </aside>
   </div>`;
 }

@@ -4,7 +4,7 @@
   "title": "东南亚市场洞察",
   "english_title": "SOUTHEAST ASIA MARKET INSIGHTS",
   "client_edition": "锦江酒店 · 东南亚定制版",
-  "cutoff_date": "2026-11-26",
+  "cutoff_date": "2026-11-30",
   "generated_at": "2026-11-30T15:54:17Z",
   "markets": [
     "MYS",
@@ -20,14 +20,14 @@
     "中资品牌出海与存量翻牌"
   ],
   "executive_summary": {
-    "overview": "本月东南亚酒店市场呈需求分化、成本上行、供给集中三条主线：越南与马来西亚入境仍增，泰国受泰南洪灾拖累，新加坡房价创历史新高；印尼与菲律宾加息、印尼盾创历史低点，推高本地融资与进口成本；马来西亚高端供给在年末集中释放，中资经济型与中端品牌同步加密。",
+    "overview": "本月东南亚酒店市场呈需求分化、成本上行、供给集中三条主线：越南与马来西亚入境仍增，泰国受泰南洪灾拖累，新加坡房价创历史新高；印尼与菲律宾加息、印尼盾走弱，推高本地融资与进口成本；马来西亚高端供给在年末集中释放，中资经济型与中端品牌同步加密。",
     "key_highlights": [
       {
         "id": "hl-01",
         "index": "01",
         "tag": "宏观与成本",
         "title": "利率上调，货币走弱",
-        "fact": "印尼央行 11 月 18 日加息 25 个基点至 6.00%，印尼盾一度跌至约 18,285 兑 1 美元的历史低点；菲律宾央行 10 月 22 日已加息 50 个基点至 5.50%，下次议息在 12 月 17 日。",
+        "fact": "印尼央行 11 月 18 日加息 25 个基点至 6.00%，印尼盾一度跌至约 18,229 兑 1 美元（11 月 24 日 ECB 日度口径）后回升；菲律宾央行 10 月 22 日已加息 50 个基点至 5.50%，下次议息在 12 月 17 日。",
         "management_implication": "以 6.00% 融资成本与印尼盾再贬 6% 两组假设重跑 2027 年预算；印尼新项目优先谈本币收入挂钩的管理费，减少美元计价债务。",
         "target_section": "macro_cost",
         "severity": "high",
@@ -132,7 +132,7 @@
         "index": "06",
         "tag": "活动",
         "title": "东盟峰会与大型活动提振",
-        "fact": "第 49 届东盟峰会 11 月 18 日在马尼拉闭幕；雅加达 11 月 21 日与 12 月 26–29 日接连举办大型演唱会，印尼旅游部同步推出 15 家伙伴的活动旅游套餐。",
+        "fact": "第 49 届东盟峰会 11 月 15–17 日在马尼拉举行；雅加达 11 月 21 日与 12 月 26–29 日接连举办大型演唱会，印尼旅游部同步推出 15 家伙伴的活动旅游套餐。",
         "management_implication": "复盘马尼拉峰会与雅加达演唱会期间的政务、会议与跨城观演客流，把同类 MICE 与演唱会套餐复制到 2027 年东盟轮值主席国相关城市。",
         "target_section": "events_calendar",
         "severity": "medium",
@@ -427,8 +427,8 @@
         "prev_rate_pct": 5.75,
         "change_bps": 25,
         "decision_date": "2026-11-18",
-        "rate_month": "2026-10",
-        "observation_end_date": "2026-10-31",
+        "rate_month": "2026-11",
+        "observation_end_date": "2026-11-18",
         "next_meeting_date": "2026-12-16",
         "stance": "tightening",
         "source": "Bank Indonesia",
@@ -444,7 +444,7 @@
         "change_bps": 50,
         "decision_date": "2026-10-22",
         "rate_month": "2026-10",
-        "observation_end_date": "2026-10-31",
+        "observation_end_date": "2026-10-22",
         "next_meeting_date": "2026-12-17",
         "stance": "tightening",
         "source": "Bangko Sentral ng Pilipinas",
@@ -565,8 +565,11 @@
         "country_zh": "泰国",
         "usd_rate": 33.93,
         "cny_to_local": 5.0989,
-        "change_7d_pct": 0.34,
-        "note": "泰铢近7日对美元走强0.34%，中国客源换汇成本上升"
+        "change_7d_pct": -0.07,
+        "note": "泰铢近7日对美元走强0.34%，中国客源换汇成本上升",
+        "change_7d_from": "2026-11-20",
+        "change_7d_to": "2026-11-27",
+        "change_7d_source": "ECB（Frankfurter）"
       },
       {
         "code": "SGD",
@@ -575,8 +578,11 @@
         "country_zh": "新加坡",
         "usd_rate": 1.2898,
         "cny_to_local": 0.1938,
-        "change_7d_pct": 0.11,
-        "note": "新加坡元近7日对美元基本持平"
+        "change_7d_pct": -0.11,
+        "note": "新加坡元近7日对美元基本持平",
+        "change_7d_from": "2026-11-20",
+        "change_7d_to": "2026-11-27",
+        "change_7d_source": "ECB（Frankfurter）"
       },
       {
         "code": "MYR",
@@ -585,8 +591,11 @@
         "country_zh": "马来西亚",
         "usd_rate": 4.1225,
         "cny_to_local": 0.6195,
-        "change_7d_pct": 0.01,
-        "note": "林吉特近7日对美元基本持平"
+        "change_7d_pct": -0.24,
+        "note": "林吉特近7日对美元基本持平",
+        "change_7d_from": "2026-11-20",
+        "change_7d_to": "2026-11-27",
+        "change_7d_source": "ECB（Frankfurter）"
       },
       {
         "code": "IDR",
@@ -595,8 +604,11 @@
         "country_zh": "印度尼西亚",
         "usd_rate": 18378.0,
         "cny_to_local": 2761.78,
-        "change_7d_pct": -0.85,
-        "note": "印尼盾近7日对美元走弱0.85%，中国客源换汇成本小幅下降"
+        "change_7d_pct": -0.63,
+        "note": "印尼盾近7日对美元走弱0.85%，中国客源换汇成本小幅下降",
+        "change_7d_from": "2026-11-20",
+        "change_7d_to": "2026-11-27",
+        "change_7d_source": "ECB（Frankfurter）"
       },
       {
         "code": "VND",
@@ -605,8 +617,11 @@
         "country_zh": "越南",
         "usd_rate": 25828.82,
         "cny_to_local": 3881.46,
-        "change_7d_pct": -0.06,
-        "note": "越南盾近7日对美元基本持平"
+        "change_7d_pct": -0.13,
+        "note": "越南盾近7日对美元基本持平",
+        "change_7d_from": "2026-11-23",
+        "change_7d_to": "2026-11-30",
+        "change_7d_source": "currency-api 日快照"
       },
       {
         "code": "PHP",
@@ -615,8 +630,11 @@
         "country_zh": "菲律宾",
         "usd_rate": 63.729,
         "cny_to_local": 9.577,
-        "change_7d_pct": 0.2,
-        "note": "菲律宾比索近7日对美元基本持平"
+        "change_7d_pct": 0.08,
+        "note": "菲律宾比索近7日对美元基本持平",
+        "change_7d_from": "2026-11-20",
+        "change_7d_to": "2026-11-27",
+        "change_7d_source": "ECB（Frankfurter）"
       },
       {
         "code": "CNY",
@@ -625,8 +643,11 @@
         "country_zh": "中国",
         "usd_rate": 6.6544,
         "cny_to_local": 1.0,
-        "change_7d_pct": 0.15,
-        "note": "人民币计价基准货币"
+        "change_7d_pct": 0.35,
+        "note": "人民币计价基准货币",
+        "change_7d_from": "2026-11-20",
+        "change_7d_to": "2026-11-27",
+        "change_7d_source": "ECB（Frankfurter）"
       }
     ],
     "fx_history": {
@@ -2711,7 +2732,7 @@
         "key": "imported_fnb",
         "label": "进口食材",
         "severity": "medium",
-        "summary": "印尼盾跌至约 18,285、菲律宾比索走弱，抬高进口食材、酒水与设备的本币成本。",
+        "summary": "印尼盾跌至约 18,378、菲律宾比索走弱，抬高进口食材、酒水与设备的本币成本。",
         "markets": [
           "IDN",
           "PHL",
@@ -2912,7 +2933,7 @@
   },
   "supply_pipeline": {
     "overview": "本月观察名单未新增越南与泰国项目；马来西亚吉隆坡、新山与印尼雅加达/二线城市是 2026Q4–2027Q1 高端与中高端新开最密集区域，新加坡以生活方式奢华补位。",
-    "window_label": "2026年10月27日至11月26日（含月末补录）",
+    "window_label": "2026年10月27日至11月30日",
     "month_highlights": [
       {
         "date": "2026-10-30",
@@ -3548,7 +3569,7 @@
     "transactions": [
       {
         "id": "tx-202611-tha-royal-orchid-sheraton",
-        "date": "2026-11",
+        "date": "2026-10",
         "property_name": "曼谷皇家兰花喜来登酒店",
         "country_iso": "THA",
         "country_zh": "泰国",
@@ -3558,25 +3579,25 @@
         "currency": "THB",
         "deal_value_local": 5300000000,
         "deal_value_display": "53 亿泰铢",
-        "deal_value_usd_m": 154.1,
+        "deal_value_usd_m": 157.1,
         "price_per_key_local": 7300275,
         "price_per_key_display": "约 730.03 万泰铢/间",
-        "price_per_key_usd_k": 212.2,
+        "price_per_key_usd_k": 216.4,
         "deal_type": "acquisition",
         "deal_type_label": "资产收购",
         "buyer": "Orchid Hospitality（SC Capital Partners 创始人 Suchad Chiaranussati）",
-        "seller": null,
-        "expected_close": null,
+        "seller": "GROREIT（ONE Asset Management 管理，MFC 受托）",
+        "expected_close": "待法院禁令裁决",
         "conversion_lead": false,
         "conversion_note": "单体地标资产，买家为 SC Capital 创始人 Suchad 旗下主体，短期以资产持有与运营优化为主；单房价按约 726 间测算。",
-        "summary": "曼谷皇家兰花喜来登酒店（约 726 间）以 53 亿泰铢成交，买家为 Orchid Hospitality（SC Capital 创始人 Suchad Chiaranussati）。",
+        "summary": "曼谷皇家兰花喜来登酒店（约 726 间）于 10 月 30 日签署 53 亿泰铢买卖协议并收取 1 亿泰铢定金；原业主 ROH 申请初步禁令，法院要求 12 月 1 日前存入 48.73 亿泰铢保证金，交割尚未完成。",
         "source_name": "Bangkok Post / Mingtiandi",
-        "source_url": null,
+        "source_url": "https://www.kaohooninternational.com/markets/595414",
         "rooms_note": "约 726 间（酒店公开房量口径，交易披露未单列）",
-        "fx_usd_rate": 34.4,
-        "fx_rate_basis": "交易披露时点参考汇率",
+        "fx_usd_rate": 33.73,
+        "fx_rate_basis": "2026-10-30 签约日 ECB 参考汇率",
         "last_verified": "2026-11-30",
-        "fx_note": "美元换算按 1 美元≈34.4 泰铢（交易披露时点参考汇率）"
+        "fx_note": "美元换算按 1 美元≈33.73 泰铢（2026-10-30 ECB）"
       },
       {
         "id": "tx-202611-sgp-qt-hotel",
@@ -3590,24 +3611,24 @@
         "currency": "SGD",
         "deal_value_local": 260000000,
         "deal_value_display": "逾 2.6 亿新元",
-        "deal_value_usd_m": 194.0,
+        "deal_value_usd_m": 203.4,
         "price_per_key_local": 1940299,
         "price_per_key_display": "逾 194 万新元/间",
-        "price_per_key_usd_k": 1448.0,
+        "price_per_key_usd_k": 1517.9,
         "deal_type": "acquisition",
         "deal_type_label": "资产收购",
         "buyer": "未具名家族办公室（买家名称未披露）",
-        "seller": null,
+        "seller": "Sunray Singapore（NINECO+）",
         "expected_close": null,
         "conversion_lead": false,
         "conversion_note": "交易金额为公开披露下限，单房价按下限测算；买家类型为家族办公室，具体名称未披露。",
         "summary": "新加坡 QT 酒店（134 间）以逾 2.6 亿新元售予一家未具名家族办公室，单房价逾 194 万新元。",
         "source_name": "EdgeProp",
         "source_url": "https://www.edgeprop.sg/property-news/sunray-sells-qt-singapore-heritage-hotel-family-office-over-260-mil",
-        "fx_usd_rate": 1.34,
-        "fx_rate_basis": "交易披露时点参考汇率（1 新元≈0.7463 美元）",
+        "fx_usd_rate": 1.2783,
+        "fx_rate_basis": "2026-11-10 公告日 ECB 参考汇率",
         "last_verified": "2026-11-30",
-        "fx_note": "美元换算按 1 美元≈1.34 新元（交易披露时点参考汇率（1 新元≈0.7463 美元））"
+        "fx_note": "美元换算按 1 美元≈1.2783 新元（2026-11-10 ECB）"
       },
       {
         "id": "tx-202611-sgp-moxy-clarke-quay",
@@ -3621,24 +3642,24 @@
         "currency": "SGD",
         "deal_value_local": 468800000,
         "deal_value_display": "4.688 亿新元",
-        "deal_value_usd_m": 349.9,
+        "deal_value_usd_m": 366.7,
         "price_per_key_local": 986947,
         "price_per_key_display": "约 98.69 万新元/间",
-        "price_per_key_usd_k": 736.5,
+        "price_per_key_usd_k": 772.1,
         "deal_type": "acquisition",
         "deal_type_label": "资产收购",
         "buyer": "城市发展酒店信托（CDLHT）",
-        "seller": null,
+        "seller": "CDL Aquila Pte. Ltd.",
         "expected_close": "2027年第一季度",
         "conversion_lead": false,
         "conversion_note": "新加坡门户核心资产定价锚，验证机构对高 ADR 城市的长期溢价认可。",
         "summary": "CDLHT 将以每间客房约 98.69 万新元收购该 475 间房酒店，预计 2027Q1 完成交割。",
         "source_name": "城市发展酒店信托（新交所公告）",
         "source_url": "https://investor.cdlht.com/newsroom/20261110_235332_J85_ZLIKS8I3HON4IZNP.2.pdf",
-        "fx_usd_rate": 1.34,
-        "fx_rate_basis": "交易公告时点参考汇率（1 新元≈0.7463 美元）",
+        "fx_usd_rate": 1.2783,
+        "fx_rate_basis": "2026-11-10 公告日 ECB 参考汇率",
         "last_verified": "2026-11-30",
-        "fx_note": "美元换算按 1 美元≈1.34 新元（交易公告时点参考汇率（1 新元≈0.7463 美元））"
+        "fx_note": "美元换算按 1 美元≈1.2783 新元（2026-11-10 ECB）"
       },
       {
         "id": "tx-202611-mys-oriental-three-hotels",
@@ -3659,10 +3680,10 @@
         "deal_type": "acquisition",
         "deal_type_label": "资产收购",
         "buyer": "东方控股（Oriental Holdings）",
-        "seller": null,
+        "seller": "Boon Siew Sdn Bhd / Boon Siew Development",
         "expected_close": "已于 2026年8–10月分批完成交割",
         "conversion_lead": true,
-        "conversion_note": "买家为马来西亚上市综合企业，3 家存量酒店具备翻牌或引入管理合同的谈判空间；协议 2025 年 11 月签署、2026 年 8–10 月完成交割，不是本月新交易。",
+        "conversion_note": "3 家酒店已确定翻牌为 Ascott Batu Ferringhi / Oakwood Georgetown / FOX Hotel Langkawi，雅诗阁运营，2027H2–2028H1 分批重开；不是待谈判。",
         "summary": "东方控股以 4.11 亿令吉收购 3 家酒店（合计 987 间），协议 2025 年 11 月签署，2026 年 8–10 月完成交割。",
         "source_name": "HVS / Hospitality Net",
         "source_url": "https://www.hospitalitynet.org/news/4135208/hvs-asia-pacific-hospitality-newsletter-week-ending-30-october-2026",
@@ -3670,7 +3691,7 @@
         "closed_date": "2026-08 至 2026-10",
         "rooms_note": "三家酒店分别为 365、340、282 间",
         "fx_usd_rate": 4.18,
-        "fx_rate_basis": "交易披露时点参考汇率",
+        "fx_rate_basis": "2025-11 签约时点参考汇率",
         "last_verified": "2026-11-30",
         "fx_note": "美元换算按 1 美元≈4.18 令吉（交易披露时点参考汇率）"
       }
@@ -3782,11 +3803,11 @@
         "city": "马尼拉",
         "category": "summit",
         "category_label": "峰会与政务",
-        "start_date": "2026-11-18",
-        "end_date": "2026-11-18",
+        "start_date": "2026-11-15",
+        "end_date": "2026-11-17",
         "status": "completed",
         "expected_attendance": "东盟十国领导人及对话伙伴代表团",
-        "summary": "第 49 届东盟峰会 11 月 18 日在马尼拉闭幕，马尼拉核心区酒店在会期承接政务与商务客流。",
+        "summary": "第 49 届东盟峰会及系列会议于 11 月 15–17 日在马尼拉举行。",
         "opportunity": "复盘会期房价与客源结构，把政务、会议套餐复制到 2027 年轮值主席国相关城市。",
         "source_name": "ASEAN 秘书处"
       },

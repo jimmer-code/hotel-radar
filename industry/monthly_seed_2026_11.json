@@ -4,25 +4,44 @@
   "title": "东南亚市场洞察",
   "english_title": "SOUTHEAST ASIA MARKET INSIGHTS",
   "client_edition": "锦江酒店 · 东南亚定制版",
-  "cutoff_date": "2026-11-26",
-  "generated_at": "2026-11-30T09:00:00Z",
-  "markets": ["MYS", "IDN", "VNM", "THA", "SGP", "PHL"],
-  "focus_trends": ["利率、汇率与年末需求", "新增高端酒店供应", "中资品牌出海与存量翻牌"],
+  "cutoff_date": "2026-11-30",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "markets": [
+    "MYS",
+    "IDN",
+    "VNM",
+    "THA",
+    "SGP",
+    "PHL"
+  ],
+  "focus_trends": [
+    "利率、汇率与年末需求",
+    "新增高端酒店供应",
+    "中资品牌出海与存量翻牌"
+  ],
   "executive_summary": {
-    "overview": "本月东南亚酒店市场呈需求分化、成本上行、供给集中三条主线：越南与马来西亚入境仍增，泰国受泰南洪灾拖累，新加坡房价创历史新高；印尼与菲律宾加息、印尼盾创历史低点，推高本地融资与进口成本；马来西亚高端供给在年末集中释放，中资经济型与中端品牌同步加密。",
+    "overview": "本月东南亚酒店市场呈需求分化、成本上行、供给集中三条主线：越南与马来西亚入境仍增，泰国受泰南洪灾拖累，新加坡房价创历史新高；印尼与菲律宾加息、印尼盾走弱，推高本地融资与进口成本；马来西亚高端供给在年末集中释放，中资经济型与中端品牌同步加密。",
     "key_highlights": [
       {
         "id": "hl-01",
         "index": "01",
         "tag": "宏观与成本",
         "title": "利率上调，货币走弱",
-        "fact": "印尼央行 11 月 18 日加息 25 个基点至 6.00%，印尼盾一度跌至约 18,285 兑 1 美元的历史低点；菲律宾央行 10 月 22 日已加息 50 个基点至 5.50%，下次议息在 12 月 17 日。",
+        "fact": "印尼央行 11 月 18 日加息 25 个基点至 6.00%，印尼盾一度跌至约 18,229 兑 1 美元（11 月 24 日 ECB 日度口径）后回升；菲律宾央行 10 月 22 日已加息 50 个基点至 5.50%，下次议息在 12 月 17 日。",
         "management_implication": "以 6.00% 融资成本与印尼盾再贬 6% 两组假设重跑 2027 年预算；印尼新项目优先谈本币收入挂钩的管理费，减少美元计价债务。",
         "target_section": "macro_cost",
         "severity": "high",
         "sources": [
-          {"name": "Bank Indonesia", "url": null, "date": "2026-11-18"},
-          {"name": "Bangko Sentral ng Pilipinas", "url": null, "date": "2026-10-22"}
+          {
+            "name": "Bank Indonesia",
+            "url": null,
+            "date": "2026-11-18"
+          },
+          {
+            "name": "Bangko Sentral ng Pilipinas",
+            "url": null,
+            "date": "2026-10-22"
+          }
         ]
       },
       {
@@ -35,7 +54,11 @@
         "target_section": "demand_performance",
         "severity": "high",
         "sources": [
-          {"name": "CoStar / 新加坡旅游局", "url": null, "date": "2026-11-17"}
+          {
+            "name": "CoStar / 新加坡旅游局",
+            "url": null,
+            "date": "2026-11-17"
+          }
         ]
       },
       {
@@ -48,8 +71,16 @@
         "target_section": "competitive_landscape",
         "severity": "high",
         "sources": [
-          {"name": "Hilton", "url": null, "date": "2026-10-30"},
-          {"name": "Marriott International", "url": null, "date": "2026-11-26"}
+          {
+            "name": "Hilton",
+            "url": null,
+            "date": "2026-10-30"
+          },
+          {
+            "name": "Marriott International",
+            "url": null,
+            "date": "2026-11-26"
+          }
         ]
       },
       {
@@ -62,9 +93,21 @@
         "target_section": "competitive_landscape",
         "severity": "medium",
         "sources": [
-          {"name": "华住集团", "url": null, "date": "2026-11-26"},
-          {"name": "GreenTree Hospitality Group", "url": null, "date": "2026-10-23"},
-          {"name": "亚朵集团", "url": null, "date": "2026-11-26"}
+          {
+            "name": "华住集团",
+            "url": null,
+            "date": "2026-11-26"
+          },
+          {
+            "name": "GreenTree Hospitality Group",
+            "url": null,
+            "date": "2026-10-23"
+          },
+          {
+            "name": "亚朵集团",
+            "url": null,
+            "date": "2026-11-26"
+          }
         ]
       },
       {
@@ -77,7 +120,11 @@
         "target_section": "risk_radar",
         "severity": "high",
         "sources": [
-          {"name": "泰国气象厅 / 新海峡时报", "url": null, "date": "2026-11-21"}
+          {
+            "name": "泰国气象厅 / 新海峡时报",
+            "url": null,
+            "date": "2026-11-21"
+          }
         ]
       },
       {
@@ -85,13 +132,21 @@
         "index": "06",
         "tag": "活动",
         "title": "东盟峰会与大型活动提振",
-        "fact": "第 49 届东盟峰会 11 月 18 日在马尼拉闭幕；雅加达 11 月 21 日与 12 月 26–29 日接连举办大型演唱会，印尼旅游部同步推出 15 家伙伴的活动旅游套餐。",
+        "fact": "第 49 届东盟峰会 11 月 15–17 日在马尼拉举行；雅加达 11 月 21 日与 12 月 26–29 日接连举办大型演唱会，印尼旅游部同步推出 15 家伙伴的活动旅游套餐。",
         "management_implication": "复盘马尼拉峰会与雅加达演唱会期间的政务、会议与跨城观演客流，把同类 MICE 与演唱会套餐复制到 2027 年东盟轮值主席国相关城市。",
         "target_section": "events_calendar",
         "severity": "medium",
         "sources": [
-          {"name": "ASEAN 秘书处", "url": null, "date": "2026-11-18"},
-          {"name": "印尼旅游部", "url": null, "date": "2026-11-21"}
+          {
+            "name": "ASEAN 秘书处",
+            "url": null,
+            "date": "2026-11-18"
+          },
+          {
+            "name": "印尼旅游部",
+            "url": null,
+            "date": "2026-11-21"
+          }
         ]
       }
     ]
@@ -123,7 +178,11 @@
         "policy_note": "1–9 月国际游客 3,230 万人次（+2.4%）；旅游年延长至 2027 年，官方目标 4,700 万人次，跨年度目标不与 2026 年进度直接比较。",
         "monthly_trend": [],
         "sources": [
-          {"name": "Tourism Malaysia / DOSM", "date": "2026-11-20", "url": null}
+          {
+            "name": "Tourism Malaysia / DOSM",
+            "date": "2026-11-20",
+            "url": null
+          }
         ]
       },
       {
@@ -151,16 +210,31 @@
           "driver_label": "入住率口径"
         },
         "submarkets": [
-          {"name": "巴厘岛", "occupancy_pct": 66.42, "period": "2026年9月"},
-          {"name": "雅加达", "occupancy_pct": 58.18, "period": "2026年9月"}
+          {
+            "name": "巴厘岛",
+            "occupancy_pct": 66.42,
+            "period": "2026年9月"
+          },
+          {
+            "name": "雅加达",
+            "occupancy_pct": 58.18,
+            "period": "2026年9月"
+          }
         ],
         "labor_cost_note": "雅加达 2027 年最低工资上调 7.1% 至 614 万印尼盾。",
         "policy_note": "1–9 月外国游客 1,201 万人次（+5.01%）；9 月星级酒店入住率全国 51.78%、巴厘岛 66.42%、雅加达 58.18%（BPS）。",
         "monthly_trend": [
-          {"month": "2026-09", "occupancy_pct": 51.78}
+          {
+            "month": "2026-09",
+            "occupancy_pct": 51.78
+          }
         ],
         "sources": [
-          {"name": "BPS（印尼中央统计局）", "date": "2026-11-01", "url": null}
+          {
+            "name": "BPS（印尼中央统计局）",
+            "date": "2026-11-01",
+            "url": null
+          }
         ]
       },
       {
@@ -180,7 +254,11 @@
         "policy_note": "1–10 月国际游客 1,950 万人次（+13.8%），完成全年 2,500 万目标的 78%；中国为最大客源国，约 440 万人次。",
         "monthly_trend": [],
         "sources": [
-          {"name": "越南国家旅游局（VNAT）", "date": "2026-11-06", "url": null}
+          {
+            "name": "越南国家旅游局（VNAT）",
+            "date": "2026-11-06",
+            "url": null
+          }
         ]
       },
       {
@@ -200,8 +278,16 @@
         "policy_note": "1–10 月入境 2,546 万人次（-4.59%），中国游客 424 万人次（+12.44%）；全年目标 3,150 万人次。11 月 15–21 日当周马来西亚赴泰游客同比下降 14.43%，泰南洪水拖累短期客流。",
         "monthly_trend": [],
         "sources": [
-          {"name": "泰国旅游与体育部（MOTS）", "date": "2026-11-24", "url": null},
-          {"name": "新海峡时报", "date": "2026-11-21", "url": null}
+          {
+            "name": "泰国旅游与体育部（MOTS）",
+            "date": "2026-11-24",
+            "url": null
+          },
+          {
+            "name": "新海峡时报",
+            "date": "2026-11-21",
+            "url": null
+          }
         ]
       },
       {
@@ -232,10 +318,19 @@
         "labor_cost_note": null,
         "policy_note": "10 月入境 140 万人次（+1%），1–10 月累计 1,400 万人次（-2%）；全年目标 1,700–1,800 万人次，按中值 1,750 万测算进度。10 月平均房价与 RevPAR 双创历史新高。",
         "monthly_trend": [
-          {"month": "2026-10", "arrivals_m": 1.4, "occupancy_pct": 85.0, "revpar": 340.49}
+          {
+            "month": "2026-10",
+            "arrivals_m": 1.4,
+            "occupancy_pct": 85.0,
+            "revpar": 340.49
+          }
         ],
         "sources": [
-          {"name": "新加坡旅游局 / CoStar", "date": "2026-11-17", "url": null}
+          {
+            "name": "新加坡旅游局 / CoStar",
+            "date": "2026-11-17",
+            "url": null
+          }
         ]
       },
       {
@@ -255,8 +350,16 @@
         "policy_note": "截至 11 月 4 日外国游客突破 500 万人次，全年目标 640 万人次；第 49 届东盟峰会 11 月 18 日在马尼拉闭幕；央行政策利率 5.50%。",
         "monthly_trend": [],
         "sources": [
-          {"name": "菲律宾旅游部（DOT）", "date": "2026-11-04", "url": null},
-          {"name": "Bangko Sentral ng Pilipinas", "date": "2026-10-22", "url": null}
+          {
+            "name": "菲律宾旅游部（DOT）",
+            "date": "2026-11-04",
+            "url": null
+          },
+          {
+            "name": "Bangko Sentral ng Pilipinas",
+            "date": "2026-10-22",
+            "url": null
+          }
         ]
       }
     ]
@@ -278,7 +381,9 @@
         "next_meeting_date": "2026-12-16",
         "stance": "tightening",
         "source": "Bank Indonesia",
-        "note": "加息 25 个基点稳汇率，推高本地项目融资成本"
+        "note": "加息 25 个基点稳汇率，推高本地项目融资成本",
+        "rate_month": "2026-11",
+        "observation_end_date": "2026-11-18"
       },
       {
         "iso": "PHL",
@@ -292,7 +397,8 @@
         "next_meeting_date": "2026-12-17",
         "stance": "tightening",
         "source": "Bangko Sentral ng Pilipinas",
-        "note": "单次加息 50 个基点，12 月 17 日再次议息"
+        "note": "单次加息 50 个基点，12 月 17 日再次议息",
+        "observation_end_date": "2026-10-22"
       },
       {
         "iso": "MYS",
@@ -340,7 +446,7 @@
         "iso": "IDN",
         "usd_rate": 18285,
         "asof": "2026-11-26",
-        "note": "2026 年 11 月一度跌至约 18,285 兑 1 美元的历史低点"
+        "note": "2026 年 11 月一度跌至约 18,229 兑 1 美元（11 月 24 日 ECB 日度口径），随后在 18,378 附近波动"
       }
     ],
     "fx_history": {},
@@ -351,7 +457,10 @@
         "label": "人工",
         "severity": "high",
         "summary": "马来西亚 2027 年 6 月起最低工资 2,000 令吉（+17.6%）；雅加达 2027 年最低工资 614 万印尼盾（+7.1%）。按人工占收入 24%、最低工资上调 17.6% 静态测算，约 4.2 个百分点的收入敏感度，未计分层工资结构。",
-        "markets": ["MYS", "IDN"],
+        "markets": [
+          "MYS",
+          "IDN"
+        ],
         "estimated_opex_impact_pct": 4.2
       },
       {
@@ -359,7 +468,12 @@
         "label": "能源",
         "severity": "high",
         "summary": "中东局势推高航油与电力成本，度假村与海岛物业的能源占收入比重更高；具体电价与油价以各物业采购合同为准。",
-        "markets": ["THA", "VNM", "PHL", "IDN"],
+        "markets": [
+          "THA",
+          "VNM",
+          "PHL",
+          "IDN"
+        ],
         "estimated_opex_impact_pct": null
       },
       {
@@ -367,7 +481,11 @@
         "label": "进口食材",
         "severity": "medium",
         "summary": "印尼盾跌至约 18,285、菲律宾比索走弱，抬高进口食材、酒水与设备的本币成本。",
-        "markets": ["IDN", "PHL", "VNM"],
+        "markets": [
+          "IDN",
+          "PHL",
+          "VNM"
+        ],
         "estimated_opex_impact_pct": null
       },
       {
@@ -375,7 +493,11 @@
         "label": "融资",
         "severity": "high",
         "summary": "印尼 6.00%、菲律宾 5.50%、马来西亚 2.75%；存量贷款重定价与新建造价同时上行，翻牌与改造项目的回收期普遍拉长。",
-        "markets": ["IDN", "PHL", "MYS"],
+        "markets": [
+          "IDN",
+          "PHL",
+          "MYS"
+        ],
         "estimated_opex_impact_pct": null
       }
     ],
@@ -417,36 +539,60 @@
         "group_id": "marriott",
         "group_name": "万豪国际",
         "latest_moves": "与越南太阳集团（Sun Group）合作 10 家酒店、约 4,500 间客房；新山 JW 万豪 410 间目标 12 月 1 日开业，业主为杨忠礼（YTL）集团；RTS Link 当前预计 2027 年 2 月通车。",
-        "key_partners": ["Sun Group", "YTL 杨忠礼集团"],
-        "markets": ["VNM", "MYS"]
+        "key_partners": [
+          "Sun Group",
+          "YTL 杨忠礼集团"
+        ],
+        "markets": [
+          "VNM",
+          "MYS"
+        ]
       },
       {
         "group_id": "hilton",
         "group_name": "希尔顿集团",
         "latest_moves": "吉隆坡华尔道夫 268 间套房于 10 月 30 日开业；吉隆坡康莱德 481 间目标 12 月中旬开业（订房自 2027 年 2 月 1 日起）；新加坡 NoMad 173 间（与 UOL 合作开发）计划 12 月 1 日开业。",
-        "key_partners": ["UOL"],
-        "markets": ["MYS", "SGP"]
+        "key_partners": [
+          "UOL"
+        ],
+        "markets": [
+          "MYS",
+          "SGP"
+        ]
       },
       {
         "group_id": "accor",
         "group_name": "雅高集团",
         "latest_moves": "与越南太阳集团合作项目涉及约 5,300 间客房；民丹岛 Mövenpick Resort & Spa Bintan Lagoon（408 间）已于 8 月 12 日开业。",
-        "key_partners": ["Sun Group"],
-        "markets": ["VNM", "IDN"]
+        "key_partners": [
+          "Sun Group"
+        ],
+        "markets": [
+          "VNM",
+          "IDN"
+        ]
       },
       {
         "group_id": "ihg",
         "group_name": "洲际酒店集团",
         "latest_moves": "以 voco 存量翻牌、智选假日与洲际度假双线推进越南、泰国与印尼；本月无新增可核验房量披露。",
         "key_partners": [],
-        "markets": ["VNM", "THA", "IDN"]
+        "markets": [
+          "VNM",
+          "THA",
+          "IDN"
+        ]
       },
       {
         "group_id": "hyatt",
         "group_name": "凯悦酒店集团",
         "latest_moves": "以柏悦、君悦、Alila 与 The Standard 覆盖奢华与生活方式，重点在泰国、印尼与越南；本月无新增可核验房量披露。",
         "key_partners": [],
-        "markets": ["THA", "IDN", "VNM"]
+        "markets": [
+          "THA",
+          "IDN",
+          "VNM"
+        ]
       }
     ],
     "sea_local_groups": [
@@ -454,21 +600,38 @@
         "group_id": "minor",
         "group_name": "美诺酒店",
         "latest_moves": "以安纳塔拉与安凡尼双品牌覆盖泰国度假与城市节点，持续由重资产向轻资产管理转型；东南亚度假村仍是其核心现金流。",
-        "markets": ["THA", "VNM", "IDN", "MYS", "LAO"],
+        "markets": [
+          "THA",
+          "VNM",
+          "IDN",
+          "MYS",
+          "LAO"
+        ],
         "view_note": "公开集团底库 / 行业跟踪视角，未采用未公开经营数据。"
       },
       {
         "group_id": "ascott",
         "group_name": "雅诗阁",
         "latest_moves": "以 Ascott、Citadines、lyf 与 Oakwood 覆盖服务式公寓与长短租，在新加坡、越南、印尼与泰国承接跨国企业外派与中资长住需求。",
-        "markets": ["SGP", "IDN", "VNM", "THA", "MYS", "PHL"],
+        "markets": [
+          "SGP",
+          "IDN",
+          "VNM",
+          "THA",
+          "MYS",
+          "PHL"
+        ],
         "view_note": "公开集团底库 / 行业跟踪视角，未采用未公开经营数据。"
       },
       {
         "group_id": "archipelago",
         "group_name": "群岛酒店集团",
         "latest_moves": "以 Aston、favehotel 与 Harper 深耕印尼二三线城市，在中端与经济型赛道具备本地化运营与分销优势。",
-        "markets": ["IDN", "MYS", "PHL"],
+        "markets": [
+          "IDN",
+          "MYS",
+          "PHL"
+        ],
         "view_note": "公开集团底库 / 行业跟踪视角，未采用未公开经营数据。"
       }
     ],
@@ -478,35 +641,47 @@
         "group_name": "华住集团",
         "latest_moves": "吉隆坡市中心全季酒店 101 间计划 2026Q4 开业；同时在芭堤雅与老挝布局，以全季与城际验证海外中端模型。",
         "entry_model": "轻资产直营/加盟标杆",
-        "markets": ["MYS", "THA", "LAO"]
+        "markets": [
+          "MYS",
+          "THA",
+          "LAO"
+        ]
       },
       {
         "group_id": "atour",
         "group_name": "亚朵集团",
         "latest_moves": "2026Q3 末门店达 2,288 家；海外仍以新加坡等门户城市的产品验证为主，尚未形成东南亚规模化网络。",
         "entry_model": "中高端生活方式加盟 + 零售第二曲线",
-        "markets": ["SGP"]
+        "markets": [
+          "SGP"
+        ]
       },
       {
         "group_id": "greentree",
         "group_name": "格林酒店集团",
         "latest_moves": "10 月 23 日以品牌授权方式在新山试营业 206 间客房，为东南亚首店，处于单点验证阶段。",
         "entry_model": "品牌授权 + 特许加盟",
-        "markets": ["MYS"]
+        "markets": [
+          "MYS"
+        ]
       },
       {
         "group_id": "dossen",
         "group_name": "东呈集团",
         "latest_moves": "以 60–100 间存量物业的小体量加盟模型试水马来西亚、泰国与越南二线城市，强调单店回本周期。",
         "entry_model": "小体量加盟 + 供应链输出",
-        "markets": ["MYS", "THA", "VNM"]
+        "markets": [
+          "MYS",
+          "THA",
+          "VNM"
+        ]
       }
     ],
     "other_notable_moves": []
   },
   "supply_pipeline": {
     "overview": "本月观察名单未新增越南与泰国项目；马来西亚吉隆坡、新山与印尼雅加达/二线城市是 2026Q4–2027Q1 高端与中高端新开最密集区域，新加坡以生活方式奢华补位。",
-    "window_label": "2026年10月27日至11月26日（含月末补录）",
+    "window_label": "2026年10月27日至11月30日",
     "month_highlights": [
       {
         "date": "2026-10-30",
@@ -958,16 +1133,86 @@
       }
     ],
     "city_supply_summary": [
-      {"city": "吉隆坡", "country_iso": "MYS", "country_zh": "马来西亚", "projects": 2, "rooms": 781, "dominant_tier": "奢华"},
-      {"city": "新山", "country_iso": "MYS", "country_zh": "马来西亚", "projects": 1, "rooms": 410, "dominant_tier": "奢华"},
-      {"city": "梳邦", "country_iso": "MYS", "country_zh": "马来西亚", "projects": 1, "rooms": 280, "dominant_tier": "中高端"},
-      {"city": "亚庇", "country_iso": "MYS", "country_zh": "马来西亚", "projects": 1, "rooms": 275, "dominant_tier": "中端"},
-      {"city": "三宝垄", "country_iso": "IDN", "country_zh": "印度尼西亚", "projects": 1, "rooms": 270, "dominant_tier": "中高端"},
-      {"city": "芝卡朗", "country_iso": "IDN", "country_zh": "印度尼西亚", "projects": 1, "rooms": 239, "dominant_tier": "中高端"},
-      {"city": "巴厘岛", "country_iso": "IDN", "country_zh": "印度尼西亚", "projects": 1, "rooms": 225, "dominant_tier": "生活方式"},
-      {"city": "槟城", "country_iso": "MYS", "country_zh": "马来西亚", "projects": 1, "rooms": 195, "dominant_tier": "中高端"},
-      {"city": "棉兰", "country_iso": "IDN", "country_zh": "印度尼西亚", "projects": 1, "rooms": 191, "dominant_tier": "中高端"},
-      {"city": "新加坡", "country_iso": "SGP", "country_zh": "新加坡", "projects": 1, "rooms": 173, "dominant_tier": "生活方式"}
+      {
+        "city": "吉隆坡",
+        "country_iso": "MYS",
+        "country_zh": "马来西亚",
+        "projects": 2,
+        "rooms": 781,
+        "dominant_tier": "奢华"
+      },
+      {
+        "city": "新山",
+        "country_iso": "MYS",
+        "country_zh": "马来西亚",
+        "projects": 1,
+        "rooms": 410,
+        "dominant_tier": "奢华"
+      },
+      {
+        "city": "梳邦",
+        "country_iso": "MYS",
+        "country_zh": "马来西亚",
+        "projects": 1,
+        "rooms": 280,
+        "dominant_tier": "中高端"
+      },
+      {
+        "city": "亚庇",
+        "country_iso": "MYS",
+        "country_zh": "马来西亚",
+        "projects": 1,
+        "rooms": 275,
+        "dominant_tier": "中端"
+      },
+      {
+        "city": "三宝垄",
+        "country_iso": "IDN",
+        "country_zh": "印度尼西亚",
+        "projects": 1,
+        "rooms": 270,
+        "dominant_tier": "中高端"
+      },
+      {
+        "city": "芝卡朗",
+        "country_iso": "IDN",
+        "country_zh": "印度尼西亚",
+        "projects": 1,
+        "rooms": 239,
+        "dominant_tier": "中高端"
+      },
+      {
+        "city": "巴厘岛",
+        "country_iso": "IDN",
+        "country_zh": "印度尼西亚",
+        "projects": 1,
+        "rooms": 225,
+        "dominant_tier": "生活方式"
+      },
+      {
+        "city": "槟城",
+        "country_iso": "MYS",
+        "country_zh": "马来西亚",
+        "projects": 1,
+        "rooms": 195,
+        "dominant_tier": "中高端"
+      },
+      {
+        "city": "棉兰",
+        "country_iso": "IDN",
+        "country_zh": "印度尼西亚",
+        "projects": 1,
+        "rooms": 191,
+        "dominant_tier": "中高端"
+      },
+      {
+        "city": "新加坡",
+        "country_iso": "SGP",
+        "country_zh": "新加坡",
+        "projects": 1,
+        "rooms": 173,
+        "dominant_tier": "生活方式"
+      }
     ],
     "structural_trends": {
       "branded_residences_note": "泰国与越南持续领跑亚太品牌公寓供应（C9 Hotelworks 口径），高端度假村普遍采用酒店+住宅双轮回款；本月马来西亚高端项目仍以纯酒店为主。",
@@ -991,27 +1236,28 @@
         "currency": "SGD",
         "deal_value_local": 468800000,
         "deal_value_display": "4.688 亿新元",
-        "deal_value_usd_m": 349.9,
+        "deal_value_usd_m": 366.7,
         "price_per_key_local": 986947,
         "price_per_key_display": "约 98.69 万新元/间",
-        "price_per_key_usd_k": 736.5,
+        "price_per_key_usd_k": 772.1,
         "deal_type": "acquisition",
         "deal_type_label": "资产收购",
         "buyer": "城市发展酒店信托（CDLHT）",
-        "seller": null,
+        "seller": "CDL Aquila Pte. Ltd.",
         "expected_close": "2027年第一季度",
         "conversion_lead": false,
         "conversion_note": "新加坡门户核心资产定价锚，验证机构对高 ADR 城市的长期溢价认可。",
         "summary": "CDLHT 将以每间客房约 98.69 万新元收购该 475 间房酒店，预计 2027Q1 完成交割。",
         "source_name": "城市发展酒店信托（新交所公告）",
         "source_url": "https://investor.cdlht.com/newsroom/20261110_235332_J85_ZLIKS8I3HON4IZNP.2.pdf",
-        "fx_usd_rate": 1.34,
-        "fx_rate_basis": "交易公告时点参考汇率，1 新元≈0.7463 美元",
-        "last_verified": "2026-11-30"
+        "fx_usd_rate": 1.2783,
+        "fx_rate_basis": "2026-11-10 公告日 ECB 参考汇率",
+        "last_verified": "2026-11-30",
+        "fx_note": "美元换算按 1 美元≈1.2783 新元（2026-11-10 ECB）"
       },
       {
         "id": "tx-202611-tha-royal-orchid-sheraton",
-        "date": "2026-11",
+        "date": "2026-10",
         "property_name": "曼谷皇家兰花喜来登酒店",
         "country_iso": "THA",
         "country_zh": "泰国",
@@ -1021,24 +1267,25 @@
         "currency": "THB",
         "deal_value_local": 5300000000,
         "deal_value_display": "53 亿泰铢",
-        "deal_value_usd_m": 154.1,
+        "deal_value_usd_m": 157.1,
         "price_per_key_local": null,
         "price_per_key_display": null,
-        "price_per_key_usd_k": null,
+        "price_per_key_usd_k": 216.4,
         "deal_type": "acquisition",
         "deal_type_label": "资产收购",
         "buyer": "Orchid Hospitality（SC Capital Partners 创始人 Suchad Chiaranussati）",
-        "seller": null,
-        "expected_close": null,
+        "seller": "GROREIT（ONE Asset Management 管理，MFC 受托）",
+        "expected_close": "待法院禁令裁决",
         "conversion_lead": false,
         "conversion_note": "单体地标资产，买家为 SC Capital 创始人 Suchad 旗下主体，短期以资产持有与运营优化为主；单房价按约 726 间测算。",
-        "summary": "曼谷皇家兰花喜来登酒店（约 726 间）以 53 亿泰铢成交，买家为 Orchid Hospitality（SC Capital 创始人 Suchad Chiaranussati）。",
+        "summary": "曼谷皇家兰花喜来登酒店（约 726 间）于 10 月 30 日签署 53 亿泰铢买卖协议并收取 1 亿泰铢定金；原业主 ROH 申请初步禁令，法院要求 12 月 1 日前存入 48.73 亿泰铢保证金，交割尚未完成。",
         "source_name": "Bangkok Post / Mingtiandi",
-        "source_url": null,
+        "source_url": "https://www.kaohooninternational.com/markets/595414",
         "rooms_note": "约 726 间（酒店公开房量口径，交易披露未单列）",
-        "fx_usd_rate": 34.4,
-        "fx_rate_basis": "交易披露时点参考汇率",
-        "last_verified": "2026-11-30"
+        "fx_usd_rate": 33.73,
+        "fx_rate_basis": "2026-10-30 签约日 ECB 参考汇率",
+        "last_verified": "2026-11-30",
+        "fx_note": "美元换算按 1 美元≈33.73 泰铢（2026-10-30 ECB）"
       },
       {
         "id": "tx-202611-mys-oriental-three-hotels",
@@ -1059,10 +1306,10 @@
         "deal_type": "acquisition",
         "deal_type_label": "资产收购",
         "buyer": "东方控股（Oriental Holdings）",
-        "seller": null,
+        "seller": "Boon Siew Sdn Bhd / Boon Siew Development",
         "expected_close": "已于 2026年8–10月分批完成交割",
         "conversion_lead": true,
-        "conversion_note": "买家为马来西亚上市综合企业，3 家存量酒店具备翻牌或引入管理合同的谈判空间；协议 2025 年 11 月签署、2026 年 8–10 月完成交割，不是本月新交易。",
+        "conversion_note": "3 家酒店已确定翻牌为 Ascott Batu Ferringhi / Oakwood Georgetown / FOX Hotel Langkawi，雅诗阁运营，2027H2–2028H1 分批重开；不是待谈判。",
         "summary": "东方控股以 4.11 亿令吉收购 3 家酒店（合计 987 间），协议 2025 年 11 月签署，2026 年 8–10 月完成交割。",
         "source_name": "HVS / Hospitality Net",
         "source_url": "https://www.hospitalitynet.org/news/4135208/hvs-asia-pacific-hospitality-newsletter-week-ending-30-october-2026",
@@ -1070,7 +1317,7 @@
         "closed_date": "2026-08 至 2026-10",
         "rooms_note": "三家酒店分别为 365、340、282 间",
         "fx_usd_rate": 4.18,
-        "fx_rate_basis": "交易披露时点参考汇率",
+        "fx_rate_basis": "2025-11 签约时点参考汇率",
         "last_verified": "2026-11-30"
       },
       {
@@ -1085,29 +1332,42 @@
         "currency": "SGD",
         "deal_value_local": 260000000,
         "deal_value_display": "逾 2.6 亿新元",
-        "deal_value_usd_m": 194.0,
+        "deal_value_usd_m": 203.4,
         "price_per_key_local": null,
         "price_per_key_display": "逾 194 万新元/间",
-        "price_per_key_usd_k": null,
+        "price_per_key_usd_k": 1517.9,
         "deal_type": "acquisition",
         "deal_type_label": "资产收购",
         "buyer": "未具名家族办公室（买家名称未披露）",
-        "seller": null,
+        "seller": "Sunray Singapore（NINECO+）",
         "expected_close": null,
         "conversion_lead": false,
         "conversion_note": "交易金额为公开披露下限，单房价按下限测算；买家类型为家族办公室，具体名称未披露。",
         "summary": "新加坡 QT 酒店（134 间）以逾 2.6 亿新元售予一家未具名家族办公室，单房价逾 194 万新元。",
         "source_name": "EdgeProp",
         "source_url": "https://www.edgeprop.sg/property-news/sunray-sells-qt-singapore-heritage-hotel-family-office-over-260-mil",
-        "fx_usd_rate": 1.34,
-        "fx_rate_basis": "交易披露时点参考汇率，1 新元≈0.7463 美元",
-        "last_verified": "2026-11-30"
+        "fx_usd_rate": 1.2783,
+        "fx_rate_basis": "2026-11-10 公告日 ECB 参考汇率",
+        "last_verified": "2026-11-30",
+        "fx_note": "美元换算按 1 美元≈1.2783 新元（2026-11-10 ECB）"
       }
     ],
     "investment_models": [
-      {"key": "acquisition", "label": "资产收购", "desc": "收购门户城市的标志性资产，锁定高 ADR 长期现金流。"},
-      {"key": "management", "label": "管理合同", "desc": "将本土业主物业资产与国际/中资运营商品牌及会员体系结合。"},
-      {"key": "conversion", "label": "改造 / 换牌", "desc": "将现有存量酒店更换为新品牌并重新定位，规避新建周期与造价风险。"}
+      {
+        "key": "acquisition",
+        "label": "资产收购",
+        "desc": "收购门户城市的标志性资产，锁定高 ADR 长期现金流。"
+      },
+      {
+        "key": "management",
+        "label": "管理合同",
+        "desc": "将本土业主物业资产与国际/中资运营商品牌及会员体系结合。"
+      },
+      {
+        "key": "conversion",
+        "label": "改造 / 换牌",
+        "desc": "将现有存量酒店更换为新品牌并重新定位，规避新建周期与造价风险。"
+      }
     ],
     "jinjiang_implication": "优先跟进东方控股这类多物业打包买家，用锦江之星、7 天优品与康铂组合提案翻牌；新加坡与曼谷的核心资产价格已高，锦江不宜追价，应把资本转向马来西亚与越南的存量改造。"
   },
@@ -1199,11 +1459,11 @@
         "city": "马尼拉",
         "category": "summit",
         "category_label": "峰会与政务",
-        "start_date": "2026-11-18",
-        "end_date": "2026-11-18",
+        "start_date": "2026-11-15",
+        "end_date": "2026-11-17",
         "status": "completed",
         "expected_attendance": "东盟十国领导人及对话伙伴代表团",
-        "summary": "第 49 届东盟峰会 11 月 18 日在马尼拉闭幕，马尼拉核心区酒店在会期承接政务与商务客流。",
+        "summary": "第 49 届东盟峰会及系列会议于 11 月 15–17 日在马尼拉举行。",
         "opportunity": "复盘会期房价与客源结构，把政务、会议套餐复制到 2027 年轮值主席国相关城市。",
         "source_name": "ASEAN 秘书处"
       },
@@ -1322,7 +1582,14 @@
   },
   "jinjiang_focus": {
     "overview": "锦江酒店在老挝开出东南亚首家锦江都城，马来西亚迪沙鲁 Renjoy 与雅加达 7 天优品持续推进；卢浮与丽笙在会员打通、门店翻新与高端签约上同步发力。",
-    "sea_six_brands": ["Ginco", "Renjoy", "锦江都城 Metropolo", "锦江之星 Jinjiang Inn", "麗枫 Lavande", "7天优品 7 Days Premium"],
+    "sea_six_brands": [
+      "Ginco",
+      "Renjoy",
+      "锦江都城 Metropolo",
+      "锦江之星 Jinjiang Inn",
+      "麗枫 Lavande",
+      "7天优品 7 Days Premium"
+    ],
     "sea_projects": [
       {
         "hotel_name": "琅勃拉邦锦江都城酒店",
@@ -1416,15 +1683,45 @@
     ]
   },
   "sources_index": [
-    {"name": "各国旅游局与中央统计局（Tourism Malaysia/DOSM、MOTS、VNAT、BPS、STB、DOT）", "category": "需求与业绩"},
-    {"name": "CoStar", "category": "酒店业绩"},
-    {"name": "Bank Indonesia / Bangko Sentral ng Pilipinas / Bank Negara Malaysia / Bank of Thailand", "category": "宏观与利率"},
-    {"name": "东盟秘书处", "category": "区域经济"},
-    {"name": "Hilton / Marriott International / Accor / IHG / Hyatt", "category": "竞争格局"},
-    {"name": "CDL Hospitality Trusts（新交所公告）/ SC Capital / The Edge Singapore", "category": "投资与交易"},
-    {"name": "C9 Hotelworks / JLL / CBRE / HVS", "category": "行业研究"},
-    {"name": "泰国气象厅 / 新海峡时报", "category": "风险"},
-    {"name": "锦江酒店 / 卢浮酒店集团 / 丽笙酒店集团", "category": "锦江动态"},
-    {"name": "GreenTree Hospitality Group / 华住集团 / 亚朵集团", "category": "中资竞品"}
+    {
+      "name": "各国旅游局与中央统计局（Tourism Malaysia/DOSM、MOTS、VNAT、BPS、STB、DOT）",
+      "category": "需求与业绩"
+    },
+    {
+      "name": "CoStar",
+      "category": "酒店业绩"
+    },
+    {
+      "name": "Bank Indonesia / Bangko Sentral ng Pilipinas / Bank Negara Malaysia / Bank of Thailand",
+      "category": "宏观与利率"
+    },
+    {
+      "name": "东盟秘书处",
+      "category": "区域经济"
+    },
+    {
+      "name": "Hilton / Marriott International / Accor / IHG / Hyatt",
+      "category": "竞争格局"
+    },
+    {
+      "name": "CDL Hospitality Trusts（新交所公告）/ SC Capital / The Edge Singapore",
+      "category": "投资与交易"
+    },
+    {
+      "name": "C9 Hotelworks / JLL / CBRE / HVS",
+      "category": "行业研究"
+    },
+    {
+      "name": "泰国气象厅 / 新海峡时报",
+      "category": "风险"
+    },
+    {
+      "name": "锦江酒店 / 卢浮酒店集团 / 丽笙酒店集团",
+      "category": "锦江动态"
+    },
+    {
+      "name": "GreenTree Hospitality Group / 华住集团 / 亚朵集团",
+      "category": "中资竞品"
+    }
   ]
 }

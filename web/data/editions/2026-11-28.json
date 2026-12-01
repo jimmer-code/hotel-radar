@@ -1,0 +1,1657 @@
+{
+  "schema_version": 1,
+  "edition": "2026-11-28",
+  "generated_at": "2026-11-27T23:23:05Z",
+  "window_hours": 48,
+  "summary": {
+    "headline": "希尔顿富国岛打包落子，东南亚签约与航空运力同向扩张",
+    "overview": "今日主线是东南亚多点落地：富国岛以多品牌打包推进度假供给，雅加达补进中端，柔佛出现区域首店，马尼拉则是奢华物业重启。中国境内一侧是北京东直门的高端酒店开业。需求端的变量落在印度客源签证安排能否续期上，航空侧则在长途机队与机场、维修设施上继续投入。",
+    "metrics": {
+      "stories_count": 20,
+      "sea_stories_count": 13,
+      "new_signings_count": 3,
+      "operating_signals_count": 12,
+      "sources_ok": 14,
+      "sources_total": 14
+    }
+  },
+  "stories": [
+    {
+      "event_key": "hilton-vnm-397666",
+      "title": "希尔顿与太阳集团在富国岛签约四家酒店，共2,369间客房",
+      "summary": "希尔顿与越南私营综合开发商太阳集团（Sun Group）签署协议，在富国岛开发四家酒店，合计 2,369 间客房，全部进入希尔顿在该岛的开发管道。双方越南合作由此扩大到 10 家酒店、覆盖九个希尔顿品牌、管道超过 5,000 间客房。四家酒店的具体品牌、开业时间与投资金额未披露。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 90,
+      "heat": 85,
+      "heat_trend": "new",
+      "sea_relevance": 97,
+      "is_deep": true,
+      "evidence_level": "strong",
+      "country_iso": "VNM",
+      "country_zh": "越南",
+      "city": "富国岛",
+      "lat": 10.2899,
+      "lng": 103.984,
+      "groups": [
+        "hilton"
+      ],
+      "group_names": [
+        "希尔顿集团"
+      ],
+      "brands": [],
+      "tier": "upper_upscale",
+      "published_at": "2026-11-27T05:48:10Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "富国岛四家酒店合计 2,369 间客房",
+        "双方越南合作扩大到 10 家酒店、九个品牌",
+        "越南合作管道合计超过 5,000 间客房"
+      ],
+      "outbound_angle": "对出海酒管的启示：与本地头部综合体开发商做集团层面的多店打包，比逐店竞标更容易一次性拿到海岛核心度假带的多个落位。",
+      "iata_code": "PQC",
+      "deep_analysis": {
+        "read_minutes": 5,
+        "lede": "希尔顿与越南太阳集团在富国岛一次打包四家酒店、2,369 间客房，是观察越南海岛度假赛道业主结构与品牌梯度分层的关键样本。",
+        "deal_structure": "已核验事实：希尔顿与越南私营综合开发商太阳集团（Sun Group）签署协议，在富国岛开发四家酒店，合计 2,369 间客房；双方越南合作由此扩大到 10 家酒店、覆盖九个希尔顿品牌、管道超过 5,000 间客房。素材未披露四家酒店各自的品牌归属、开业时间与投资金额，也未说明采用委托管理还是特许经营。商业逻辑推演：这类集团对集团的打包签约通常先在总部层面锁定战略框架，再逐店落地管理或特许合同；业主侧出地、出资本与筹建管理，品牌侧出标准、分销与会员体系，现金流按基础管理费加激励管理费切分，若走特许路径则转为一次性费用加持续性权利金。\n\n单店经济模型推演：四家酒店合计 2,369 间客房，属于大体量的度假配套组合，单体规模偏大意味着公区、餐饮与后勤面积被摊薄，单房造价的相对可控性优于城市商务酒店，但对开业初期的爬坡速度更为敏感。富国岛是海岛目的地，筹建周期受建材、机电设备进场与交通运输节奏制约，客源以航空抵达的度假客为主，淡旺季波动明显，因此品牌方在合同里通常更看重开业时点、最低运营标准与业绩测试条款，而非单纯的房间数扩张。",
+        "competitive_impact": "越南度假市场的存量格局可分三层：第一层是国际五大巨头，万豪、洲际、雅高在岘港、芽庄、富国岛均有度假组合，进入早、品牌覆盖广；第二层是东南亚本土龙头与越南本地综合体开发商的自有品牌，掌握核心地段与本地客源；第三层是区域单体度假村，靠价格与渠道灵活性生存。已核验的是希尔顿在越南的管道此次达到 10 家酒店、超 5,000 间客房，说明其越南布局仍处扩张期，路径是靠绑定头部业主快速补位，而非逐店竞标。\n\n推演影响：富国岛可用的临海地块与合规业主池有限，与太阳集团形成多店深度绑定后，希尔顿在该岛核心度假带的排他性增强，后来者在同一综合体内部落位的难度上升。定价权方面，多品牌梯度可覆盖不同价位带，压缩区域单体度假村的价格空间；客源分流上，集团会员体系与全球分销会把长途度假客优先导入自有组合，对本地单体形成持续挤压。但四家酒店品牌尚未披露，品牌梯度能否真正互补仍需观察。",
+        "china_playbook": "第一步选址与物业筛选：优先切富国岛、岘港、芽庄这类有国际航线支撑的度假目的地，合作对象选已取得土地与规划许可的本地综合体开发商，物业以能摊薄公区成本的大盘度假项目为主；改造模型上优先看已封顶或半成品项目，缩短从签约到开业的周期，避免从零拿地。\n\n第二步切入架构：以轻资产输出为主，先用管理合同拿下地标店做样板，再以特许或合资公司形式区域复制；供应链上把客房 FF&E、模块化卫浴与智能客控从国内集采出口，压低单房造价并锁定交付节奏；分销上与国内 OTA、包机商与直客渠道打通，把中国及东北亚客源导入。\n\n第三步测算标尺：以每间客房造价、稳定期 GOP 率、管理费收入占比与业主回本年限为核心指标，同时把淡旺季 RevPAR 波动与越南盾汇率敞口纳入压力测试，避免用单年旺季数据做投资决策。",
+        "risk_redlines": "选址与合规红线：海岛项目须核实临海建设退线、环评与建筑密度指标；越南外资酒店经营涉及投资登记证与土地使用权，土地为有限年限使用而非永久产权，租期、续期与提前终止条款必须写进合同；品牌落地前还要确认消防、电梯与无障碍验收标准与国内的差异。\n\n工程与资金红线：半成品改造常见隐性整改包括机电容量不足、结构荷载与防水层失效，须在签约前完成第三方工程尽调并设定整改责任与费用上限；同时评估越南盾汇率波动、业主资金链与分期付款节点，客源过度集中于单一市场或单一包机渠道的项目，应设置最低业绩测试与退出条款。",
+        "evidence_points": [
+          {
+            "claim": "希尔顿与太阳集团签署协议，在富国岛开发四家酒店，合计 2,369 间客房",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          },
+          {
+            "claim": "双方越南合作扩大到 10 家酒店、覆盖九个希尔顿品牌、超过 5,000 间客房",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          },
+          {
+            "claim": "希尔顿与 Sun Group 签署四家富国岛酒店协议",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "TTG Asia",
+          "tier": "T1",
+          "title": "Hilton, Sun Group expand Phu Quoc portfolio with four new hotel signings",
+          "url": "https://www.ttgasia.com/2026/11/27/hilton-sun-group-expand-phu-quoc-portfolio-with-four-new-hotel-signings/",
+          "published_at": "2026-11-27T05:48:10Z",
+          "link_status": "direct"
+        },
+        {
+          "name": "Hotel Management Network",
+          "tier": "T1",
+          "title": "Hilton, Sun Group sign four hotel agreements in Phu Quoc, Vietnam",
+          "url": "https://www.hotelmanagement-network.com/news/hilton-sun-group-sign-four-hotel-agreements-in-phu-quoc-vietnam/",
+          "published_at": "2026-11-26T09:16:19Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "USA",
+      "origin_city": "美国总部",
+      "origin_lat": 39.8283,
+      "origin_lng": -98.5795,
+      "id": "st-20261128-01"
+    },
+    {
+      "event_key": "accor-idn-4aad67",
+      "title": "雅高在雅加达开出美居酒店，166间客房",
+      "summary": "雅高宣布在印度尼西亚雅加达开出美居（Mercure）雅加达 Thamrin 酒店，共 166 间客房。业主方、投资金额与具体开业日期未披露。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 82,
+      "heat": 66,
+      "heat_trend": "up",
+      "sea_relevance": 95,
+      "is_deep": false,
+      "evidence_level": "strong",
+      "country_iso": "IDN",
+      "country_zh": "印度尼西亚",
+      "city": "雅加达",
+      "lat": -6.2088,
+      "lng": 106.8456,
+      "groups": [
+        "accor"
+      ],
+      "group_names": [
+        "雅高集团"
+      ],
+      "brands": [
+        "Mercure"
+      ],
+      "tier": "upscale",
+      "published_at": "2026-11-27T10:14:54Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 2,
+      "key_facts": [
+        "品牌为雅高旗下美居（Mercure）",
+        "开业地点为印度尼西亚雅加达",
+        "酒店共 166 间客房"
+      ],
+      "outbound_angle": null,
+      "iata_code": "CGK",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Hotel Management Network",
+          "tier": "T1",
+          "title": "Accor opens Mercure Jakarta Thamrin in Indonesia",
+          "url": "https://www.hotelmanagement-network.com/news/accor-opens-mercure-jakarta-thamrin-in-indonesia/",
+          "published_at": "2026-11-27T10:14:54Z",
+          "link_status": "direct"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Mercure Jakarta Thamrin Opens in Indonesia",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9jYml0Y2FBQ2lrWXBpUVd3UlFvSjR1WUt2Mklycjg2emRybVlOTUh2ZEFCTkxyNWpJTTd5QndGbEFBZGoyQ0o4bWJ2MjQ0bGdTaW96dlJaRHl5enpTZjRIa0xtbUZOeUp3U29VV1RpVEhYVnFCRlE?oc=5",
+          "published_at": "2026-11-26T11:10:35Z",
+          "via": "东南亚酒店签约与开业（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": "FRA",
+      "origin_city": "法国总部",
+      "origin_lat": 46.2276,
+      "origin_lng": 2.2137,
+      "id": "st-20261128-02"
+    },
+    {
+      "event_key": "ihg-mys-8351b9",
+      "title": "洲际在马来西亚柔佛开出voco Muar酒店",
+      "summary": "洲际酒店集团（IHG）在马来西亚柔佛州开出 voco Muar 酒店，为该集团在当地的首家物业。客房数、业主方与投资金额未披露。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 80,
+      "heat": 60,
+      "heat_trend": "new",
+      "sea_relevance": 94,
+      "is_deep": false,
+      "evidence_level": "moderate",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": "新山",
+      "lat": 1.4927,
+      "lng": 103.7414,
+      "groups": [
+        "ihg"
+      ],
+      "group_names": [
+        "洲际酒店集团"
+      ],
+      "brands": [
+        "voco Hotels"
+      ],
+      "tier": "upscale",
+      "published_at": "2026-11-27T05:59:00Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "品牌为洲际旗下 voco",
+        "该酒店为洲际在当地的首家物业",
+        "地点位于马来西亚柔佛州"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Hotel Management Network",
+          "tier": "T1",
+          "title": "IHG expands in Malaysia with official opening of voco Muar",
+          "url": "https://www.hotelmanagement-network.com/news/ihg-expands-in-malaysia-with-official-opening-of-voco-muar/",
+          "published_at": "2026-11-27T05:59:00Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "GBR",
+      "origin_city": "英国总部",
+      "origin_lat": 55.3781,
+      "origin_lng": -3.436,
+      "id": "st-20261128-03"
+    },
+    {
+      "event_key": "hotel-market-phl-41a8f5",
+      "title": "文华东方马尼拉酒店在马卡蒂阿亚拉三角区重新开业",
+      "summary": "文华东方马尼拉酒店在菲律宾马卡蒂阿亚拉三角区重新开业。客房数、业主方与重新开业的具体日期未披露。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 80,
+      "heat": 65,
+      "heat_trend": "new",
+      "sea_relevance": 92,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "PHL",
+      "country_zh": "菲律宾",
+      "city": "马尼拉",
+      "lat": 14.5995,
+      "lng": 120.9842,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "luxury",
+      "published_at": "2026-11-27T10:38:49Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "酒店位于马卡蒂阿亚拉三角区",
+        "事件为文华东方马尼拉酒店重新开业"
+      ],
+      "outbound_angle": null,
+      "iata_code": "MNL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Mandarin Oriental Manila Reopens in Ayala Triangle, Makati",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMVo4U3hnSlBrazZSaDhPVnZVTWRhbENhTUVTYVZ3eVp0aExYYWlEYWR6eXZkWWt2eEJsS2lIdVhzaXRZbnNYZGxEYnRoaUFzSVlOUDZhVlBzTnN1R3U4V0hFanM3Z0JSajk3S1Z6bFV4S2lFUFBkTTA3aE1DZ1hWM21EdVowMDkzNWxXOWFybHBSa2p5?oc=5",
+          "published_at": "2026-11-27T10:38:49Z",
+          "via": "东南亚酒店签约与开业（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-04"
+    },
+    {
+      "event_key": "hotel-market-mys-e91dc6",
+      "title": "马来西亚航空集团承诺订购10架波音787-10",
+      "summary": "马来西亚航空集团承诺订购 10 架波音 787-10，并持有额外 6 架的选择权。交付时间与交易金额未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 79,
+      "heat": 58,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-27T05:57:20Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "承诺订购 10 架波音 787-10",
+        "另持有 6 架选择权",
+        "交付时间与金额未披露"
+      ],
+      "outbound_angle": "对出海酒管的启示：该宽体机订单说明马来西亚长途运力在扩张，可当作当地目的地中长期客房需求的前瞻信号跟踪，但不要用它调整短期定价。",
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group Commits to 10 Boeing 787-10s with Options for Six More",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdGN3UGZwU1M0ODRSTzF1YzFEdXhyUnRUbXpGQWhzelhoMi1ZV29UZGZteXY1cEtFWUl3MnVkb3FpS2l2SktVZjhqZUp1VlNoOGdxUC1kbUd1V25iVzJQRDZaR3dXSmxRRWNNT2hjVUQ5a2drZmFtWl9fZ2Z6VnZsQlEwVS1tUnlDbjI4eUxDZ1NRMlBaMUxBbFRCNA?oc=5",
+          "published_at": "2026-11-27T05:57:20Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-05"
+    },
+    {
+      "event_key": "hotel-market-mys-48564e",
+      "title": "马来西亚航空集团购入10架波音787梦想客机",
+      "summary": "马来西亚航空集团购入 10 架波音 787 梦想客机，用于加强长途机队。交付时间与交易金额未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 78,
+      "heat": 50,
+      "heat_trend": "down",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-26T23:03:47Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 2,
+      "key_facts": [
+        "购入 10 架波音 787 梦想客机",
+        "目的为加强长途机队",
+        "交付时间与金额未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group Acquires 10 Boeing 787 Dreamliner Aircraft to Strengthen Long-Haul Fleet",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZnVWZEVHeGllS1JjZTlVZXI0eUJjaFdIM0NBOWNmdzNsemlDeXNRS3ptNXJILUFSUUt4QUZWcEdrX0dJYndqdHZGZEd3ZWxnWTcweEtsZ1l6UmVFX3pUcVc4dzZJeDE4WDhWeW9yZ084bThUM19qMVNJR3RVVmVhSEJLREM2Q19TT3BVMXd3NF9fT0k3WXVWdmk1YWtnTEo3QzlQcml0YXg5QTV0MXh3RE5pLUl1RTMzWm5mYS1TYXk3UQ?oc=5",
+          "published_at": "2026-11-26T12:26:28Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group acquires 10 Boeing 787 Dreamliners",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTGdJYVhxNG16dGJXalpBQzE3dHpWUjBRSmhwQlV5SGtDMlNhM2luU2NnRTRtWlRKMFktbWNOVW16MzZsbzJ3eGZDeEw0aEw3cGFqeVhQOEpnRGFXQS1Xc1BZcnN2VFE3LTlrRG1La01OdFdaQ2lhTWZiTE94aTFNVmpWVi1FdDhBVWIzaXJhbF9OOUxndnlB?oc=5",
+          "published_at": "2026-11-26T23:03:47Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-06"
+    },
+    {
+      "event_key": "hotel-market-ind-d5f968",
+      "title": "马来西亚旅游总会呼吁延长印度旅客30天免签",
+      "summary": "马来西亚旅游总会（MATTA）呼吁政府延长印度公民 30 天免签政策，该政策原定 2026 年 12 月 31 日到期。协会表示，这项免签从 2023 年 12 月起实施，取消后会影响旅游需求与航空连通性。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "visa_demand",
+      "importance": 75,
+      "heat": 60,
+      "heat_trend": "new",
+      "sea_relevance": 90,
+      "is_deep": false,
+      "evidence_level": "strong",
+      "country_iso": "IND",
+      "country_zh": "印度",
+      "city": null,
+      "lat": 20.5937,
+      "lng": 78.9629,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-27T05:51:26Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "呼吁延长印度公民 30 天免签",
+        "现行免签原定 2026 年 12 月 31 日到期",
+        "该免签自 2023 年 12 月起实施"
+      ],
+      "outbound_angle": "对出海酒管的启示：印度客源免签如果延续，马来西亚中端及中高端酒店的需求基础会更稳；中资在马物业应把印度客源占比纳入渠道测算。",
+      "iata_code": "IND",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "TTG Asia",
+          "tier": "T1",
+          "title": "MATTA calls for extension of visa-free entry for Indian travellers",
+          "url": "https://www.ttgasia.com/2026/11/27/matta-calls-for-extension-of-visa-free-entry-for-indian-travellers/",
+          "published_at": "2026-11-27T05:51:26Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-07"
+    },
+    {
+      "event_key": "hotel-market-mys-0576b5",
+      "title": "马来西亚机场10月国际客流持平于460万人次",
+      "summary": "马来西亚机场 10 月国际旅客吞吐量为 460 万人次，与前期持平。其余运营指标未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 75,
+      "heat": 52,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-27T09:38:00Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "10 月国际客流 460 万人次",
+        "环比走势为持平"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Airports’ international traffic holds steady at 4.6 million in October",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUWxISy1wdGFUTXBaTTJDMmF3ZGMwVDZ2a2NTaG5EdE5RRHJoV0FMQkRtQU9SZ1lXeDdVVEplNWVNWDg3ekVPZUQybVRnQkJPSUJ3em0wVW1Tckc0TndNRzJhb3ppWUJtRDVaN3NiN084dUZFUjVxZ0RCWjFDMm9NX1N2MFpCN3FrdTh3UnN4Z0pQUmxEWnBWWEl5MjdOWGpsSmZWXzB6TUFoOHo1bUpOZzhyc3UzbUNDdDZjNFlJQ2ZTR0p2aVB0V2kwUHh2VENleEpzSg?oc=5",
+          "published_at": "2026-11-27T09:38:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-08"
+    },
+    {
+      "event_key": "hotel-market-phl-1c3401",
+      "title": "亚航菲律宾启动裁员，财务困境持续",
+      "summary": "亚航菲律宾（AirAsia Philippines）已开始裁员，报道称其财务困境仍在持续。裁员人数、涉及岗位与时间表均未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 73,
+      "heat": 55,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "PHL",
+      "country_zh": "菲律宾",
+      "city": null,
+      "lat": 12.8797,
+      "lng": 121.774,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "economy",
+      "published_at": "2026-11-27T13:21:19Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "亚航菲律宾已启动裁员",
+        "公司财务困境仍在持续",
+        "裁员规模与时间表未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "MNL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "AirAsia Philippines Begins Layoffs As Financial Woes Continue",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQU1wcERBX0dOZDJEdzJCeWF6NWNoYzJSQjc2UW0zX0g4ZjNYRW1xQlJ6YVAteFVsM0dWX1ljaEhkVkRZNkRQdTFIT2dhbzNkMmJSWFlHbmRUbVJmdGR1dzItek9oRHhoT1hNb0dkcHZRc3BaRFRFLWNzSGRJQWlOWUpaNUlGTVNwbTB2RTF1M1RfTmZob1dwOVpMb3lXejJvSG9rT0cxeGt1ZmMySVFyVjhMS1o?oc=5",
+          "published_at": "2026-11-27T13:21:19Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-09"
+    },
+    {
+      "event_key": "hotel-market-ind-c668c3",
+      "title": "酒店协会呼吁印度公民免签入境延长至2027年底",
+      "summary": "有酒店行业协会公开呼吁，将印度公民的免签入境安排延长至 2027 年 12 月。报道未披露该安排适用的目的地、现行条款细节与协会名称。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "visa_demand",
+      "importance": 72,
+      "heat": 48,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "IND",
+      "country_zh": "印度",
+      "city": null,
+      "lat": 20.5937,
+      "lng": 78.9629,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-26T10:37:00Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "诉求为将印度公民免签安排延长至2027年12月",
+        "提出诉求的主体为酒店行业协会",
+        "适用目的地与现行政策细节未披露"
+      ],
+      "outbound_angle": "印度出境客源对区域酒店需求影响直接，中国酒管在评估相关项目时，可把签证政策的延续性列为客源稳定性变量。",
+      "iata_code": "IND",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Extend visa-free entry for Indian nationals until Dec 2027, urges hotel association",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQRkZuaE85ZkRsTUlOSmhUSGQ1NC10NThkOXkxSF9vb0xGRnlWcXloM0cwYldMeXJyZUNIT3BoQllzakdCU2RFNTBtX1ZDd19xMDZkNUhyMHczODlJUzdrYTJIUjdONzh5cVVELWNHRS15VjVhSjlwa3lFZnJOSkVYczluSW14djhobHRBc1JRWHVTQXV0YlJLdjNyTXROMnQxY3NybXQ1ZkVSZS1taWMxMDl1T0VidUpqWDc3TXNxOW9IMU9wUlVoMUJmaVA?oc=5",
+          "published_at": "2026-11-26T10:37:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-10"
+    },
+    {
+      "event_key": "marriott-chn-df932b",
+      "title": "JW万豪北京东直门酒店开业，共413间客房",
+      "summary": "万豪国际旗下 JW 万豪品牌在北京东直门开出新酒店，共 413 间客房。该酒店纳入万豪旅享家（Marriott Bonvoy）体系，该体系覆盖超过 30 个酒店品牌。投资金额与业主方未披露。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 72,
+      "heat": 52,
+      "heat_trend": "new",
+      "sea_relevance": 76,
+      "is_deep": true,
+      "evidence_level": "moderate",
+      "country_iso": "CHN",
+      "country_zh": "中国",
+      "city": "北京",
+      "lat": 39.9042,
+      "lng": 116.4074,
+      "groups": [
+        "marriott"
+      ],
+      "group_names": [
+        "万豪国际"
+      ],
+      "brands": [
+        "JW Marriott"
+      ],
+      "tier": "luxury",
+      "published_at": "2026-11-27T07:31:42Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "新酒店为北京东直门 JW 万豪酒店",
+        "客房总数 413 间",
+        "纳入万豪旅享家体系，该体系覆盖超 30 个品牌"
+      ],
+      "outbound_angle": "核心城市商务节点的中大体量物业仍是国际奢华品牌争夺重点，中国酒管出海时可对照其品牌矩阵与会员体系的分销效率，倒推自身在区域内的品牌梯度布局。",
+      "iata_code": "BJS",
+      "deep_analysis": {
+        "read_minutes": 5,
+        "lede": "JW 万豪在北京东直门落下 413 间客房，是国际奢华品牌争夺核心城市商务节点的样本，值得中国出海酒管与投资人按交易结构逐层拆解。",
+        "deal_structure": "【已核验事实】品牌方为万豪国际，落地物业为北京东直门的 JW 万豪酒店，客房总数 413 间，纳入万豪旅享家（Marriott Bonvoy）体系，该体系覆盖超过 30 个酒店品牌；业主方、投资额、契约形式（委托管理或特许经营）均未披露。【商业逻辑推演】按国际奢华品牌在华的通行做法，此类城市商务旗舰多以委托管理落地：业主承担土地、建造与资产风险，品牌方输出标准、系统与分销，收益端由基本管理费加奖励管理费构成，万豪旅享家则承担会员输送与直连预订职能。品牌梯度上，JW 万豪位于万豪体系内的高端商务一端，与丽思卡尔顿、瑞吉等奢华品牌形成价格与客群分层，同一城市可复用销售与收益管理团队，摊薄运营中台成本。\n\n【推演】413 间客房属于中大型城市商务酒店体量，通常配置客房、餐饮与会议宴会三段收入结构，公共区域与后勤面积占比高，对机电与垂直交通的初始投入敏感。客源定位上，东直门是北京东北部重要的交通与商务节点（公开地理常识），商务差旅、使领馆与政商往来客源占比较高，淡旺季波动小于纯度假物业。由于筹建周期、单房造价、ADR 与 RevPAR 均未在素材中披露，此处不作任何数字推演，仅提示投资方在同类项目测算中应以业主侧全投资回报而非品牌方管理费收入为决策锚点。",
+        "competitive_impact": "【已核验事实】万豪在北京新增一家 413 间客房的 JW 万豪酒店。【推演】北京奢华与高端赛道长期由国际五大集团——万豪、希尔顿、洲际、雅高、凯悦——占据核心商务与使馆区节点，其优势在于全球分销、会员体系与标准化运营手册；锦江、华住、首旅如家等本土龙头在中高端及以下价格带占位更密集，向上突破奢华段仍以收并购与合资品牌为主；区域单体与小型管理公司则多依托存量物业翻牌生存，价格弹性大但系统能力弱。三者在同一商圈内形成分层供给，但客房增量直接叠加在同一客源池上。\n\n【推演】对定价权的实质冲击在于供给放大：同一节点新增数百间商务客房，会压缩存量酒店在淡季的议价空间，收益管理将从提价转向保出租率，间夜价格承压的传导速度快于需求端的自然增长。对业主签约争夺而言，万豪旅享家三十余个品牌的矩阵能力是核心筹码——业主可在同一管理合同框架下自上而下选择品牌，降低换牌成本；反之，纯单体或品牌线单薄的集团在争夺存量物业改造时，难以给出梯次化的退出与升级方案。区域客源分流上，新店更可能先切走同城老酒店的商务与会议团队，而非创造全新需求，这一点对中国酒管进入同一城市时的选址判断尤为关键。",
+        "china_playbook": "第一步，城市与商圈选择。优先落子一线及强二线的核心商务节点——地铁与机场快线换乘点、使馆区、会展中心三公里圈层，这类位置的商务客源稳定性高于观光区；对东南亚市场同理，应优先曼谷素坤逸、雅加达中央商务区、吉隆坡城中城这类同构节点，而非先铺度假海岛。选址阶段的核心标尺是半径内同类供给的客房存量与未来两年新增量，而非单一物业租金。\n\n第二步，物业体量与改造模型。对标 300 至 450 间客房的城市商务物业，优先选择存量写字楼、老酒店或商住混合体的改造路径，而非从零拿地新建：改造项目的资本开支更可控、开业周期更短，且可借原有结构分摊公共区域成本。改造前须完成结构承重、机电容量与垂直交通的可行性排查，把隐性整改计入总投，避免中标后造价上浮击穿模型。\n\n第三步，进入架构与测算标尺。以与本地国企、地产商或家族财团合资设立管理平台、或直接签委托管理合同的方式切入，接入自有分销与会员体系，减少对单一 OTA 渠道的依赖；同时在合同中锁定品牌标准豁免清单与绩效终止条款。测算上应盯住四项：单房造价、稳定期入住率、ADR 与 GOP 率，并反算管理费对业主全投资 IRR 的贡献，而不是只看品牌方收入。",
+        "risk_redlines": "第一类红线在选址与合规。核心商务圈层的供给过剩会让开业首年即陷入价格战，需在决策前获取半径内新增供给清单；涉外经营备案、消防与特种设备验收、品牌标准整改在存量改造中常被低估，任何一项滞后都会推迟开业并吃掉爬坡期现金流。\n\n第二类红线在工程与资金。奢华定位意味着更高的公共区域与精装投入，回本周期长，业主资金链断裂是此类项目最常见的失败原因；若涉及外币贷款，还需对冲汇率波动。客源过度集中于单一商务或会展需求同样危险。签约前的尽调前置条件应包括：产权与剩余租期年限核验、结构与机电实测报告、隐性整改清单与造价上浮区间、业主方财务履约能力证明，以及品牌方在同类市场的业绩对标数据。",
+        "evidence_points": [
+          {
+            "claim": "JW 万豪在北京东直门开出新酒店，共 413 间客房",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          },
+          {
+            "claim": "该酒店纳入万豪旅享家（Marriott Bonvoy）体系",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          },
+          {
+            "claim": "万豪旅享家体系覆盖超过 30 个酒店品牌",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Hotel Management Network",
+          "tier": "T1",
+          "title": "JW Marriott opens new 413-room hotel in Beijing",
+          "url": "https://www.hotelmanagement-network.com/news/jw-marriott-beijing-hotel/",
+          "published_at": "2026-11-27T07:31:42Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "USA",
+      "origin_city": "美国总部",
+      "origin_lat": 39.8283,
+      "origin_lng": -98.5795,
+      "id": "st-20261128-11"
+    },
+    {
+      "event_key": "hotel-market-ind-c3f52c",
+      "title": "业界呼吁政府重新考虑印度公民新签证要求",
+      "summary": "有方面公开呼吁政府重新考虑针对印度公民的新签证要求。报道未披露具体国家、政策条款内容与呼吁方身份。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "visa_demand",
+      "importance": 71,
+      "heat": 45,
+      "heat_trend": "flat",
+      "sea_relevance": 85,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "IND",
+      "country_zh": "印度",
+      "city": null,
+      "lat": 20.5937,
+      "lng": 78.9629,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-26T11:59:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 2,
+      "key_facts": [
+        "诉求为重新考虑对印度公民的新签证要求",
+        "报道未披露政策条款内容",
+        "呼吁方身份未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "IND",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Reconsider new visa requirement for Indian nationals, govt told",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNUhZVVJZNUM5bFUwLUVfTkpGbHltZnJ2NVBUYUlZSWhuc2Q3TEFQN3dIOUlMVWxQS0R1ai0yYzM0cjAyZmdUd29raVNqMWsxWUlrU3JOaTQyVU9fVWo2cWRwYVNRUnVObkkzbnQ2RElod3hrMjBhc2pmclh5UVdlcEhCU3g1OHpFSFhPN2xGZnI0aExIdEphdnpBZGZ1QzNqNmZsYndDYzlPUlppeDN2OFB6a05VV25DS0p3TkQ3NFQ?oc=5",
+          "published_at": "2026-11-26T11:59:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-12"
+    },
+    {
+      "event_key": "hotel-market-6822b2",
+      "title": "SHR第三季度净利润1.36亿泰铢，同比增长6%",
+      "summary": "SHR公布第三季度业绩，净利润为1.36亿泰铢，同比增长6%。素材未披露营收、客房规模与地区分布等细节。",
+      "category": "competitor",
+      "category_label": "竞品大事件",
+      "factor": null,
+      "importance": 70,
+      "heat": 38,
+      "heat_trend": "new",
+      "sea_relevance": 85,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": null,
+      "country_zh": null,
+      "city": null,
+      "lat": 0.0,
+      "lng": 0.0,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-27T09:34:27Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "第三季度净利润为1.36亿泰铢",
+        "同比增幅为6%",
+        "业绩主体为SHR"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SEA",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "SHR’s third-quarter net profit rises 6% to 136 million baht",
+          "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPTEF5Ukk1VndzZEVOOEU5WWQ4SDRuOXB6b1NLdFdBLVhMb1V6RUZjNDJXRzIyRzlYMWZSbUMxU01ZZWRSZF80Y1BKSklqblUwUkxXVWVBZ1BzV0I1eXpDM2Z0ZFBOUWdqY0Y5S3dCQW1CWGN0TnpDWWhNcXJocHVyUVo0bjI1akJ3LXdVY1k2Y3JNUnNOdTNDQnpJamVIVE5Ua1NMamdpSTQ2Rk1Jd3FhX0QyMFdIa29fcHNHMm51R3BlTk5pVjVYUDR6cld3UVlDZjBQVEwxUHlqNnhnbEhIYWcwM2Rzb2paLVZsalBWTkhHYmVZRUp5S0ZscmF0d19nSnFRM0ZLNVd0cHhfeE5lT0drTFFmTHhraEt4TGp0QndvZnEySU4zeG92Zi0tT2dQTUxhYXJ3dmUxMjhJdjdIeEZwU1ZZdDFJWi03NnhSVEZzWXlwRHZQdDVlMlJ2QWhzUW11NlhQekV2amZm0gHsAkFVX3lxTE9MQXlSSTVWd3NkRU44RTlZZDhING45cHpvU0t0V0EtWExvVXpFRmM0MldHMjJHOVgxZlJtQzFTTVllZFJkXzRjUEpKSWpuVTBSTFdVZUFnUHNXQjV5ekMzZnRkUE5RZ2pjRjlLd0JBbUJYY3ROekNZaE1xcmhwdXJRWjRuMjVqQnctd1VjWTZjck1Sc051M0NCeklqZUhUTlRrU0xqZ2lJNDZGTUl3cWFfRDIwV0hrb19wc0cybnVHcGVOTmlWNVhQNHpyV3dRWUNmMFBUTDFQeWo2eGdsSEhhZzAzZHNvalotVmxqUFZOSEdiZVlFSnlLRmxyYXR3X2dKcVEzRks1V3RweF94TmVPR2tMUWZMeGtoS3hManRCd29mcTJJTjN4b3ZmLS1PZ1BNTGFhcnd2ZTEyOEl2N0h4RnBTVll0MUlaLTc2eFJURnNZeXBEdlB0NWUyUnZBaHNRbXU2WFB6RXZqZmY?oc=5",
+          "published_at": "2026-11-27T09:34:27Z",
+          "via": "东南亚酒店签约与开业（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-13"
+    },
+    {
+      "event_key": "hotel-market-9e5ef4",
+      "title": "澳门10月酒店客房平均入住率升至92.5%",
+      "summary": "澳门统计暨普查局数据显示，10月当地酒店业场所客房平均入住率上升至92.5%。其余经营指标及同比基数未披露。",
+      "category": "market_data",
+      "category_label": "行业与业绩数据",
+      "factor": null,
+      "importance": 70,
+      "heat": 52,
+      "heat_trend": "new",
+      "sea_relevance": 70,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": null,
+      "country_zh": null,
+      "city": "澳门",
+      "lat": 0.0,
+      "lng": 0.0,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-27T13:16:24Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "数据来源为澳门统计暨普查局",
+        "10月酒店客房平均入住率为92.5%",
+        "统计对象为酒店业场所"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SEA",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "澳门统计暨普查局：10月酒店业场所客房平均入住率上升至92.5%_滚动新闻",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1BNWV5UlJIdGR0aHhuMkNBaGp0Z1AyZFd6cUV0X1FsblFPSkU3eVRfTFhYbEVnbXY1WGFFaUVfQTR5VW1BQzdzaHRuUXVMc042OFdITWtFNFBQb2dUQ0NlUWVBai0?oc=5",
+          "published_at": "2026-11-27T13:16:24Z",
+          "via": "中国酒店大盘业绩与经营要素（中文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-14"
+    },
+    {
+      "event_key": "hotel-market-mys-3760f9",
+      "title": "马来西亚称若支持亚洲航空，要求优先于其他贷款方",
+      "summary": "马来西亚方面表示，若向亚洲航空提供支持，希望在受偿顺序上优先于其他贷款方。支持方式、金额与时间表未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 70,
+      "heat": 48,
+      "heat_trend": "flat",
+      "sea_relevance": 86,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-26T09:38:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 2,
+      "key_facts": [
+        "讨论对象为亚洲航空的融资支持",
+        "马方要求优先于其他贷款方的受偿权",
+        "支持规模与条件未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia wants priority over other lenders if it backs AirAsia",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZmJCN0tDNU11bjItcWVzWmplajRlSmNWczRxR012NW41NGw2NDdnMzBYaEpnVkM4OHJpVlBaRlRld3U2NDNLVWx0SWk1eG04TmpQXzRtTTNaajdXRXhUZjEwM0FlVXA5S0pzYl92SzFYR0d2MTNONG9hUnFxc25ReFB5ZFFpM1hhamRpeXRJbU1vb1lDcnBmM1lNcEhfNmZwdXc?oc=5",
+          "published_at": "2026-11-26T09:38:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-15"
+    },
+    {
+      "event_key": "hotel-market-mys-e7841c",
+      "title": "马来西亚旅游业团体呼吁延长印度游客免签入境",
+      "summary": "马来西亚一个旅游业团体呼吁延长针对印度游客的免签入境安排。呼吁涉及的具体期限与官方回应未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "visa_demand",
+      "importance": 70,
+      "heat": 40,
+      "heat_trend": "flat",
+      "sea_relevance": 86,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-26T02:39:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 2,
+      "key_facts": [
+        "呼吁方为马来西亚旅游业团体",
+        "诉求为延长印度游客免签入境",
+        "现行安排到期时间未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia tourism group urges extension of visa-free entry for Indian tourists",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQVzZ5aU5GTmM3S3RzYzRnTXdqSFlteTE2aFRDeHRaQnZKNFhpbE9oVGRIeHNVR2tUdG1qR1lLeFV1OTA2MWgyanQ4TGo2V2Z5ODN1UU01Nlp2VkJ6N3p5NUlkN0o0NkpyNmdaVjNDbWxvN3FFUm0xZ0VVbUtWZGlIR1NoZ0ZTdTNpYkhfaHN3T3dOUzlyOEtPMGFzbnVHVGZ4LUZlUDNrMzdRckJSZ0pYdVpldU5SY3JCYWZ3U3FqUVFtT0lQQXB0dmlnWQ?oc=5",
+          "published_at": "2026-11-26T02:39:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-16"
+    },
+    {
+      "event_key": "hotel-market-1703c4",
+      "title": "10月访澳团客12.4万人次，酒店入住率九成二",
+      "summary": "澳门10月接待旅行团旅客12.4万人次，当月酒店入住率为九成二。同比变化、房价水平与客房供应数据均未披露。",
+      "category": "market_data",
+      "category_label": "行业与业绩数据",
+      "factor": null,
+      "importance": 69,
+      "heat": 48,
+      "heat_trend": "new",
+      "sea_relevance": 70,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": null,
+      "country_zh": null,
+      "city": null,
+      "lat": 0.0,
+      "lng": 0.0,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-27T08:11:00Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "10月访澳团客12.4万人次",
+        "当月酒店入住率九成二"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SEA",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "10月訪澳團客12.4萬人次 酒店入住率9成2",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN3RaRnFpZ19uZDRBeEJVVHV5Z3JVU3k3b1VsOUhNMnJCUE16TExzbll2RUhVTmtieXo4UVNhNjIyTXBfZ01va00zVUVOS1pzOU1tREZJUlNDWHRiV2wxdjJPZUt6VmE2d2JqOTFXUUhQaVZ4aDhRdkx3ZXJHSTFwNjdQODUyY1VQZ05mdnVnMVNTR2FC?oc=5",
+          "published_at": "2026-11-27T08:11:00Z",
+          "via": "中国酒店大盘业绩与经营要素（中文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-17"
+    },
+    {
+      "event_key": "hotel-market-sgp-00a3b4",
+      "title": "Jet Aviation在新加坡动工建2座机库与新总部",
+      "summary": "Jet Aviation 在新加坡动工建设两座机库及新总部。投资金额、机库容量与完工时间未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 68,
+      "heat": 42,
+      "heat_trend": "new",
+      "sea_relevance": 85,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "SGP",
+      "country_zh": "新加坡",
+      "city": "新加坡",
+      "lat": 1.3521,
+      "lng": 103.8198,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-27T05:31:24Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "项目位于新加坡",
+        "包含两座机库与新总部",
+        "已进入动工阶段"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SIN",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Jet Aviation breaks ground on 2 hangars, new HQ in Singapore",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbUtWTlpxRXk3aWNITS1Xalk4dmVteHloLXFjZTVxdS0zNkJtT3liaWswa3ZsY3l4WEZrSmNlSDhEWEVmY1hqWlFmLWZYTFN3SkJ0TGFwd2ZZTzAzaVJVb0Jqd0ZRcXdqeHh6QkZ1NmZLNHJjNzVYcW96dTJQUmx6UFlZTy0tX0paOGE0ZURfMGtQRHByVU42VWpRc2xJdm1D?oc=5",
+          "published_at": "2026-11-27T05:31:24Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-18"
+    },
+    {
+      "event_key": "hotel-market-sgp-f78068",
+      "title": "印度内阁批准与新加坡航空维修合作备忘录",
+      "summary": "印度内阁批准与新加坡在航空维修、修理与大修领域签署合作谅解备忘录。签署时间与具体执行安排未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 65,
+      "heat": 40,
+      "heat_trend": "flat",
+      "sea_relevance": 76,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "SGP",
+      "country_zh": "新加坡",
+      "city": "新加坡",
+      "lat": 1.3521,
+      "lng": 103.8198,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-26T10:47:45Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 2,
+      "key_facts": [
+        "印度内阁批准该合作备忘录",
+        "合作领域为航空维修、修理与大修",
+        "合作方为新加坡"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SIN",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "India's Cabinet Approves MoU With Singapore on Aircraft Maintenance, Repair and Overhaul Cooperation",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA4QTE2c3BZQi1Nc3g4YmF3WmlwWXJfTDltZ25zYTJXbkFRd3lLZno5d3VVZU5KaDZHdmQtd1pzVVc4NmdfN0JmQTFIMG15RW8ySVpxTEU5UFB1YTJXWUdWRUJoRTIxbUhFOS1peHFvQXhXalU?oc=5",
+          "published_at": "2026-11-26T10:47:45Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-19"
+    },
+    {
+      "event_key": "hotel-market-vnm-49a556",
+      "title": "越南Gia Binh机场推进建设，定位国际航空枢纽",
+      "summary": "越南 Gia Binh 机场（GBN）正从施工阶段推进，被定位为越南下一个国际航空枢纽。投资规模、设计容量与通航时间未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 64,
+      "heat": 38,
+      "heat_trend": "new",
+      "sea_relevance": 86,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "VNM",
+      "country_zh": "越南",
+      "city": null,
+      "lat": 14.0583,
+      "lng": 108.2772,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-27T05:15:00Z",
+      "first_seen_date": "2026-11-28",
+      "day_span": 1,
+      "key_facts": [
+        "机场代码为 GBN，位于越南",
+        "项目处于建设施工阶段",
+        "定位为越南下一个国际航空枢纽"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SGN",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Gia Binh (GBN): from construction site to Vietnam's next international aviation hub",
+          "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNNmlwZDFSQ0tkSWFsNDM0SVJpTlhyaV9ZZTN6cGlRckF3ZFh1V2N3WXdQQy16X1BtUTN0UFFwRTBPcVpHTXN6MXAzWFN4U2xDZE8ta1dvMzJvdG42aTJsMHlZbzI2d1UycVRucHVhdmpnMDlQQWZKS1pBVG1NejFIUWhQS0FxdnctT0hPTFN2d09CZzF0ZFo5c0R5Q1F1bng4LWZJWGo1LVU5d2RwaWh0SU40VmZhSHpFNmppUE1fSzg0VWFQcUl1ZFllSVNJZXg5TDg4dXYtWlhkN09GZlVVb0xhMUZDMUxPcnNyUWFES0RCczRBMVlqRC1HME9PTC0yQ2J2M0J2LXpLdUZMZ00tNUlObDRZN2tyVFVuNU4za3NNSS05Y3c?oc=5",
+          "published_at": "2026-11-27T05:15:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261128-20"
+    }
+  ],
+  "signings_today": [
+    {
+      "id": "sg-20261128-04",
+      "date": "2026-11-26",
+      "story_id": "st-20261128-04",
+      "group_id": "mandarin-oriental",
+      "group_name": "文华东方酒店集团",
+      "group_camp": "global",
+      "brand": "Mandarin Oriental",
+      "tier": "luxury",
+      "tier_label": "奢华",
+      "action": "opening",
+      "action_label": "新开业",
+      "deal_model": "undisclosed",
+      "deal_model_label": "模式待核实",
+      "country_iso": "PHL",
+      "country_zh": "菲律宾",
+      "city": "马卡蒂",
+      "iata_code": "MNL",
+      "lat": 14.5547,
+      "lng": 121.0244,
+      "origin_iso": null,
+      "origin_code": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "rooms": 275,
+      "rooms_text": "275间",
+      "properties_count": 1,
+      "expected_open": "2026-11-26",
+      "partner": null,
+      "summary": "文华东方马尼拉（马卡蒂 Ayala Triangle）重新开业，275 间客房",
+      "source_name": "Mandarin Oriental 新闻稿",
+      "source_url": "https://press.mandarinoriental.com/manila-opening/?lang=eng",
+      "report_dates": [
+        "2026-11-28"
+      ]
+    },
+    {
+      "id": "sg-20261128-03",
+      "date": "2026-11-27",
+      "story_id": "st-20261128-03",
+      "group_id": "ihg",
+      "group_name": "洲际酒店集团",
+      "group_camp": "global",
+      "brand": "voco",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "action": "opening",
+      "action_label": "新开业",
+      "deal_model": "undisclosed",
+      "deal_model_label": "模式待核实",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": "麻坡",
+      "iata_code": "MKZ",
+      "lat": 1.4927,
+      "lng": 103.7414,
+      "origin_iso": "GBR",
+      "origin_code": "LON",
+      "origin_lat": 55.3781,
+      "origin_lng": -3.436,
+      "rooms": 107,
+      "rooms_text": "107间",
+      "properties_count": 1,
+      "expected_open": "2026-11-27",
+      "partner": null,
+      "summary": "洲际在马来西亚麻坡开出 voco Muar 酒店，107 间客房",
+      "source_name": "Hotel Management Network",
+      "source_url": "https://www.hotelmanagement-network.com/news/ihg-expands-in-malaysia-with-official-opening-of-voco-muar/",
+      "report_dates": [
+        "2026-11-28"
+      ]
+    },
+    {
+      "id": "sg-20261128-02",
+      "date": "2026-11-27",
+      "story_id": "st-20261128-02",
+      "group_id": "accor",
+      "group_name": "雅高集团",
+      "group_camp": "global",
+      "brand": "Mercure",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "action": "opening",
+      "action_label": "新开业",
+      "deal_model": "undisclosed",
+      "deal_model_label": "模式待核实",
+      "country_iso": "IDN",
+      "country_zh": "印度尼西亚",
+      "city": "雅加达",
+      "iata_code": "CGK",
+      "lat": -6.2088,
+      "lng": 106.8456,
+      "origin_iso": "FRA",
+      "origin_code": "PAR",
+      "origin_lat": 46.2276,
+      "origin_lng": 2.2137,
+      "rooms": 166,
+      "rooms_text": "166间",
+      "properties_count": 1,
+      "expected_open": "2026-11-27",
+      "partner": null,
+      "summary": "雅高在雅加达开出 Mercure Jakarta Thamrin，166 间客房",
+      "source_name": "Hotel Management Network",
+      "source_url": "https://www.hotelmanagement-network.com/news/accor-opens-mercure-jakarta-thamrin-in-indonesia/",
+      "report_dates": [
+        "2026-11-28"
+      ]
+    }
+  ],
+  "operating_factors": {
+    "overview": "供给端以东南亚轻资产签约与区域首店为主，需求变量集中在印度客源签证与航空运力。",
+    "factors": [
+      {
+        "key": "visa_demand",
+        "label": "客流与签证",
+        "signal": "mixed",
+        "signal_label": "多空交织",
+        "summary": "印度客源免签安排面临到期，多国业界呼吁延长，同时出现对新签证要求的反对声音",
+        "story_ids": [
+          "st-20261128-07",
+          "st-20261128-10",
+          "st-20261128-16"
+        ]
+      },
+      {
+        "key": "aviation",
+        "label": "航空运力",
+        "signal": "mixed",
+        "signal_label": "多空交织",
+        "summary": "马来西亚航空集团扩大长途宽体机队，越南新机场与新加坡维修设施推进，但亚航菲律宾裁员显示低成本航司承压",
+        "story_ids": [
+          "st-20261128-05",
+          "st-20261128-09",
+          "st-20261128-20"
+        ]
+      },
+      {
+        "key": "revpar_pricing",
+        "label": "RevPAR与房价",
+        "signal": "positive",
+        "signal_label": "偏利好",
+        "summary": "澳门10月酒店客房平均入住率升至92.5%，旅行团旅客同步到访，SHR第三季度净利润同比增长6%",
+        "story_ids": [
+          "st-20261128-14",
+          "st-20261128-13",
+          "st-20261128-17"
+        ]
+      },
+      {
+        "key": "cost_fx",
+        "label": "利率汇率与造价",
+        "signal": "neutral",
+        "signal_label": "中性",
+        "summary": "今日无新增有效信号",
+        "story_ids": []
+      },
+      {
+        "key": "policy_labor",
+        "label": "政策税费与用工",
+        "signal": "negative",
+        "signal_label": "偏利空",
+        "summary": "亚航菲律宾启动裁员，马来西亚方面讨论对亚洲航空的支持安排并争取受偿优先",
+        "story_ids": [
+          "st-20261128-09",
+          "st-20261128-15"
+        ]
+      },
+      {
+        "key": "channel_tech",
+        "label": "OTA渠道与数智化",
+        "signal": "neutral",
+        "signal_label": "中性",
+        "summary": "今日无新增有效信号",
+        "story_ids": []
+      }
+    ],
+    "macro": {
+      "asof": "2026-11-27T23:23:00Z",
+      "fx_base": "CNY",
+      "fx": [
+        {
+          "code": "THB",
+          "name": "泰铢",
+          "country_iso": "THA",
+          "country_zh": "泰国",
+          "usd_rate": 33.93,
+          "cny_to_local": 5.0989,
+          "change_7d_pct": -0.07,
+          "note": "泰铢近7日对美元基本持平"
+        },
+        {
+          "code": "SGD",
+          "name": "新加坡元",
+          "country_iso": "SGP",
+          "country_zh": "新加坡",
+          "usd_rate": 1.2898,
+          "cny_to_local": 0.1938,
+          "change_7d_pct": -0.11,
+          "note": "新加坡元近7日对美元基本持平"
+        },
+        {
+          "code": "MYR",
+          "name": "林吉特",
+          "country_iso": "MYS",
+          "country_zh": "马来西亚",
+          "usd_rate": 4.1225,
+          "cny_to_local": 0.6195,
+          "change_7d_pct": -0.24,
+          "note": "林吉特近7日对美元基本持平"
+        },
+        {
+          "code": "IDR",
+          "name": "印尼盾",
+          "country_iso": "IDN",
+          "country_zh": "印度尼西亚",
+          "usd_rate": 18378.0,
+          "cny_to_local": 2761.78,
+          "change_7d_pct": -0.63,
+          "note": "印尼盾近7日对美元走弱0.63%，中国客源换汇成本小幅下降"
+        },
+        {
+          "code": "VND",
+          "name": "越南盾",
+          "country_iso": "VNM",
+          "country_zh": "越南",
+          "usd_rate": 25812.62,
+          "cny_to_local": 3879.03,
+          "change_7d_pct": -0.1,
+          "note": "越南盾近7日对美元基本持平"
+        },
+        {
+          "code": "PHP",
+          "name": "菲律宾比索",
+          "country_iso": "PHL",
+          "country_zh": "菲律宾",
+          "usd_rate": 63.729,
+          "cny_to_local": 9.577,
+          "change_7d_pct": 0.08,
+          "note": "菲律宾比索近7日对美元基本持平"
+        },
+        {
+          "code": "CNY",
+          "name": "人民币",
+          "country_iso": "CHN",
+          "country_zh": "中国",
+          "usd_rate": 6.6544,
+          "cny_to_local": 1.0,
+          "change_7d_pct": 0.35,
+          "note": "人民币计价基准货币"
+        }
+      ],
+      "commodities": [
+        {
+          "code": "BRENT",
+          "name": "布伦特原油",
+          "price": 91.8,
+          "unit": "美元/桶",
+          "change_pct": 0.66,
+          "note": "FRED 现货 2026-11-24 报 91.8 美元/桶，日变动+0.66%，航油与机票成本参考"
+        },
+        {
+          "code": "US10Y",
+          "name": "美债10Y收益率",
+          "price": 4.85,
+          "unit": "%",
+          "change_pct": -0.06,
+          "note": "FRED 国债收益率 2026-11-25 报 4.85%，较前值 -0.06 pct，美元酒店开发融资与资产 Cap Rate 锚"
+        }
+      ]
+    }
+  },
+  "outbound_insights": [
+    {
+      "title": "富国岛的多品牌框架，比单店谈判更适合海岛进入",
+      "thesis": "希尔顿与太阳集团把富国岛的项目整体放入开发管道，双方越南合作已覆盖多个品牌。本地头部开发商更愿意用一个框架解决多块地，逐项目谈判的时间成本更高。",
+      "action_for_china": "以度假村加中端双品牌组合对接持有连片土地的越南开发商，用框架协议换取后续项目优先权。",
+      "risk_watch": "海岛用地多为长期租赁，需核查剩余租期与旅游用地性质，避免签下无法办证的物业。",
+      "anchored_story_ids": [
+        "st-20261128-01"
+      ],
+      "countries": [
+        "VNM"
+      ],
+      "id": "ins-01"
+    },
+    {
+      "title": "区域首店是中端品牌切入东南亚二线的低成本路径",
+      "thesis": "雅高在雅加达以美居补充中端供给，洲际在柔佛以 voco 开出当地首家物业。首店身份有助于在存量物业改造谈判中换取更好条件，也让业主更易接受新品牌。",
+      "action_for_china": "用中端品牌承接雅加达、柔佛的存量物业改造，先做单店样板再谈区域多店授权。",
+      "risk_watch": "印尼与马来西亚各州酒店牌照与消防验收标准不一，审批周期需预留时间。",
+      "anchored_story_ids": [
+        "st-20261128-02",
+        "st-20261128-03"
+      ],
+      "countries": [
+        "IDN",
+        "MYS"
+      ],
+      "id": "ins-02"
+    },
+    {
+      "title": "长途运力先行而客流持平，吉隆坡枢纽的座位谈判窗口打开",
+      "thesis": "马来西亚航空集团确定购入波音787并保留追加选择权，用于加强长途机队；同期马来西亚机场国际旅客吞吐量与前期持平。运力投入先行、客流未同步放大，短期座位供给相对宽松。",
+      "action_for_china": "在换季前与马航系及吉隆坡机场锁定中国客源航线的团队位与联运价格，绑定年度房量。",
+      "risk_watch": "亚航菲律宾裁员与亚航资金安排显示低成本航司财务风险，联运与包位需评估对手方信用。",
+      "anchored_story_ids": [
+        "st-20261128-05",
+        "st-20261128-08",
+        "st-20261128-09"
+      ],
+      "countries": [
+        "MYS",
+        "PHL"
+      ],
+      "id": "ins-03"
+    }
+  ],
+  "destinations": [
+    {
+      "iso": "CHN",
+      "zh": "中国内地",
+      "hub_code": "SZX·SHA",
+      "hub_city": "深圳 / 上海",
+      "stories_count": 1,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 52,
+      "fx_code": "CNY",
+      "fx_cny_to_local": 1.0,
+      "fx_7d_pct": 0.35,
+      "pulse_label": "母港大盘与出海双线",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "万豪国际"
+      ],
+      "market_note": "国内酒管大本营与出海母港：中端房价承压、存量翻牌加速，供应链与轻资产模型向东南亚外溢"
+    },
+    {
+      "iso": "VNM",
+      "zh": "越南",
+      "hub_code": "PQC·SGN",
+      "hub_city": "富国岛 / 胡志明",
+      "stories_count": 2,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 85,
+      "fx_code": "VND",
+      "fx_cny_to_local": 3879.03,
+      "fx_7d_pct": -0.1,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [
+        "希尔顿集团"
+      ],
+      "market_note": "本土财团主导海岛度假签约，胡志明与工业带中端商旅供给不足，翻牌与管理合同空间大"
+    },
+    {
+      "iso": "THA",
+      "zh": "泰国",
+      "hub_code": "BKK·HKT",
+      "hub_city": "曼谷 / 普吉",
+      "stories_count": 0,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 0,
+      "fx_code": "THB",
+      "fx_cny_to_local": 5.0989,
+      "fx_7d_pct": -0.07,
+      "pulse_label": "平稳跟踪",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "免签与冬春航季托举客流，曼谷外府翻牌竞争加剧，泰南洪涝与用工成本是运营变量"
+    },
+    {
+      "iso": "MYS",
+      "zh": "马来西亚",
+      "hub_code": "KUL·PEN",
+      "hub_city": "吉隆坡 / 槟城",
+      "stories_count": 6,
+      "signings_count": 1,
+      "new_rooms": 107,
+      "heat": 60,
+      "fx_code": "MYR",
+      "fx_cny_to_local": 0.6195,
+      "fx_7d_pct": -0.24,
+      "pulse_label": "签约翻牌活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "洲际酒店集团"
+      ],
+      "market_note": "华人商旅与中资产业外溢强，新山—柔佛与吉隆坡中端供给缺口适合合资轻资产切入"
+    },
+    {
+      "iso": "IDN",
+      "zh": "印度尼西亚",
+      "hub_code": "CGK·DPS",
+      "hub_city": "雅加达 / 巴厘岛",
+      "stories_count": 1,
+      "signings_count": 1,
+      "new_rooms": 166,
+      "heat": 66,
+      "fx_code": "IDR",
+      "fx_cny_to_local": 2761.78,
+      "fx_7d_pct": -0.63,
+      "pulse_label": "签约翻牌活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "雅高集团"
+      ],
+      "market_note": "东南亚最大单一开发市场，雅加达与二线城市中端供给不足，本土群岛与国际品牌双强"
+    },
+    {
+      "iso": "SGP",
+      "zh": "新加坡",
+      "hub_code": "SIN",
+      "hub_city": "新加坡",
+      "stories_count": 2,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 42,
+      "fx_code": "SGD",
+      "fx_cny_to_local": 0.1938,
+      "fx_7d_pct": -0.11,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "高 ADR 与品牌溢价标杆门户，酒店资产交易活跃，承担区域总部与旗舰店背书功能"
+    },
+    {
+      "iso": "PHL",
+      "zh": "菲律宾",
+      "hub_code": "MNL·CEB",
+      "hub_city": "马尼拉 / 宿务",
+      "stories_count": 2,
+      "signings_count": 1,
+      "new_rooms": 275,
+      "heat": 65,
+      "fx_code": "PHP",
+      "fx_cny_to_local": 9.577,
+      "fx_7d_pct": 0.08,
+      "pulse_label": "签约翻牌活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "文华东方酒店集团"
+      ],
+      "market_note": "本土商旅与海岛休闲并行，马尼拉外溢城市与长滩岛存在翻牌机会，受机场容量与岛屿物流成本约束"
+    }
+  ],
+  "map_highlights": {
+    "corridors": [
+      {
+        "id": "cor-01",
+        "from_label": "美国·美国总部",
+        "from_lat": 39.8283,
+        "from_lng": -98.5795,
+        "to_label": "越南·富国岛",
+        "to_iso": "VNM",
+        "to_lat": 10.2899,
+        "to_lng": 103.984,
+        "group_camp": "global",
+        "label": "希尔顿集团布局",
+        "story_id": "st-20261128-01"
+      },
+      {
+        "id": "cor-02",
+        "from_label": "法国·法国总部",
+        "from_lat": 46.2276,
+        "from_lng": 2.2137,
+        "to_label": "印度尼西亚·雅加达",
+        "to_iso": "IDN",
+        "to_lat": -6.2088,
+        "to_lng": 106.8456,
+        "group_camp": "global",
+        "label": "雅高集团布局",
+        "story_id": "st-20261128-02"
+      },
+      {
+        "id": "cor-03",
+        "from_label": "英国·英国总部",
+        "from_lat": 55.3781,
+        "from_lng": -3.436,
+        "to_label": "马来西亚·新山",
+        "to_iso": "MYS",
+        "to_lat": 1.4927,
+        "to_lng": 103.7414,
+        "group_camp": "global",
+        "label": "洲际酒店集团布局",
+        "story_id": "st-20261128-03"
+      },
+      {
+        "id": "cor-04",
+        "from_label": "美国·美国总部",
+        "from_lat": 39.8283,
+        "from_lng": -98.5795,
+        "to_label": "中国·北京",
+        "to_iso": "CHN",
+        "to_lat": 39.9042,
+        "to_lng": 116.4074,
+        "group_camp": "global",
+        "label": "万豪国际布局",
+        "story_id": "st-20261128-11"
+      }
+    ],
+    "country_stats": {
+      "VNM": {
+        "stories": 2,
+        "signings": 0,
+        "heat": 85
+      },
+      "IDN": {
+        "stories": 1,
+        "signings": 1,
+        "heat": 66
+      },
+      "MYS": {
+        "stories": 6,
+        "signings": 1,
+        "heat": 60
+      },
+      "PHL": {
+        "stories": 2,
+        "signings": 1,
+        "heat": 65
+      },
+      "IND": {
+        "stories": 3,
+        "signings": 0,
+        "heat": 60
+      },
+      "CHN": {
+        "stories": 1,
+        "signings": 0,
+        "heat": 52
+      },
+      "SGP": {
+        "stories": 2,
+        "signings": 0,
+        "heat": 42
+      }
+    }
+  },
+  "source_health": {
+    "ok": 14,
+    "failed": 0,
+    "total": 14,
+    "items_fetched": 277,
+    "comparable_sources": 14
+  }
+}

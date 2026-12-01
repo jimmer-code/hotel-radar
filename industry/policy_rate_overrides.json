@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-01",
+  "note": "BIS 月末口径之外的最新央行决议；仅当决议日晚于 BIS 观察期时覆盖，BIS 追上后自动失效。",
+  "items": [
+    {
+      "iso": "IDN",
+      "rate_pct": 6.0,
+      "prev_rate_pct": 5.75,
+      "change_bps": 25,
+      "decision_date": "2026-11-18",
+      "next_meeting_date": "2026-12-16",
+      "rate_month": "2026-11",
+      "observation_end_date": "2026-11-18",
+      "stance": "tightening",
+      "source": "Bank Indonesia",
+      "note": "11 月 18 日加息 25bp 至 6.00%，稳汇率并推高本地融资成本"
+    },
+    {
+      "iso": "PHL",
+      "rate_pct": 5.5,
+      "prev_rate_pct": 5.0,
+      "change_bps": 50,
+      "decision_date": "2026-10-22",
+      "next_meeting_date": "2026-12-17",
+      "rate_month": "2026-10",
+      "observation_end_date": "2026-10-22",
+      "stance": "tightening",
+      "source": "Bangko Sentral ng Pilipinas",
+      "note": "10 月 22 日加息 50bp 至 5.50%，12 月 17 日再次议息"
+    }
+  ]
+}

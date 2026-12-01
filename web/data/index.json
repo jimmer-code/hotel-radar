@@ -1,12 +1,47 @@
 {
   "schema_version": 2,
-  "latest": "2026-11-26",
+  "latest": "2026-12-01",
   "editions": [
+    {
+      "edition": "2026-12-01",
+      "headline": "东南亚签约开业密集，锦江落子老挝，洲际大中华区达千家",
+      "stories_count": 20,
+      "new_signings_count": 0,
+      "path": "data/editions/2026-12-01.json"
+    },
+    {
+      "edition": "2026-11-30",
+      "headline": "锦江落子老挝开出东南亚首店，东南亚客流越南强泰国弱",
+      "stories_count": 19,
+      "new_signings_count": 1,
+      "path": "data/editions/2026-11-30.json"
+    },
+    {
+      "edition": "2026-11-29",
+      "headline": "多品牌签约落子东南亚，老挝酒店股权低价挂牌待接",
+      "stories_count": 20,
+      "new_signings_count": 0,
+      "path": "data/editions/2026-11-29.json"
+    },
+    {
+      "edition": "2026-11-28",
+      "headline": "希尔顿富国岛打包落子，东南亚签约与航空运力同向扩张",
+      "stories_count": 20,
+      "new_signings_count": 3,
+      "path": "data/editions/2026-11-28.json"
+    },
+    {
+      "edition": "2026-11-27",
+      "headline": "希尔顿富国岛一次签下四家酒店，锦江都城落子琅勃拉邦",
+      "stories_count": 20,
+      "new_signings_count": 1,
+      "path": "data/editions/2026-11-27.json"
+    },
     {
       "edition": "2026-11-26",
       "headline": "中国酒管深耕存量提质与轻改升级，深圳—吉隆坡等东南亚轻资产出海走廊加速成型",
       "stories_count": 12,
-      "new_signings_count": 7,
+      "new_signings_count": 2,
       "path": "data/editions/2026-11-26.json"
     }
   ],
@@ -17,7 +52,7 @@
       "month": "2026-11",
       "title": "东南亚市场洞察",
       "subtitle": "锦江酒店东南亚月度投研简报",
-      "cutoff_date": "2026-11-26",
+      "cutoff_date": "2026-11-30",
       "focus_trends": [
         "利率、汇率与年末需求",
         "新增高端酒店供应",

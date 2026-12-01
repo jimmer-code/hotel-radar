@@ -333,3 +333,34 @@ def clean_ledger(rows: list[dict], anchor: date | None = None, window_days: int 
         merged = [row for row in merged if (_day(row) or anchor) >= cutoff]
     merged.sort(key=lambda r: (_day(r) or date.min, _text(r.get("id"))), reverse=True)
     return merged, rejected
+
+
+def clean_edition_signings(
+    edition: dict,
+    existing: list[dict],
+    anchor: date,
+    prev_state: dict | None,
+    window_days: int = 90,
+) -> tuple[list[dict], list[dict]]:
+    """清洗当日签约并返回（当日新增, 当日全部有效记录）。
+
+    - 先按台账收录范围与事件指纹清洗（``clean_ledger``）；
+    - 再把“此前已报道过的事件”从 ``signings_today`` 去掉，避免同一开业/签约
+      连续多天被算成“今日新增”；
+    - 同日重跑时保留已发布的当日记录，只补充真正的新事件。
+    """
+    raw = [row for row in edition.get("signings_today") or [] if isinstance(row, dict)]
+    cleaned, _rejected = clean_ledger(raw, anchor=anchor, window_days=window_days, overrides=load_overrides())
+    edition_id = str(edition.get("edition") or "")
+    same_day = isinstance(prev_state, dict) and str(prev_state.get("edition") or "") == edition_id
+    if same_day:
+        today = anchor.isoformat()
+        prior = [row for row in existing if str(row.get("date") or "")[:10] != today]
+        prev_today = [row for row in prev_state.get("signings_today") or [] if isinstance(row, dict)]
+    else:
+        prior = list(existing)
+        prev_today = []
+    fresh = [row for row in cleaned if not any(same_event(row, old) for old in prior)]
+    if same_day:
+        fresh = dedupe_events([*prev_today, *fresh])
+    return fresh, cleaned

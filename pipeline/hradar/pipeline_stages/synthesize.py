@@ -241,20 +241,9 @@ def _corridors(stories: list[dict], view: TaxonomyView, limit: int = 8) -> list[
 
 
 def _country_stats(stories: list[dict], signings: list[dict]) -> dict:
-    stats: dict[str, dict] = {}
-    sign_counts = Counter(s.get("country_iso") for s in signings if s.get("country_iso"))
-    for story in stories:
-        iso = story.get("country_iso")
-        if not iso or story.get("is_roundup"):
-            continue
-        entry = stats.setdefault(iso, {"stories": 0, "signings": 0, "heat": 0})
-        entry["stories"] += 1
-        entry["signings"] = int(sign_counts.get(iso, 0))
-        entry["heat"] = max(entry["heat"], int(float(story.get("heat") or 0)))
-    for iso, count in sign_counts.items():
-        if iso and iso not in stats:
-            stats[iso] = {"stories": 0, "signings": int(count), "heat": 0}
-    return stats
+    from ..destinations import build_country_stats
+
+    return build_country_stats(stories, signings)
 
 
 def synthesize_edition(stories: list[dict], signings: list[dict], *, llm: Any = None, taxonomy: Any = None,

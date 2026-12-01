@@ -305,17 +305,12 @@ def compute_metrics(edition: dict, taxonomy: dict | None = None) -> dict[str, in
     stories = [s for s in edition.get("stories") or [] if isinstance(s, dict)]
     signings = [s for s in edition.get("signings_today") or [] if isinstance(s, dict)]
     sea_isos = sea_country_isos(taxonomy)
-    def relevance(value: Any) -> float:
-        try:
-            return float(value or 0)
-        except (TypeError, ValueError):
-            return 0.0
 
     return {
         "stories_count": len(stories),
         "sea_stories_count": sum(
             1 for s in stories
-            if str(s.get("country_iso") or "").upper() in sea_isos or relevance(s.get("sea_relevance")) >= 70
+            if str(s.get("country_iso") or "").upper() in sea_isos
         ),
         "new_signings_count": len(signings),
         "operating_signals_count": sum(1 for s in stories if s.get("category") == "operating" or s.get("factor")),

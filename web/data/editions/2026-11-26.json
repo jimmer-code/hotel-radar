@@ -9,7 +9,7 @@
     "metrics": {
       "stories_count": 12,
       "sea_stories_count": 10,
-      "new_signings_count": 7,
+      "new_signings_count": 2,
       "operating_signals_count": 4,
       "sources_ok": 16,
       "sources_total": 18
@@ -65,7 +65,8 @@
           "tier": "T1",
           "title": "Hilton Expands Strategic Partnership with Sun Group in Phu Quoc, Vietnam",
           "url": "https://www.hospitalitynet.org/",
-          "published_at": "2026-11-25T14:20:00Z"
+          "published_at": "2026-11-25T14:20:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "PQC",
@@ -144,7 +145,8 @@
           "tier": "T1",
           "title": "中国酒店品牌轻资产出海东南亚进入规模落地期",
           "url": "https://www.traveldaily.cn/hotel/",
-          "published_at": "2026-11-25T11:00:00Z"
+          "published_at": "2026-11-25T11:00:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "KUL",
@@ -225,14 +227,16 @@
           "tier": "T1",
           "title": "锦江酒店（中国区）多品牌产品升级与东南亚双循环协同观察",
           "url": "https://www.traveldaily.cn/hotel/",
-          "published_at": "2026-11-25T13:30:00Z"
+          "published_at": "2026-11-25T13:30:00Z",
+          "link_status": "direct"
         },
         {
           "name": "迈点网",
           "tier": "T2",
           "title": "国内头部酒管中端品牌迭代与存量翻牌趋势追踪",
           "url": "https://www.meadin.com/",
-          "published_at": "2026-11-25T12:10:00Z"
+          "published_at": "2026-11-25T12:10:00Z",
+          "link_status": "direct"
         }
       ],
       "deep_analysis": {
@@ -306,7 +310,8 @@
           "tier": "T1",
           "title": "Accor accelerates midscale and lifestyle conversions across Indonesia and Thailand",
           "url": "https://www.ttgasia.com/",
-          "published_at": "2026-11-25T09:15:00Z"
+          "published_at": "2026-11-25T09:15:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "CGK",
@@ -377,7 +382,8 @@
           "tier": "T1",
           "title": "Winter flight schedules and visa-free corridors lift ASEAN hotel occupancy",
           "url": "https://www.ttgasia.com/",
-          "published_at": "2026-11-25T05:10:00Z"
+          "published_at": "2026-11-25T05:10:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "BKK",
@@ -460,14 +466,16 @@
           "tier": "T1",
           "title": "中国酒店业存量整合加速：头部集团转向高质量发展与出海探索",
           "url": "https://www.traveldaily.cn/hotel/",
-          "published_at": "2026-11-25T07:45:00Z"
+          "published_at": "2026-11-25T07:45:00Z",
+          "link_status": "direct"
         },
         {
           "name": "迈点网",
           "tier": "T2",
           "title": "中端酒店投资回本周期与存量物业翻牌策略分析",
           "url": "https://www.meadin.com/",
-          "published_at": "2026-11-25T06:20:00Z"
+          "published_at": "2026-11-25T06:20:00Z",
+          "link_status": "direct"
         }
       ],
       "deep_analysis": {
@@ -538,7 +546,8 @@
           "tier": "T1",
           "title": "Minor Hotels announces Singapore debut for Avani brand",
           "url": "https://tophotel.news/",
-          "published_at": "2026-11-25T08:40:00Z"
+          "published_at": "2026-11-25T08:40:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "SIN",
@@ -617,7 +626,8 @@
           "tier": "T1",
           "title": "IHG accelerates conversion strategy across key Southeast Asia secondary cities",
           "url": "https://www.hotelmanagement-network.com/",
-          "published_at": "2026-11-25T06:30:00Z"
+          "published_at": "2026-11-25T06:30:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "BKK",
@@ -692,7 +702,8 @@
           "tier": "T2",
           "title": "华住轻资产与海外业务推进观察",
           "url": "https://36kr.com/",
-          "published_at": "2026-11-25T04:00:00Z"
+          "published_at": "2026-11-25T04:00:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "SIN",
@@ -758,7 +769,8 @@
           "tier": "T1",
           "title": "Construction costs and labor tightness keep hotel conversions in high demand",
           "url": "https://www.hoteldive.com/",
-          "published_at": "2026-11-25T02:20:00Z"
+          "published_at": "2026-11-25T02:20:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "DPS",
@@ -832,7 +844,8 @@
           "tier": "T1",
           "title": "Marriott leans on conversions and select-service brands across Asia-Pacific",
           "url": "https://skift.com/",
-          "published_at": "2026-11-24T22:15:00Z"
+          "published_at": "2026-11-24T22:15:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "MNL",
@@ -898,7 +911,8 @@
           "tier": "T1",
           "title": "How hotels in Asia are balancing OTA dependency and AI-driven discovery",
           "url": "https://skift.com/",
-          "published_at": "2026-11-24T19:00:00Z"
+          "published_at": "2026-11-24T19:00:00Z",
+          "link_status": "direct"
         }
       ],
       "iata_code": "SIN",
@@ -926,13 +940,47 @@
   ],
   "signings_today": [
     {
+      "id": "sg-20261126-04",
+      "date": "2026-11-26",
+      "story_id": "st-20261126-04",
+      "group_id": "minor",
+      "group_name": "美诺酒店",
+      "group_camp": "sea_local",
+      "brand": "Avani Singapore Hotel",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "action": "signing",
+      "action_label": "新签约",
+      "deal_model": "new_build",
+      "deal_model_label": "新建开发",
+      "country_iso": "SGP",
+      "country_zh": "新加坡",
+      "city": "新加坡·丹戎巴葛",
+      "lat": 1.2762,
+      "lng": 103.8439,
+      "origin_iso": "THA",
+      "origin_lat": 13.7563,
+      "origin_lng": 100.5018,
+      "rooms": 200,
+      "rooms_text": "200间",
+      "properties_count": 1,
+      "expected_open": "2027Q2",
+      "partner": null,
+      "summary": "泰国美诺旗下 Avani 品牌首次进入新加坡核心商务区",
+      "source_name": "TopHotel News",
+      "source_url": "https://tophotel.news/",
+      "iata_code": "SIN",
+      "origin_code": "BKK",
+      "expected_open_label": "2027年第二季度"
+    },
+    {
       "id": "sg-20261126-01",
       "date": "2026-11-26",
       "story_id": "st-20261126-01",
       "group_id": "hilton",
       "group_name": "希尔顿",
       "group_camp": "global",
-      "brand": "Signia by Hilton / Canopy / Tapestry",
+      "brand": "Signia by Hilton / Canopy / Tapestry / Tempo",
       "tier": "upper_upscale",
       "tier_label": "高端与生活方式",
       "action": "signing",
@@ -947,213 +995,15 @@
       "origin_iso": "USA",
       "origin_lat": 38.9072,
       "origin_lng": -77.0369,
-      "rooms": 2360,
-      "rooms_text": "约2,360间",
+      "rooms": 2369,
+      "rooms_text": "2369间",
       "properties_count": 4,
-      "expected_open": "2027-2029",
+      "expected_open": "2028-2029",
       "partner": "Sun Group",
-      "summary": "与越南太阳集团打包签下4家酒店，Signia 品牌首次进入东南亚",
+      "summary": "希尔顿与 Sun Group 在富国岛新签四家酒店，合计 2,369 间客房，2028Q4–2029 分批开业",
       "source_name": "Hospitality Net",
       "source_url": "https://www.hospitalitynet.org/",
       "iata_code": "PQC",
-      "origin_code": "USA"
-    },
-    {
-      "id": "sg-20261126-02",
-      "date": "2026-11-26",
-      "story_id": "st-20261126-02",
-      "group_id": "jinjiang",
-      "group_name": "锦江国际",
-      "group_camp": "china",
-      "brand": "锦江都城 / 麗枫 / 7天",
-      "tier": "midscale",
-      "tier_label": "中端与经济型",
-      "action": "jv",
-      "action_label": "合资拓店",
-      "deal_model": "jv",
-      "deal_model_label": "本土合资轻资产",
-      "country_iso": "MYS",
-      "country_zh": "马来西亚",
-      "city": "吉隆坡及东南亚多城",
-      "lat": 3.139,
-      "lng": 101.6869,
-      "origin_iso": "CHN",
-      "origin_lat": 22.5431,
-      "origin_lng": 114.0579,
-      "rooms": null,
-      "rooms_text": "未披露",
-      "properties_count": null,
-      "expected_open": "分批落地",
-      "partner": "RIYAZ / RJJ Hotels",
-      "summary": "深圳中国区统筹本土合资平台，推进马印越老多国中端与经济型轻资产落地",
-      "source_name": "环球旅讯",
-      "source_url": "https://www.traveldaily.cn/hotel/",
-      "iata_code": "KUL",
-      "origin_code": "SZX"
-    },
-    {
-      "id": "sg-20261126-07",
-      "date": "2026-11-26",
-      "story_id": "st-20261126-11",
-      "group_id": "jinjiang",
-      "group_name": "锦江国际",
-      "group_camp": "china",
-      "brand": "维也纳国际 / 麗枫 / 希岸 / 康铂",
-      "tier": "upscale",
-      "tier_label": "中高端与生活方式",
-      "action": "conversion",
-      "action_label": "焕新与签约",
-      "deal_model": "franchise",
-      "deal_model_label": "国内轻改特许升级",
-      "country_iso": "CHN",
-      "country_zh": "中国内地",
-      "city": "全国核心一二线",
-      "lat": 22.5431,
-      "lng": 114.0579,
-      "origin_iso": "CHN",
-      "origin_lat": 22.5431,
-      "origin_lng": 114.0579,
-      "rooms": null,
-      "rooms_text": "多城轻改推进",
-      "properties_count": null,
-      "expected_open": "2026-2027",
-      "partner": "国内存量物业投资人",
-      "summary": "深圳中国区总部统筹主力中端老店轻改升级，同步向东南亚输出集采供应链标准",
-      "source_name": "环球旅讯",
-      "source_url": "https://www.traveldaily.cn/hotel/",
-      "iata_code": "CHN",
-      "origin_code": "SZX"
-    },
-    {
-      "id": "sg-20261126-03",
-      "date": "2026-11-26",
-      "story_id": "st-20261126-03",
-      "group_id": "accor",
-      "group_name": "雅高集团",
-      "group_camp": "global",
-      "brand": "Novotel / Mercure / TRIBE / greet",
-      "tier": "midscale",
-      "tier_label": "中端与生活方式",
-      "action": "conversion",
-      "action_label": "翻牌与新签",
-      "deal_model": "conversion",
-      "deal_model_label": "存量翻牌为主",
-      "country_iso": "IDN",
-      "country_zh": "印度尼西亚",
-      "city": "雅加达 / 巴厘岛",
-      "lat": -6.2088,
-      "lng": 106.8456,
-      "origin_iso": "FRA",
-      "origin_lat": 48.8566,
-      "origin_lng": 2.3522,
-      "rooms": null,
-      "rooms_text": "未披露",
-      "properties_count": null,
-      "expected_open": "2026-2028",
-      "partner": "多家本土业主",
-      "summary": "印尼中端与生活方式持续签约，经济潮牌 greet 首进曼谷",
-      "source_name": "TTG Asia",
-      "source_url": "https://www.ttgasia.com/",
-      "iata_code": "CGK",
-      "origin_code": "PAR"
-    },
-    {
-      "id": "sg-20261126-04",
-      "date": "2026-11-26",
-      "story_id": "st-20261126-04",
-      "group_id": "minor",
-      "group_name": "美诺酒店",
-      "group_camp": "sea_local",
-      "brand": "Avani Singapore Hotel",
-      "tier": "upscale",
-      "tier_label": "中高端",
-      "action": "signing",
-      "action_label": "新签约",
-      "deal_model": "new_build",
-      "deal_model_label": "核心区新建",
-      "country_iso": "SGP",
-      "country_zh": "新加坡",
-      "city": "新加坡·丹戎巴葛",
-      "lat": 1.2762,
-      "lng": 103.8439,
-      "origin_iso": "THA",
-      "origin_lat": 13.7563,
-      "origin_lng": 100.5018,
-      "rooms": 200,
-      "rooms_text": "200间",
-      "properties_count": 1,
-      "expected_open": "2027 Q2",
-      "partner": "未披露",
-      "summary": "泰国美诺旗下 Avani 品牌首次进入新加坡核心商务区",
-      "source_name": "TopHotel News",
-      "source_url": "https://tophotel.news/",
-      "iata_code": "SIN",
-      "origin_code": "BKK"
-    },
-    {
-      "id": "sg-20261126-05",
-      "date": "2026-11-26",
-      "story_id": "st-20261126-05",
-      "group_id": "ihg",
-      "group_name": "洲际酒店",
-      "group_camp": "global",
-      "brand": "Holiday Inn Express / Ruby",
-      "tier": "upscale",
-      "tier_label": "中高端与生活方式",
-      "action": "conversion",
-      "action_label": "翻牌签约",
-      "deal_model": "conversion",
-      "deal_model_label": "存量翻牌",
-      "country_iso": "THA",
-      "country_zh": "泰国",
-      "city": "曼谷 / 日惹",
-      "lat": 13.7563,
-      "lng": 100.5018,
-      "origin_iso": "GBR",
-      "origin_lat": 51.5072,
-      "origin_lng": -0.1276,
-      "rooms": null,
-      "rooms_text": "未披露",
-      "properties_count": 2,
-      "expected_open": "2027",
-      "partner": "本土开发伙伴",
-      "summary": "发力东南亚存量翻牌，加速下沉印尼二线与泰国生活方式赛道",
-      "source_name": "Hotel Management Network",
-      "source_url": "https://www.hotelmanagement-network.com/",
-      "iata_code": "BKK",
-      "origin_code": "LON"
-    },
-    {
-      "id": "sg-20261126-06",
-      "date": "2026-11-26",
-      "story_id": "st-20261126-09",
-      "group_id": "marriott",
-      "group_name": "万豪国际",
-      "group_camp": "global",
-      "brand": "Courtyard / Fairfield / Element",
-      "tier": "upscale",
-      "tier_label": "精选服务",
-      "action": "conversion",
-      "action_label": "翻牌拓展",
-      "deal_model": "conversion",
-      "deal_model_label": "存量换牌",
-      "country_iso": "PHL",
-      "country_zh": "菲律宾",
-      "city": "马尼拉及东南亚多城",
-      "lat": 14.5995,
-      "lng": 120.9842,
-      "origin_iso": "USA",
-      "origin_lat": 38.9072,
-      "origin_lng": -77.0369,
-      "rooms": null,
-      "rooms_text": "未披露",
-      "properties_count": null,
-      "expected_open": "2027-2028",
-      "partner": "本土业主",
-      "summary": "依托 Bonvoy 会员体系推进精选服务品牌翻牌落地",
-      "source_name": "Skift",
-      "source_url": "https://skift.com/",
-      "iata_code": "MNL",
       "origin_code": "USA"
     }
   ],
@@ -1451,37 +1301,37 @@
       "VNM": {
         "stories": 1,
         "signings": 1,
-        "heat": 95
+        "heat": 92
       },
       "MYS": {
         "stories": 1,
-        "signings": 1,
-        "heat": 93
+        "signings": 0,
+        "heat": 89
+      },
+      "CHN": {
+        "stories": 2,
+        "signings": 0,
+        "heat": 87
       },
       "IDN": {
         "stories": 2,
-        "signings": 1,
-        "heat": 88
+        "signings": 0,
+        "heat": 84
+      },
+      "THA": {
+        "stories": 2,
+        "signings": 0,
+        "heat": 85
       },
       "SGP": {
         "stories": 3,
         "signings": 1,
-        "heat": 86
-      },
-      "THA": {
-        "stories": 2,
-        "signings": 1,
-        "heat": 87
+        "heat": 80
       },
       "PHL": {
         "stories": 1,
-        "signings": 1,
-        "heat": 81
-      },
-      "CHN": {
-        "stories": 2,
-        "signings": 1,
-        "heat": 91
+        "signings": 0,
+        "heat": 77
       }
     }
   },
@@ -1499,7 +1349,7 @@
       "hub_code": "SZX·SHA",
       "hub_city": "深圳 / 上海",
       "stories_count": 2,
-      "signings_count": 1,
+      "signings_count": 0,
       "new_rooms": 0,
       "heat": 87,
       "fx_code": "CNY",
@@ -1512,7 +1362,7 @@
         "华住集团",
         "首旅如家"
       ],
-      "market_note": "国内酒管大本营与出海母港：ADR 承压倒逼品质升级与存量整合，加速向东南亚输出供应链与轻资产模型"
+      "market_note": "国内酒管大本营与出海母港：中端房价承压、存量翻牌加速，供应链与轻资产模型向东南亚外溢"
     },
     {
       "iso": "VNM",
@@ -1521,7 +1371,7 @@
       "hub_city": "富国岛 / 胡志明",
       "stories_count": 1,
       "signings_count": 1,
-      "new_rooms": 2360,
+      "new_rooms": 2369,
       "heat": 92,
       "fx_code": "VND",
       "fx_cny_to_local": 3859.66,
@@ -1531,7 +1381,7 @@
       "top_groups": [
         "希尔顿"
       ],
-      "market_note": "头部本土财团主导海岛度假大单，工业带中端商旅供给存在结构性缺口"
+      "market_note": "本土财团主导海岛度假签约，胡志明与工业带中端商旅供给不足，翻牌与管理合同空间大"
     },
     {
       "iso": "THA",
@@ -1539,18 +1389,18 @@
       "hub_code": "BKK·HKT",
       "hub_city": "曼谷 / 普吉",
       "stories_count": 2,
-      "signings_count": 1,
+      "signings_count": 0,
       "new_rooms": 0,
       "heat": 85,
       "fx_code": "THB",
       "fx_cny_to_local": 5.1126,
       "fx_7d_pct": -0.66,
-      "pulse_label": "签约翻牌活跃",
-      "pulse_signal": "positive",
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
       "top_groups": [
         "洲际酒店"
       ],
-      "market_note": "中泰免签与冬春航季托举客流，翻牌改造与生活方式潮牌竞争加剧"
+      "market_note": "免签与冬春航季托举客流，曼谷外府翻牌竞争加剧，泰南洪涝与用工成本是运营变量"
     },
     {
       "iso": "MYS",
@@ -1558,7 +1408,7 @@
       "hub_code": "KUL·PEN",
       "hub_city": "吉隆坡 / 槟城",
       "stories_count": 1,
-      "signings_count": 1,
+      "signings_count": 0,
       "new_rooms": 0,
       "heat": 89,
       "fx_code": "MYR",
@@ -1569,7 +1419,7 @@
       "top_groups": [
         "锦江国际"
       ],
-      "market_note": "华人商旅与中资产业外溢强，成为中国连锁酒管合资轻资产出海首选门户"
+      "market_note": "华人商旅与中资产业外溢强，新山—柔佛与吉隆坡中端供给缺口适合合资轻资产切入"
     },
     {
       "iso": "IDN",
@@ -1577,18 +1427,18 @@
       "hub_code": "CGK·DPS",
       "hub_city": "雅加达 / 巴厘岛",
       "stories_count": 2,
-      "signings_count": 1,
+      "signings_count": 0,
       "new_rooms": 0,
       "heat": 84,
       "fx_code": "IDR",
       "fx_cny_to_local": 2747.43,
       "fx_7d_pct": -0.44,
-      "pulse_label": "签约翻牌活跃",
-      "pulse_signal": "positive",
+      "pulse_label": "成本要素承压",
+      "pulse_signal": "mixed",
       "top_groups": [
         "雅高集团"
       ],
-      "market_note": "东南亚最大单一开发市场，雅高与本土群岛集团双强领跑中端与经济型"
+      "market_note": "东南亚最大单一开发市场，雅加达与二线城市中端供给不足，本土群岛与国际品牌双强"
     },
     {
       "iso": "SGP",
@@ -1608,7 +1458,7 @@
         "美诺酒店",
         "华住集团"
       ],
-      "market_note": "高 ADR 与亚太品牌溢价标杆门户，区域集团借旗舰店建立全东南亚背书"
+      "market_note": "高 ADR 与品牌溢价标杆门户，酒店资产交易活跃，承担区域总部与旗舰店背书功能"
     },
     {
       "iso": "PHL",
@@ -1616,18 +1466,18 @@
       "hub_code": "MNL·CEB",
       "hub_city": "马尼拉 / 宿务",
       "stories_count": 1,
-      "signings_count": 1,
+      "signings_count": 0,
       "new_rooms": 0,
       "heat": 77,
       "fx_code": "PHP",
       "fx_cny_to_local": 9.5286,
       "fx_7d_pct": 0.13,
-      "pulse_label": "签约翻牌活跃",
-      "pulse_signal": "positive",
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
       "top_groups": [
         "万豪国际"
       ],
-      "market_note": "本土商旅与海岛休闲并行，国际精选服务品牌借会员体系加速翻牌渗透"
+      "market_note": "本土商旅与海岛休闲并行，马尼拉外溢城市与长滩岛存在翻牌机会，受机场容量与岛屿物流成本约束"
     }
   ]
 }

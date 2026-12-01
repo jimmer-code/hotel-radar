@@ -5,10 +5,10 @@ import { esc, fmt, cut, sec, stamp, place, groupName, daxie, CAMP, CAMPEN, CLS }
 function ticket(s, i) {
   const st = D.SID[s.story_id] || {}, camp = s.group_camp in CAMP ? s.group_camp : 'global';
   const no = String(s.id || '').replace(/^sg-20/, 'HR-'), cls = CLS[s.tier] || 'Y';
-  const from = st.origin_city || s.origin_code || '未披露', tier = st.sources?.[0]?.tier || '—';
+  const from = st.origin_city || s.origin_code || '待核实', tier = st.sources?.[0]?.tier || '—';
   const rot = [-0.5, 0.4, -0.25, 0.55, -0.4, 0.3, -0.3][i % 7];
   const deep = st.deal_structure || st.competitive_impact || st.china_playbook;
-  const endorse = `业主 ${s.partner || '未披露'} · ${s.deal_model_label || '模式未披露'}`;
+  const endorse = `业主 ${s.partner || '待核实'} · ${s.deal_model_label || '模式待核实'}`;
   return `<article class="tk" style="--rot:${rot}deg" data-camp="${camp}">
     <div class="tk-main">
       <div class="tk-band"><span>● ${CAMPEN[camp]} · ${CAMP[camp]}</span><span>${esc(s.action_label)}</span></div>
@@ -20,9 +20,9 @@ function ticket(s, i) {
       </div>
       <div class="tk-grid">
         <div><i>旅客 / GROUP</i><b>${esc(groupName(s.group_name))}</b></div>
-        <div class="w2"><i>承运品牌 / BRANDS</i><b title="${esc(s.brand)}">${esc(s.brand || '未披露')}</b></div>
+        <div class="w2"><i>承运品牌 / BRANDS</i><b title="${esc(s.brand)}">${esc(s.brand || '品牌待核实')}</b></div>
         <div><i>舱位 / CLASS</i><b><span class="ty">${cls}</span> ${esc(s.tier_label || D.TZ[s.tier] || '')}</b></div>
-        <div><i>客房 / ROOMS</i><b class="ty">${s.rooms ? fmt(s.rooms) : '未披露'}</b></div>
+        <div><i>客房 / ROOMS</i><b class="ty">${s.rooms ? fmt(s.rooms) : '房量待核实'}</b></div>
         <div><i>件数 / PCS</i><b>${s.properties_count ? s.properties_count + ' 家' : '—'}</b></div>
         <div><i>开业 / VALID</i><b class="ty">${esc(s.expected_open || '待定')}</b></div>
         <div class="w2"><i>签注 / ENDORSEMENTS</i><b title="${esc(endorse)}">${esc(endorse)}</b></div>
@@ -33,7 +33,7 @@ function ticket(s, i) {
       <div class="tk-band"><span>乘机联 · COUPON 1</span></div>
       <i>至 TO</i><code class="tk-iata">${esc(s.iata_code || '—')}</code>
       <div class="tk-sm">${esc(place(s))}</div>
-      <div class="tk-sm"><span class="ty">${cls}</span> 舱 · ${s.rooms ? `<span class="ty">${fmt(s.rooms)}</span> 间` : '客房未披露'}</div>
+      <div class="tk-sm"><span class="ty">${cls}</span> 舱 · ${s.rooms ? `<span class="ty">${fmt(s.rooms)}</span> 间` : '房量待核实'}</div>
       <div class="tk-serial ty">${esc(no.replace(/-/g, ' '))}</div>
       ${D.SID[s.story_id] ? `<button class="tk-tear" data-tear="${esc(s.story_id)}" aria-label="撕下副券，阅读这一笔签约的全文">撕下副券 ${deep ? '读拆解' : '读全文'}</button>` : ''}
     </div>
@@ -45,9 +45,9 @@ function notice() {
   return `<div class="tk-notice${ss.length % 2 ? '' : ' wide'}">
     <b>售票处告示</b>
     <div class="tk-sum"><span>本栏 <b>${ss.length}</b> 张客票</span><span>合计 <b>${fmt(rooms)}</b> 间可核验客房</span></div>
-    <div class="tk-sum"><span>国际 <b>${by('global')}</b></span><span>中资 <b>${by('china')}</b></span><span>本土 <b>${by('sea_local')}</b></span><span>其中翻牌 <b>${ss.filter((s) => s.action === 'conversion').length}</b></span></div>
+    <div class="tk-sum"><span>国际 <b>${by('global')}</b></span><span>中资 <b>${by('china')}</b></span><span>本土 <b>${by('sea_local')}</b></span><span>其中翻牌 <b>${ss.filter((s) => s.action === 'conversion' || s.deal_model === 'conversion').length}</b></span></div>
     <p>舱位代号：${D.tiers.filter((t) => CLS[t.key]).map((t) => `<span class="ty">${CLS[t.key]}</span> ${esc(t.label)}`).join(' · ')}</p>
-    <p>未披露客房数的签约不计入合计。撕下副券，读这一笔签约的原文要点与出海启示。</p>
+    <p>客房数待核实的签约不计入合计。撕下副券，读这一笔签约的原文要点与出海启示。</p>
   </div>`;
 }
 

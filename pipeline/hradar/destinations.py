@@ -170,3 +170,21 @@ def build_destinations(
             "market_note": meta["default_note"],
         })
     return out
+
+
+def build_country_stats(stories: list[dict], signings: list[dict]) -> dict[str, dict]:
+    """按国家汇总故事/签约数与最高热度，供地图国家点与发布回填共用。"""
+    stats: dict[str, dict] = {}
+    sign_counts = Counter(s.get("country_iso") for s in signings if s.get("country_iso"))
+    for story in stories:
+        iso = story.get("country_iso")
+        if not iso or story.get("is_roundup"):
+            continue
+        entry = stats.setdefault(iso, {"stories": 0, "signings": 0, "heat": 0})
+        entry["stories"] += 1
+        entry["signings"] = int(sign_counts.get(iso, 0))
+        entry["heat"] = max(entry["heat"], int(float(story.get("heat") or 0)))
+    for iso, count in sign_counts.items():
+        if iso and iso not in stats:
+            stats[iso] = {"stories": 0, "signings": int(count), "heat": 0}
+    return stats

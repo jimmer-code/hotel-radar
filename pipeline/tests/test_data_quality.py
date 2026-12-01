@@ -147,6 +147,72 @@ def test_publish_edition_cleans_existing_ledger_and_total_matches(tmp_path: Path
     assert _ledger_issues(ledger) == []
 
 
+def test_publish_edition_drops_prior_events_and_out_of_scope_signings(tmp_path: Path) -> None:
+    out = tmp_path / "data"
+    out.mkdir()
+    prior = signing(id="sg-prior", date="2026-11-27", rooms=2369)
+    write_json_atomic(out / "signings.json", {
+        "schema_version": 1, "updated_at": "2026-11-27T00:00:00Z", "window_days": 90,
+        "total": 1, "items": [prior],
+    })
+    edition = {
+        "edition": "2026-11-30", "generated_at": "2026-11-30T00:00:00Z", "stories": [],
+        "signings_today": [
+            signing(id="sg-repeat", date="2026-11-30", rooms=2369),
+            signing(id="sg-new", date="2026-11-30", country_iso="MYS", country_zh="马来西亚", city="槟城",
+                    group_id="marriott", group_name="万豪国际", brand="Tribute Portfolio", rooms=282,
+                    action="opening", tier="upper_upscale", properties_count=1),
+            signing(id="sg-cn", date="2026-11-30", country_iso="CHN", city="北京"),
+        ],
+        "summary": {"metrics": {}}, "destinations": [], "map_highlights": {},
+    }
+    publish_edition(out, edition, {"groups": []})
+
+    latest = read_json(out / "latest.json")
+    assert [row["id"] for row in latest["signings_today"]] == ["sg-new"]
+    assert latest["summary"]["metrics"]["new_signings_count"] == 1
+    ledger = read_json(out / "signings.json")
+    assert {row["id"] for row in ledger["items"]} == {"sg-prior", "sg-new"}
+    index = read_json(out / "index.json")
+    assert index["editions"][0]["new_signings_count"] == 1
+
+
+def test_publish_edition_rerun_same_day_keeps_today_signings(tmp_path: Path) -> None:
+    out = tmp_path / "data"
+    edition = {
+        "edition": "2026-11-30", "generated_at": "2026-11-30T00:00:00Z", "stories": [],
+        "signings_today": [signing(id="sg-today", date="2026-11-30", rooms=282, action="opening",
+                                     properties_count=1)],
+        "summary": {"metrics": {}}, "destinations": [], "map_highlights": {},
+    }
+    publish_edition(out, copy.deepcopy(edition), {"groups": []})
+    first = read_json(out / "latest.json")
+    publish_edition(out, copy.deepcopy(edition), {"groups": []}, prev_state=first)
+    second = read_json(out / "latest.json")
+    assert [row["id"] for row in second["signings_today"]] == ["sg-today"]
+    assert second["summary"]["metrics"]["new_signings_count"] == 1
+
+
+def test_check_flags_latest_signing_scope_and_ledger_mismatch() -> None:
+    from hradar.__main__ import _latest_signing_issues
+
+    latest = {
+        "stories": [],
+        "signings_today": [signing(id="sg-cn", country_iso="CHN", city="北京")],
+        "summary": {"metrics": {"new_signings_count": 1}},
+        "destinations": [],
+        "map_highlights": {"country_stats": {}},
+    }
+    issues = _latest_signing_issues(latest, {"items": []})
+    assert any(issue["rule"] == "latest_signing_scope" for issue in issues)
+
+    latest["signings_today"] = [signing(id="sg-x", group_id="unknown", brand="未披露", rooms=None)]
+    issues = _latest_signing_issues(latest, {"items": [signing(id="sg-x", group_id="hilton",
+                                                              brand="Signia by Hilton / Canopy / Tapestry",
+                                                              rooms=2360)]})
+    assert any(issue["rule"] == "latest_signing_ledger_mismatch" for issue in issues)
+
+
 def test_published_signings_ledger_is_clean() -> None:
     ledger = read_json(DATA / "signings.json")
     assert _ledger_issues(ledger) == []
@@ -242,8 +308,8 @@ def test_moxy_local_usd_and_per_key_are_consistent() -> None:
 def test_published_transactions_are_arithmetically_consistent() -> None:
     items = {row["id"]: row for row in read_json(DATA / "transactions.json")["items"]}
     assert check_transactions(list(items.values())) == []
-    assert items["tx-202611-sgp-moxy-clarke-quay"]["deal_value_usd_m"] == pytest.approx(349.8, abs=0.2)
-    assert items["tx-202611-sgp-moxy-clarke-quay"]["price_per_key_usd_k"] == pytest.approx(736.5, abs=0.2)
+    assert items["tx-202611-sgp-moxy-clarke-quay"]["deal_value_usd_m"] == pytest.approx(366.7, abs=0.2)
+    assert items["tx-202611-sgp-moxy-clarke-quay"]["price_per_key_usd_k"] == pytest.approx(772.1, abs=0.2)
     qt = items["tx-202611-sgp-qt-hotel"]
     assert qt["rooms"] == 134 and "家族办公室" in qt["buyer"] and qt["price_per_key_local"] >= 1_940_000
     oriental = items["tx-202611-mys-oriental-three-hotels"]
@@ -354,3 +420,16 @@ def test_today_ledger_anchor_window_still_rolls_90_days() -> None:
     old = signing(id="sg-old", date="2026-08-01", city="岘港", rooms=300)
     kept, _ = clean_ledger([old, signing(id="sg-new")], anchor=date(2026, 11, 30), window_days=90)
     assert [row["id"] for row in kept] == ["sg-new"]
+
+
+def test_policy_rate_override_only_when_decision_is_newer_than_bis_observation() -> None:
+    from hradar.asean_stats import _apply_policy_overrides
+
+    override = [{"iso": "IDN", "rate_pct": 6.0, "decision_date": "2026-11-18",
+                 "observation_end_date": "2026-11-18"}]
+    older = [{"iso": "IDN", "rate_pct": 5.75, "observation_end_date": "2026-10-31"}]
+    assert _apply_policy_overrides(older, override)[0]["rate_pct"] == 6.0
+    caught_up = [{"iso": "IDN", "rate_pct": 6.0, "observation_end_date": "2026-11-30"}]
+    assert _apply_policy_overrides(caught_up, override)[0]["rate_pct"] == 6.0
+    stale = [{"iso": "IDN", "rate_pct": 6.25, "observation_end_date": "2026-12-31"}]
+    assert _apply_policy_overrides(stale, override)[0]["rate_pct"] == 6.25

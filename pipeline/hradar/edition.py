@@ -288,14 +288,46 @@ def publish_edition(out_dir: str | Path, edition: dict, catalog: dict, prev_stat
     anchor = _parse_date(edition_id) or date.today()
     generated_at = edition.get("generated_at") or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
+    existing = _existing_signings(out, prev_state)
+    from .signings import clean_edition_signings
+
+    fresh, cleaned = clean_edition_signings(edition, existing, anchor, prev_state, WINDOW_DAYS)
+    ledger_items = merge_signing_ledger(existing, cleaned, anchor)
+
+    # latest 使用台账合并后的字段（来源更可追溯的记录可能补全品牌/房量），
+    # 但保留当天故事 id，保证最新版与累计台账同 id 字段完全一致。
+    from .signings import same_event
+
+    aligned: list[dict] = []
+    for row in fresh:
+        match = next((item for item in ledger_items if item.get("id") == row.get("id")), None)
+        if match is None:
+            match = next((item for item in ledger_items if same_event(row, item)), None)
+        if match is None:
+            aligned.append(row)
+            continue
+        merged = dict(match)
+        if row.get("story_id"):
+            merged["story_id"] = row["story_id"]
+        aligned.append(merged)
+    edition["signings_today"] = aligned
+
+    # 签约数组变了，所有派生计数必须重算，不能沿用写作阶段的旧值。
+    from .destinations import build_country_stats, build_destinations
+    from .validation.normalizers import recompute_summary_metrics
+
+    recompute_summary_metrics(edition)
+    macro = (edition.get("operating_factors") or {}).get("macro") if isinstance(edition.get("operating_factors"), dict) else None
+    edition["destinations"] = build_destinations(edition.get("stories") or [], aligned, macro)
+    highlights = edition.setdefault("map_highlights", {})
+    if isinstance(highlights, dict):
+        highlights["country_stats"] = build_country_stats(edition.get("stories") or [], aligned)
+
     write_json_atomic(out / "latest.json", edition)
     archive_path = editions_dir / f"{edition_id}.json"
     write_json_atomic(archive_path, edition)
     write_json_atomic(out / "catalog.json", catalog)
 
-    existing = _existing_signings(out, prev_state)
-    new_items = [x for x in edition.get("signings_today") or [] if isinstance(x, dict)]
-    ledger_items = merge_signing_ledger(existing, new_items, anchor)
     ledger = {
         "schema_version": 1,
         "updated_at": generated_at,

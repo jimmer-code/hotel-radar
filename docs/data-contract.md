@@ -237,6 +237,8 @@
 }
 ```
 
+`summary.metrics.sea_stories_count` 只统计 `country_iso` 属于东南亚 11 国的故事；`sea_relevance` 不参与该计数。
+
 ### 枚举约定
 - `story.category`:
   - `signing`（签约与开业）
@@ -329,6 +331,8 @@
 ## 3. `web/data/signings.json`（累计东南亚签约与开业台账）
 
 跨日滚动累积（默认保留近 90 天去重记录），供「签约雷达」页筛选与统计。`latest.json.signings_today` 遵循同样的收录与去重规则（写作阶段先过滤一次，发布合并台账时再清洗一次）。
+
+发布时，`publish_edition()` 会以已有 90 天台账为基线：`latest.signings_today` 只保留相对基线**真正新增**的事件，同一事件跨日重复不再计入 `new_signings_count`；同日重跑则保留已发布的当日记录并只补充新事件。
 
 **收录范围**（`hradar/signings.py::ledger_rejection`，不满足即剔除）：
 
@@ -449,6 +453,8 @@
   ]
 }
 ```
+
+`policy_rates[]` 默认取 BIS 月末口径；`industry/policy_rate_overrides.json` 的最新央行决议晚于 BIS 观察期时覆盖该行（决议日、利率、下次会议日以覆盖值为准），BIS 追上后自动失效。
 
 `fx[]` 与 `commodities[]` 的口径字段（同样向后兼容）：
 

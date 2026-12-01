@@ -23,6 +23,7 @@ def test_policy_rates_parse_bis_csv_with_quoted_commas(monkeypatch) -> None:
         ]
     )
     monkeypatch.setattr(asean_stats, "_http_text", lambda url, timeout=12.0: csv_text)
+    monkeypatch.setattr(asean_stats, "_load_policy_overrides", lambda: [])
 
     rows = asean_stats.fetch_policy_rates(NOW)
 

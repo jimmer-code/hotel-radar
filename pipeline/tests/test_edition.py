@@ -24,7 +24,7 @@ DATA = ROOT / "web" / "data"
 
 @pytest.fixture
 def seed_edition() -> dict:
-    return json.loads((DATA / "latest.json").read_text(encoding="utf-8"))
+    return json.loads((DATA / "editions" / "2026-11-30.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture

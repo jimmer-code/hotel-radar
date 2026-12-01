@@ -1,0 +1,3784 @@
+{
+  "schema_version": 1,
+  "edition": "2026-11-30",
+  "generated_at": "2026-11-30T14:01:19Z",
+  "window_hours": 48,
+  "summary": {
+    "headline": "锦江落子老挝开出东南亚首店，东南亚客流越南强泰国弱",
+    "overview": "今日主线分两端：锦江都城东南亚首店落在老挝琅勃拉邦，槟城与海得拉巴各有大型新增供给，洲际在大中华区继续以英迪格扩张。中国酒管方面，华住中国内地门店规模与三季度归母净利润已超过锦江，凯悦中国区交由地产背景高管掌舵。需求端富国岛与新加坡的中国客源增长，泰国入境同比下滑并因航司停运寻找替代运力。",
+    "metrics": {
+      "stories_count": 19,
+      "sea_stories_count": 12,
+      "new_signings_count": 1,
+      "operating_signals_count": 4,
+      "sources_ok": 39,
+      "sources_total": 39
+    }
+  },
+  "stories": [
+    {
+      "event_key": "jinjiang-lao-2c4b5c",
+      "title": "锦江都城东南亚首店在老挝琅勃拉邦开业",
+      "summary": "锦江都城东南亚首店在琅勃拉邦开业，共 126 间客房；投资金额与经营模式待核实。",
+      "category": "outbound",
+      "category_label": "中国酒管出海",
+      "factor": null,
+      "importance": 84,
+      "heat": 80,
+      "heat_trend": "flat",
+      "sea_relevance": 96,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "LAO",
+      "country_zh": "老挝",
+      "city": "琅勃拉邦",
+      "lat": 19.8834,
+      "lng": 102.1347,
+      "groups": [
+        "jinjiang"
+      ],
+      "group_names": [
+        "锦江国际"
+      ],
+      "brands": [
+        "Metropolo"
+      ],
+      "tier": "upscale",
+      "published_at": "2026-11-30T08:33:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 4,
+      "key_facts": [
+        "首店落地老挝琅勃拉邦 Phetsarat Road",
+        "126 间客房，2026-11-16 开业",
+        "投资金额与经营模式待核实"
+      ],
+      "outbound_angle": "对锦江东南亚开发：把老挝首店当作锦江都城管理输出与会员分销联动的样板店，先验证单店模型，再评估琅勃拉邦及周边同类目的地的存量物业翻牌体量。",
+      "iata_code": "LPQ",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "锦江都城东南亚首店在老挝琅勃拉邦开业",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5qbFRIWFdFaXNoRXYzZUhqM2tLYm9hdUl0bWpGeUlOaThKaU9nQWJ4eHhTMmxmXzBTV1dkNjV6M01ySVB5UXVobjJuZW5mQjZVTzN6RA?oc=5",
+          "published_at": "2026-11-30T08:33:00Z",
+          "via": "东南亚酒店中文报道",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": "CHN",
+      "origin_city": "上海",
+      "origin_lat": 35.8617,
+      "origin_lng": 104.1954,
+      "id": "st-20261130-01"
+    },
+    {
+      "event_key": "hworld-chn-2c03d5",
+      "title": "华住三季度境内净增领先锦江，归母净利润约为锦江3.5倍",
+      "summary": "华住三季度境内净增 489 家、锦江 173 家；华住归母净利润 18 亿元、锦江 5.1 亿元，约为 3.5 倍。门店总数口径不同（华住 14,026 家、锦江全球 14,576 家），不宜直接相减。",
+      "category": "competitor",
+      "category_label": "竞品大事件",
+      "factor": null,
+      "importance": 82,
+      "heat": 82,
+      "heat_trend": "flat",
+      "sea_relevance": 90,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "CHN",
+      "country_zh": "中国",
+      "city": null,
+      "lat": 35.8617,
+      "lng": 104.1954,
+      "groups": [
+        "hworld",
+        "jinjiang"
+      ],
+      "group_names": [
+        "华住集团",
+        "锦江国际"
+      ],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-29T16:56:13Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "华住三季度境内净增 489 家，锦江 173 家",
+        "归母净利润华住 18 亿元、锦江 5.1 亿元",
+        "门店总数口径不同，不宜直接相减"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SHA",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "华住中国内地门店数反超锦江，三季度归母净利润为锦江3.5倍",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE11aVlCLVpYY0tMOC1ZaUo3N0lDcXljNUNMSmZPY21zSV8tS2tOWXM1YnpDZWNLbk1NbDc1cTVkcDBHMVhqdzRGMzRXVDRTcEdsWFR6YQ?oc=5",
+          "published_at": "2026-11-29T16:56:13Z",
+          "via": "中国酒店集团出海（中文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": "上海",
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-02"
+    },
+    {
+      "event_key": "ihg-chn-0e722b",
+      "title": "洲际酒店集团大中华区开业酒店达1000家，在建超600家",
+      "summary": "洲际酒店集团大中华区开业酒店达到 1,000 家，第 1,000 家为深圳洲际（ICSZ），412 间客房；大中华区在建酒店超过 600 家，约占 IHG 全球开业客房的 20%。",
+      "category": "competitor",
+      "category_label": "竞品大事件",
+      "factor": null,
+      "importance": 80,
+      "heat": 76,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": true,
+      "evidence_level": "moderate",
+      "country_iso": "CHN",
+      "country_zh": "中国",
+      "city": "深圳",
+      "lat": 22.5431,
+      "lng": 114.0579,
+      "groups": [
+        "ihg"
+      ],
+      "group_names": [
+        "洲际酒店集团"
+      ],
+      "brands": [
+        "InterContinental"
+      ],
+      "tier": "luxury",
+      "published_at": "2026-11-30T10:18:09Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "第1,000家为深圳洲际（ICSZ），412间客房",
+        "大中华区在建酒店超过600家"
+      ],
+      "outbound_angle": "对锦江东南亚开发：IHG 用区域平台摊薄开发与分销成本，锦江在曼谷、雅加达、胡志明可用中端品牌梯度加翻牌速度抢同一批业主，比拼的是会员导流与单店改造成本而非品牌知名度。",
+      "iata_code": "SZX",
+      "deep_analysis": {
+        "read_minutes": 5,
+        "lede": "洲际在大中华区开出第 1,000 家酒店、在建超 600 家，是外资巨头用区域规模摊薄开发与分销成本的样本，值得锦江东南亚团队在物业争夺与品牌梯度上逐条对标。",
+        "deal_structure": "已核验事实：大中华区第 1,000 家开业酒店为深圳洲际（InterContinental Shenzhen ICSZ），区域在建酒店超过 600 家，大中华区约占 IHG 全球开业客房的 20%。从结构看，这是一条「区域平台＋多品牌梯度」路径：高端旗舰负责核心城市地标与业主谈判的门面，中端与中高端品牌负责规模化铺设，两者共用中央预订、会员与采购体系，把开发成本摊到区域平台上。对业主，签约换来的是进入全球分销与会员池的通道；对集团，第 1,000 家这类旗舰是招商名片，真正贡献间夜量的是其后的品牌梯度。\n\n商业逻辑推演（非素材事实）：旗舰型全服务酒店与有限服务酒店的经济模型完全不同，前者靠餐饮宴会与商务客源支撑房价，后者靠客房坪效与人房比控成本。600 家在建意味着未来数年开业节奏已被锁定，区域团队考核重心会从签约数转向开业转化率与稳定期经营毛利。对锦江东南亚的启示是先把区域平台搭好再谈单店，否则每签一家都要重付一次开发与分销成本。",
+        "competitive_impact": "已核验事实只有规模：大中华区 1,000 家开业、600 家以上在建、约占全球开业客房 20%。由此可观察的格局是三层挤压：国际五大巨头以高端旗舰占据核心城市地标与高房价段；本土龙头（华住、锦江、首旅如家等）以中端与经济型门店密度控制商旅刚需；区域单体与本地小连锁被两头夹击，退向非核心商圈。IHG 的 600 家在建，落点正是中端与中高端这段竞争最密的区间。\n\n商业逻辑推演：规模一旦形成，定价权争夺就从单店转向渠道——会员池越大，OTA 佣金议价与直订比例越占优；业主在同等房价预期下更愿把物业交给能带来客源的一方。对锦江东南亚而言，在曼谷、雅加达、胡志明争夺同一批业主时，比的不是品牌知名度，而是会员导流能力与单店成本结构。",
+        "china_playbook": "第一步，选址与物业筛选：优先曼谷素坤逸与是隆、雅加达中央商务区、胡志明一郡这类商务与休闲混合、中端供给缺口明显的地铁沿线商圈；物业以百间上下的中型存量酒店为主，要求房型规整、机电与层高条件支持轻改造，回避大餐饮体量的重资产项目。\n\n第二步，合作结构与改造模型：以管理合同或与本地业主合资为主，锦江都城、麗枫承接中高端报价，锦江之星与 7 天优品承接经济型，形成梯度报价；改造采用模块化家具与集中采购压工期与单房造价，卢浮与丽笙的海外分销和会员体系可复用，但协同进度以实际落地为准。\n\n第三步，测算标尺：以同商圈可比酒店稳定期房价与出租率、经营毛利、单房改造投入、回本年限四条硬指标筛项目，签约前做三年现金流压力测试，未达门槛的物业不进入正式报价。",
+        "risk_redlines": "红线一在合规与产权：东南亚各国酒店牌照、消防与酒牌审批周期差异大，租赁性质物业须核清剩余租期是否覆盖投资回收期，避免改造完成即面临租期到期；历史街区与保护区还有限高与立面审批约束，需在选址阶段排除。\n\n红线二在工程与资金：存量物业的机电、消防与结构整改是隐性成本大头，尽调阶段必须做工程踏勘并设定整改预算上限；汇率波动与客源结构单一（过度依赖单一出境客源）会同时冲击收入与还款，合同中应设置业绩测试与退出条款。",
+        "evidence_points": [
+          {
+            "claim": "IHG 大中华区第 1,000 家开业酒店为深圳洲际（InterContinental Shenzhen ICSZ）",
+            "source_name": "Hospitality Net",
+            "tier": "T1"
+          },
+          {
+            "claim": "大中华区在建酒店超过 600 家",
+            "source_name": "Hospitality Net",
+            "tier": "T1"
+          },
+          {
+            "claim": "大中华区约占 IHG 全球开业客房的 20%",
+            "source_name": "Hospitality Net",
+            "tier": "T1"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Hospitality Net",
+          "tier": "T1",
+          "title": "IHG Hotels & Resorts Achieves 1,000-Hotel Milestone in Greater China",
+          "url": "https://www.hospitalitynet.org/news/4135743/ihg-hotels-resorts-achieves-1000-hotel-milestone-in-greater-china",
+          "published_at": "2026-11-30T10:18:09Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "GBR",
+      "origin_city": "英国",
+      "origin_lat": 55.3781,
+      "origin_lng": -3.436,
+      "id": "st-20261130-03"
+    },
+    {
+      "event_key": "ihg-chn-7e9dd3",
+      "title": "洲际旗下英迪格在大中华区开业40家，另有53家在筹",
+      "summary": "洲际旗下英迪格在大中华区已开业 40 家酒店，另有 53 家在筹；在建项目包括景德镇陶溪川、泉州古城、三亚海棠湾等。",
+      "category": "competitor",
+      "category_label": "竞品大事件",
+      "factor": null,
+      "importance": 78,
+      "heat": 62,
+      "heat_trend": "new",
+      "sea_relevance": 85,
+      "is_deep": false,
+      "evidence_level": "moderate",
+      "country_iso": "CHN",
+      "country_zh": "中国",
+      "city": null,
+      "lat": 35.8617,
+      "lng": 104.1954,
+      "groups": [
+        "ihg"
+      ],
+      "group_names": [
+        "洲际酒店集团"
+      ],
+      "brands": [
+        "Hotel Indigo"
+      ],
+      "tier": "lifestyle",
+      "published_at": "2026-11-30T12:27:52Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "大中华区已开业英迪格酒店达 40 家",
+        "筹建管道内另有 53 家物业",
+        "在建项目包括景德镇、泉州、三亚"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SHA",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "TopHotel News",
+          "tier": "T1",
+          "title": "40 Hotels Open, 53 More Planned for Hotel Indigo",
+          "url": "https://tophotel.news/40-hotels-open-53-more-planned-for-hotel-indigo/?utm_content=kenzie-huff",
+          "published_at": "2026-11-30T12:27:52Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "GBR",
+      "origin_city": "英国总部",
+      "origin_lat": 55.3781,
+      "origin_lng": -3.436,
+      "id": "st-20261130-05"
+    },
+    {
+      "event_key": "hotel-market-mys-96ffab",
+      "title": "槟城The Bertam Penang Hotel开业，设282间客房",
+      "summary": "The Bertam Penang Hotel 在槟城 Kepala Batas 开业，282 间客房；原 Bertam Resort 翻牌为万豪 Tribute Portfolio，是马来西亚第 4 家 Tribute。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 76,
+      "heat": 52,
+      "heat_trend": "flat",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": "槟城",
+      "lat": 5.4141,
+      "lng": 100.3288,
+      "groups": [
+        "marriott"
+      ],
+      "group_names": [
+        "万豪国际"
+      ],
+      "brands": [
+        "Tribute Portfolio"
+      ],
+      "tier": "upscale",
+      "published_at": "2026-11-29T22:49:33Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "位于槟城 Kepala Batas",
+        "282 间客房",
+        "原 Bertam Resort 翻牌为万豪 Tribute Portfolio"
+      ],
+      "outbound_angle": null,
+      "iata_code": "PEN",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "The Bertam Penang Hotel opens with 282 rooms in Kepala Batas",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZWZoNld2UHhuRE13Q0NNTS1aTWNvVnh0dXFyQ0xqbFFsMXJkVFp5dkRkLW5XaUxlLWRsLTZDdUxQQk5kYVNYeUpzdmpBY2hBdXJDTnVscmdTTGx1RUZlOGpMQ3I2SWFCdHVnM1pYbWJCUmFCX0lnaU5SWHpPaEd1dU9LTkJNQzU4dHc?oc=5",
+          "published_at": "2026-11-29T22:49:33Z",
+          "via": "东南亚酒店签约与开业（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-06"
+    },
+    {
+      "event_key": "ihg-d14779",
+      "title": "洲际与Ventura & Wellness签约，voco首进马尔代夫",
+      "summary": "洲际与 Ventura & Wellness Maldives 签署管理协议，voco 品牌首次进入马尔代夫；项目为 348 间客房，目标 2030 年开业。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 74,
+      "heat": 62,
+      "heat_trend": "new",
+      "sea_relevance": 72,
+      "is_deep": false,
+      "evidence_level": "moderate",
+      "country_iso": "MDV",
+      "country_zh": "马尔代夫",
+      "city": "胡鲁马累",
+      "lat": 4.1755,
+      "lng": 73.5093,
+      "groups": [
+        "ihg"
+      ],
+      "group_names": [
+        "洲际酒店集团"
+      ],
+      "brands": [
+        "voco Hotels"
+      ],
+      "tier": "upscale",
+      "published_at": "2026-11-30T08:25:21Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "签署酒店管理协议",
+        "348 间客房，2030 年开业",
+        "voco 首次进入马尔代夫"
+      ],
+      "outbound_angle": "马尔代夫新增供给多以业主出资、品牌方收管理费的委托管理模式落地，锦江系品牌在该市场尚无布局；开发端可优先摸清马累中转与机场周边中小体量城市酒店的管理合同与翻牌机会。",
+      "iata_code": "MLE",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Hotel Management Network",
+          "tier": "T1",
+          "title": "IHG signs deal to debut voco brand in Maldives",
+          "url": "https://www.hotelmanagement-network.com/news/ihg-signs-deal-to-debut-voco-brand-in-maldives/",
+          "published_at": "2026-11-30T08:25:21Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "GBR",
+      "origin_city": "英国总部",
+      "origin_lat": 55.3781,
+      "origin_lng": -3.436,
+      "id": "st-20261130-07"
+    },
+    {
+      "event_key": "hotel-market-tha-2fe2d1",
+      "title": "泰国累计入境外国游客2810万人次，同比降4.48%",
+      "summary": "泰国 2026 年 1 月 1 日至 11 月 28 日累计接待外国游客 2,810 万人次，同比下降 4.48%。",
+      "category": "market_data",
+      "category_label": "行业与业绩数据",
+      "factor": null,
+      "importance": 73,
+      "heat": 60,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "THA",
+      "country_zh": "泰国",
+      "city": null,
+      "lat": 15.87,
+      "lng": 100.9925,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-30T06:28:00Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "累计入境外国游客 2,810 万人次",
+        "同比降幅为 4.48%",
+        "11 月入境人数预计好于此前预测"
+      ],
+      "outbound_angle": "全年入境同比降 4.48% 而单月环比改善，泰国城市酒店测算宜按全年需求偏弱、旺季集中释放的双情景做房价与出租率压力测试，并据此设定业主保底谈判区间。",
+      "iata_code": "BKK",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Thailand records 28.1 million foreign tourists, down 4.48%, but November arrivals set to exceed forecast",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1nRVF6S3h6VEVOSWRkb1BXWFV5ZjJkRk4wQ1p4U1RkSnFmb09VQ2dxNWhYa3ZWU1FwV2oxWWFUSVl5Q2l3b0dOSXRoYWtibnljZG4yU1R5Vnd1enBfRUktZ0ZR?oc=5",
+          "published_at": "2026-11-30T06:28:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-08"
+    },
+    {
+      "event_key": "hotel-market-khm-1d5bb1",
+      "title": "柬埔寨前10个月入境国际游客降42.6%至272万人次",
+      "summary": "柬埔寨 2026 年 1–10 月接待国际游客 272 万人次，同比下降 42.6%；越南 731,862 人次（-27.7%）、中国 708,954 人次（-29.1%）、美国 156,463 人次（-3.8%）。",
+      "category": "market_data",
+      "category_label": "行业与业绩数据",
+      "factor": null,
+      "importance": 73,
+      "heat": 55,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "KHM",
+      "country_zh": "柬埔寨",
+      "city": null,
+      "lat": 12.5657,
+      "lng": 104.991,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-30T11:31:00Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "1–10月入境 272 万人次，同比 -42.6%",
+        "越南 731,862 人次（-27.7%）、中国 708,954 人次（-29.1%）",
+        "美国 156,463 人次（-3.8%）"
+      ],
+      "outbound_angle": "柬埔寨入境客源大幅收缩，短期内对依赖国际客源的单体度假物业构成压力，可优先观察金边、暹粒存量酒店的翻牌与管理合同机会，而非新建项目。",
+      "iata_code": "PNH",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Cambodia's international tourist arrivals plunge 42.6 per cent to 2.72 million in Jan-Oct 2026",
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQQ2h0VVpjYXpHQ0p3aG5IYWVSenItLUFkREZPYXFjbFJoU1czakpnMTRLX3N2S21ELXpTaTZQX01vOFBpdEJQRmVkRC1BVHExanYxRm9BU19Qb0ZOSW9XWk4xd2F6dHd5dF9sODlCRnNJT1ZuWWx5endiWm1LOEVlRFNXRHZRLWo3OFl6OUVLUjBpdGk0SmlYYkRKNmZsNjVSc0RyQWd4WWlTRlpxbU1KaFdlN1RQbWZiaThOQk0zc05aM0JUbjlReUdvbUNwNjFHdkNMbHQ3REptR3V2SldHMmFTYTQ4ZW5UYWE4OTRR?oc=5",
+          "published_at": "2026-11-30T11:31:00Z",
+          "via": "越南旅游统计与入境游客",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-09"
+    },
+    {
+      "event_key": "hotel-market-vnm-42c0d6",
+      "title": "柬埔寨：越南与中国客源合计过半，泰国客源骤降",
+      "summary": "柬埔寨旅游部 1–10 月报告显示，越南与中国客源合计 144 万人次，占 272 万人次的 52.8%；泰国客源从 99.6 万降至 5.6 万，降幅 94.4%。",
+      "category": "market_data",
+      "category_label": "行业与业绩数据",
+      "factor": null,
+      "importance": 71,
+      "heat": 62,
+      "heat_trend": "new",
+      "sea_relevance": 90,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "KHM",
+      "country_zh": "柬埔寨",
+      "city": "金边",
+      "lat": 11.5564,
+      "lng": 104.9282,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-30T13:04:43Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "越南+中国合计 144 万人次，占 52.8%",
+        "泰国客源从 99.6 万降至 5.6 万，降幅 94.4%"
+      ],
+      "outbound_angle": null,
+      "iata_code": "PNH",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Vietnam, China account for over half of tourist arrivals as Thai market collapses",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaWZLcmRuMndqRE9RYlFFc190VGRBbGNvWExka2thTVpiVURtTG5FUVRhX0o5OThIblQyeWY3aTJhcDhHSHFMdkQ5cTVxUmVOWkl5Q0tqM3FKcjJ4ZEtueEtUOWwtR18wY21KdTVKOXk2N3h2NGlHNktIQmN2RmVLUEdHRF9aOXFhYzhtOTRPNUhVc21iTl8tSmhsQjNNTl9xNHU2NGJVeGVxRXFFTllOVVJsZGxVWmM?oc=5",
+          "published_at": "2026-11-30T13:04:43Z",
+          "via": "越南旅游统计与入境游客",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-10"
+    },
+    {
+      "event_key": "hotel-market-vnm-f159bc",
+      "title": "富国岛前11个月外国游客到访量同比增长51%",
+      "summary": "富国岛前 11 个月外国游客到访量同比增长 51%。报道未披露绝对到访人数、客源结构与统计区间口径。",
+      "category": "market_data",
+      "category_label": "行业与业绩数据",
+      "factor": null,
+      "importance": 71,
+      "heat": 65,
+      "heat_trend": "new",
+      "sea_relevance": 90,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "VNM",
+      "country_zh": "越南",
+      "city": "富国岛",
+      "lat": 10.2899,
+      "lng": 103.984,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-30T07:13:42Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "富国岛外国游客到访量同比增长51%",
+        "统计窗口为前11个月",
+        "绝对到访量与客源结构未披露"
+      ],
+      "outbound_angle": "富国岛入境客流增速可作为越南海岛市场选址的观察指标，重点跟踪岛上中端度假物业的存量改造与管理合同机会。",
+      "iata_code": "PQC",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Phu Quoc records 51% increase in foreign arrivals in 11 months",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSnhMcF90d3c1UHk4ZFFEUzAzSWlIYVVpN1d2TFNmYVlPejJUZmwzMGNXbWZjdmVmTXl4TGl3Y01LTzRackc5UWpZX1IxdXctTjBRNHo4UTBxSlBRMjFvV0UzanJBeEF6MHZRVmFzRk14UEtuUFVnRWRIR21XNUhMTU9MWFVsTi1FTEJQcDJ6RTJLV0hrQWVPYjJNczBJOU5aVzlKM0Fvc1I4VlRMMHVTRVNjVnFSN3BZ?oc=5",
+          "published_at": "2026-11-30T07:13:42Z",
+          "via": "菲律宾旅游统计与入境游客",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-11"
+    },
+    {
+      "event_key": "hotel-market-vnm-a81206",
+      "title": "河内至杭州直飞航线开通，中越航空连通性提升",
+      "summary": "越南航空开通河内—杭州直飞航线，11 月 22 日首航，每周 4 班（周一/四/五/日），由 A321 执飞。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 71,
+      "heat": 50,
+      "heat_trend": "new",
+      "sea_relevance": 90,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "VNM",
+      "country_zh": "越南",
+      "city": "河内",
+      "lat": 21.0278,
+      "lng": 105.8342,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-30T07:24:00Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "越南航空 VN552/VN553",
+        "11月22日首航，每周4班",
+        "河内—杭州"
+      ],
+      "outbound_angle": "河内与杭州直连扩大了中国客源直达越南北部的通道，可关注河内机场沿线及市中心的存量中端物业，评估翻牌为锦江系品牌的可行性。",
+      "iata_code": "HAN",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "New Hanoi - Hangzhou direct route strengthens Vietnam - China air connectivity",
+          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQX2p0T0l2UnNsSzBVRjNkamZFb1Q4ckpNR09CRUs0MkVRejd1VUw4bnBqTndrNU5WaE41YWdrb1ZHNk84aHlzLUtmR1ZlOW9SUC1KUnNINy00SHNDTk9QS0VUYmlzVHFteTdkNlVKODhFN0V2NmFWUHBGbGpqRmRka2RpM1lTbHZMZUNtNGF2bFFOYnhUeGFBQ2pwZGR1bmRtQy1WS2o1aG85ZjJrWVZpeTZTYU03N0pMcUtpMHBsemp5UEVoYUwxclplWm9SYndGVjBxem5qV1N4MWZFVFAxWDdqY2ZlOUJxUVpXenNEMkYzQTBvNTNSakl3?oc=5",
+          "published_at": "2026-11-30T07:24:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-12"
+    },
+    {
+      "event_key": "hotel-market-sgp-89f67a",
+      "title": "新加坡10月入境旅客同比增0.5%，中国市场增11%",
+      "summary": "新加坡 10 月入境旅客 139 万人次，同比增 0.5%（STB 口径另有 +1% 报道）；中国市场 25.1 万人次，同比增 11%。",
+      "category": "market_data",
+      "category_label": "行业与业绩数据",
+      "factor": null,
+      "importance": 70,
+      "heat": 60,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "SGP",
+      "country_zh": "新加坡",
+      "city": "新加坡",
+      "lat": 1.3521,
+      "lng": 103.8198,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-30T04:53:31Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "10月入境 139 万人次，同比 +0.5%",
+        "中国市场 25.1 万人次，同比 +11%"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SIN",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Singapore Oct visitor arrivals edge up 0.5pct y-o-y as China market grows 11pct",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdGl4VU9GblV2b1otR3B2Y2JCeTdxc1dwQ2k5dGhkT2QtM3FOanhaVkFiaGlSNzN1UXpLSXVmYUNiVHlQWTlucXpLcHdLOHhjRl8tQ0lmQ19WTVp2eHk1VXk3MHJtbm1yanl4QmZNV3JBeUZfNm9PVFZqS0gzWUdrTFNTZ2NQbzRsQWVsbk04SnFCNmhCbldiYkhWMUd6T0tZcGlXQktB?oc=5",
+          "published_at": "2026-11-30T04:53:31Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-13"
+    },
+    {
+      "event_key": "hotel-market-sgp-f59292",
+      "title": "圣淘沙名胜世界两年投入500万新元试点旅游AI",
+      "summary": "圣淘沙名胜世界（RWS）宣布未来两年投入500万新元（约388万美元），支持旅游AI实验室的首批应用场景。该实验室名为 Symbiosis，于11月25日启动，获新加坡资讯通信媒体发展局与新加坡旅游局支持，微软为技术合作方。具体项目清单与资金分摊未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "channel_tech",
+      "importance": 70,
+      "heat": 60,
+      "heat_trend": "new",
+      "sea_relevance": 85,
+      "is_deep": true,
+      "evidence_level": "strong",
+      "country_iso": "SGP",
+      "country_zh": "新加坡",
+      "city": "新加坡",
+      "lat": 1.3521,
+      "lng": 103.8198,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-30T06:36:32Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "两年投入500万新元，约合388万美元",
+        "Symbiosis 实验室于11月25日启动",
+        "获IMDA与新加坡旅游局支持"
+      ],
+      "outbound_angle": "目的地级AI试验由旅游局与IMDA背书，锦江东南亚团队可把新加坡中端门店的收益管理与客源预测列为对接场景，优先在武吉士、牛车水等华人客源集中商圈的门店试跑。",
+      "iata_code": "SIN",
+      "deep_analysis": {
+        "read_minutes": 4,
+        "lede": "新加坡用旅游局与IMDA背书、运营商出钱的模式试水旅游AI，这条路径对锦江东南亚的门店数字化与目的地渠道谈判有直接参照价值。",
+        "deal_structure": "已核验事实：圣淘沙名胜世界（RWS）在11月25日启动的 Symbiosis 旅游AI实验室框架下，承诺未来两年投入500万新元（约388万美元）支持首批应用场景；实验室由新加坡资讯通信媒体发展局（IMDA）与新加坡旅游局（STB）支持，微软为技术合作方。素材仅表述资金用于“首批用例”，未披露项目清单、各方分摊比例，也未说明是否有外部联合投资。\n\n商业逻辑推演：这一结构本质是“运营商出场景与种子资金、政府机构出背书与数据接口、技术方出模型与云资源”的三方分摊模型。对RWS而言，500万新元属试点级投入，作用更接近用真实客流场景换取模型训练与优先使用权，而非一次性采购IT系统；对旅游局而言，是把AI应用纳入目的地竞争力叙事的抓手。由于知识产权归属与收益分配未披露，暂无法判断RWS能否把试点成果产品化对外输出。",
+        "competitive_impact": "已核验事实层面，本次披露只涉及RWS一家运营商与新加坡一个市场，未提及对竞争对手的影响，也未给出任何份额、客流或房价数据。\n\n商业逻辑推演：新加坡综合度假村格局长期由圣淘沙名胜世界与滨海湾金沙双寡头占据，两者在会展、家庭度假与高端客源上直接竞争。RWS把预算投向AI试点，短期不改变客房供给与价格带，但会在目的地营销、动态定价、客流预测等软能力上形成差异化叙事，对争取政府资源与大型会展业主更具说服力。对区域单体酒店与中端连锁而言，压力不在房价，而在目的地级数据与渠道工具被头部运营商优先接入，中小玩家在分销与需求预测上的相对效率差距可能拉大。以上为推演，非披露事实。",
+        "china_playbook": "第一步，落点选在新加坡乌节、武吉士、牛车水等中端与中高端供给密集、商旅与华人自由行客源叠加的商圈，先以1至2家锦江系中端门店作为工具试点载体，物业以80至150间客房的存量改造为主，不为试点做重资产新建。\n\n第二步，合作结构上不追求与技术方直接签约，而是通过旅游局与IMDA公开的试点计划、行业沙盒申请进入生态，以门店场景加数据合规承诺换取工具使用权；同时把丽笙（RHG）与卢浮（LHG）在新加坡既有的分销与收益管理流程作为对照基线。\n\n第三步，测算标尺锁定三项：试点门店的渠道获客成本变化、需求预测误差与RevPAR提升幅度、单店年度IT与数据合规支出上限。任一指标在6至12个月内未跑通即停止扩围，避免试点预算沉淀为沉没成本。",
+        "risk_redlines": "合规红线：新加坡个人数据保护法对客史、支付与影像数据的收集和跨境流动有明确约束，涉及从中国总部调取门店数据须先做跨境传输评估；若试点涉及人脸或行为识别，需额外评估是否触碰监管禁区。与政府机构共建的项目还须注意宣传口径，不得把“获IMDA与旅游局支持”表述为官方认证。\n\n财务与运营红线：500万新元是RWS自身的两年投入口径，不能外推为行业标准或可复制预算。对锦江门店而言，应先以年度IT支出的小比例做封闭测试并设止损点。签约前尽调前置条件包括：确认工具的知识产权与数据归属、供应商锁定条款、退出时的数据迁移方案，以及改造期间不停业的工程可行性。",
+        "evidence_points": [
+          {
+            "claim": "圣淘沙名胜世界未来两年投入500万新元（约388万美元）支持旅游AI首批用例",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          },
+          {
+            "claim": "Symbiosis 旅游AI实验室于11月25日启动",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          },
+          {
+            "claim": "项目获新加坡资讯通信媒体发展局与新加坡旅游局支持",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          },
+          {
+            "claim": "微软为技术合作方",
+            "source_name": "TTG Asia",
+            "tier": "T1"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "TTG Asia",
+          "tier": "T1",
+          "title": "Resorts World Sentosa commits S$5 million to tourism AI trials",
+          "url": "https://www.ttgasia.com/2026/11/30/resorts-world-sentosa-commits-s5-million-to-tourism-ai-trials/",
+          "published_at": "2026-11-30T06:35:02Z",
+          "link_status": "direct"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Resorts World Sentosa commits S$5 million to tourism AI trials",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaE80MVpXdGxrOU1rU2FjdzI1aFNGdnFnczdaajFLNTRCbmJlUVBxVTZRUkZVSEN4Z2tSSEpZMndrR0lEU3lFWjhLMXVlWGc2ZDN3RHZiT2lFZ1NMYWtfUm1mcU91b1BSYllIeGZCcVF4blczSnVxQ196M3BkZ0RDTkY1UmZtNnQzMXJ3RVAtcXd2SlhtRndXRUFXeFpBUQ?oc=5",
+          "published_at": "2026-11-30T06:36:32Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-14"
+    },
+    {
+      "event_key": "hilton-jpn-8e20b1",
+      "title": "希尔顿公布2027年开业计划，覆盖30多个国家",
+      "summary": "希尔顿公布 2027 年开业计划，覆盖 30 多个国家，重点包括底特律 NoMad、东京与悉尼华尔道夫、康莱德越南首店，以及迈阿密海滩等海滨度假酒店。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 69,
+      "heat": 68,
+      "heat_trend": "new",
+      "sea_relevance": 80,
+      "is_deep": false,
+      "evidence_level": "moderate",
+      "country_iso": null,
+      "country_zh": "全球",
+      "city": null,
+      "lat": null,
+      "lng": null,
+      "groups": [
+        "hilton"
+      ],
+      "group_names": [
+        "希尔顿集团"
+      ],
+      "brands": [
+        "Waldorf Astoria",
+        "Conrad"
+      ],
+      "tier": "luxury",
+      "published_at": "2026-11-30T10:08:52Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "2027年开业计划覆盖30多个国家",
+        "华尔道夫落地东京与悉尼",
+        "康莱德将在越南首次亮相"
+      ],
+      "outbound_angle": "康莱德首进越南、华尔道夫加码东京与悉尼，显示国际巨头继续在亚太核心城市与越南高端供给上加仓；锦江东南亚团队在越南宜避开高端正面竞争，优先在胡志明市、河内、岘港以中端存量翻牌与管理合同切入。",
+      "iata_code": null,
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Hospitality Net",
+          "tier": "T1",
+          "title": "New Hilton Openings in 2027",
+          "url": "https://www.hospitalitynet.org/news/4135742/new-hilton-openings-in-2027",
+          "published_at": "2026-11-30T10:08:52Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "USA",
+      "origin_city": "美国总部",
+      "origin_lat": 39.8283,
+      "origin_lng": -98.5795,
+      "id": "st-20261130-15"
+    },
+    {
+      "event_key": "hyatt-chn-cf4ae0",
+      "title": "凯悦大中华区换帅，Xing Lin 接任",
+      "summary": "凯悦任命 Xing Lin 为大中华区总裁，2026 年 11 月 24 日生效；原负责人 Stephen Ho 升任亚太区总裁，2027 年 1 月 1 日生效。",
+      "category": "competitor",
+      "category_label": "竞品大事件",
+      "factor": null,
+      "importance": 68,
+      "heat": 62,
+      "heat_trend": "new",
+      "sea_relevance": 85,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "CHN",
+      "country_zh": "中国",
+      "city": null,
+      "lat": 35.8617,
+      "lng": 104.1954,
+      "groups": [
+        "hyatt"
+      ],
+      "group_names": [
+        "凯悦酒店集团"
+      ],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-29T11:17:00Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "Xing Lin 2026-11-24 出任凯悦大中华区总裁",
+        "Stephen Ho 升任亚太区总裁，2027-01-01 生效"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SHA",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "凯悦换帅深度解读 中国区业务为何交给地产老将掌舵",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBKS0RSa2FrcXZfV3g5ekFRR0VFVUVZWnpsZW9ZWnNpZnRBR1JZRFVuQVhOUDFjZEloUEVFaXlmc081ZW43TWhEYWFyUGZiUEp5eUlj?oc=5",
+          "published_at": "2026-11-29T11:17:00Z",
+          "via": "中国酒店大盘业绩与经营要素（中文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": "USA",
+      "origin_city": "美国总部",
+      "origin_lat": 39.8283,
+      "origin_lng": -98.5795,
+      "id": "st-20261130-16"
+    },
+    {
+      "event_key": "hotel-market-tha-24e3c1",
+      "title": "诺斯航空停运，泰国旅游局寻求替代航班补15.9万座位",
+      "summary": "泰国旅游局（TAT）正为 Norse 停运寻找替代航班，涉及飞往泰国的 159,536 个座位。替代航班的来源、恢复时间表以及对泰国入境客流的具体影响均未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 68,
+      "heat": 52,
+      "heat_trend": "new",
+      "sea_relevance": 85,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "THA",
+      "country_zh": "泰国",
+      "city": null,
+      "lat": 15.87,
+      "lng": 100.9925,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-30T01:23:00Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "诺斯航空停运涉及泰国航线 159,536 个座位",
+        "泰国旅游局正在寻找替代航班填补运力",
+        "替代方案与时间表未披露"
+      ],
+      "outbound_angle": "泰国远程运力出现缺口时，当地中端物业更依赖区域短途客源；锦江在泰国及东南亚的开发测算应把远程客源占比纳入压力测试。",
+      "iata_code": "BKK",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "TAT seeks replacement flights as Norse collapse hits 159,536 seats to Thailand",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBEaFRsV051bmg4WERab1dCQlNLLXZCeFppRXdRM3NoNy12N3g2czlHSmRETW05RmNzRXlGM2steGsyTkd6cVJwTzZtajhHX0NFTDl6bS1fMnBMRlQ4NFl4enJR?oc=5",
+          "published_at": "2026-11-30T01:23:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-17"
+    },
+    {
+      "event_key": "accor-vnm-bdff70",
+      "title": "雅高高管称富国岛竞争力上升，对泰国旅游形成压力",
+      "summary": "雅高亚洲首席发展官 Andrew Langdon 表示，富国岛竞争力上升并对泰国形成压力：富国岛 1–10 月接待 924 万人次（+30%），外国客 214 万（+59%）；雅高在泰国运营 85 家酒店。",
+      "category": "market_data",
+      "category_label": "行业与业绩数据",
+      "factor": null,
+      "importance": 68,
+      "heat": 62,
+      "heat_trend": "new",
+      "sea_relevance": 90,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "VNM",
+      "country_zh": "越南",
+      "city": "富国岛",
+      "lat": 10.2899,
+      "lng": 103.984,
+      "groups": [
+        "accor"
+      ],
+      "group_names": [
+        "雅高集团"
+      ],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-30T05:19:55Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "富国岛 1–10 月 924 万人次（+30%）",
+        "外国客 214 万（+59%）",
+        "雅高在泰国运营 85 家酒店"
+      ],
+      "outbound_angle": "富国岛对泰国海岛目的地形成替代效应，锦江可把富国岛的中端度假存量物业列为优先标的，以轻改造加本地业主管理合同切入。",
+      "iata_code": "PQC",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Accor executive warns Thailand of growing tourism competition from Vietnam's Phu Quoc",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPQjVjc3RJNW1FTTJkTl9fUGhqVmxFZjdid3NVY3lFRHRVQ21XWHVuYnFMVnRjNklKZERRb2RKa0Y2d0pCR2ZpcDhvRnVmdERuVklJcFF0SlBsZ3NjUUhoOWZuZTFlTkptS21hUGNPdXN0aFFhOWwzeGE2NkNRbzBvY3MxTXdrS1pZTkUwX25RQXRnRWFNVkYxY1lzNE9xeVhRNlFfLTl5cVUtU0FIOURBdjRiTzVmUlFTWlVuOThqSkN5eDhlclBua1JnaGxkMXR3SFlGV2ZGSjA?oc=5",
+          "published_at": "2026-11-30T05:19:55Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": "FRA",
+      "origin_city": "法国总部",
+      "origin_lat": 46.2276,
+      "origin_lng": 2.2137,
+      "id": "st-20261130-18"
+    },
+    {
+      "event_key": "hotel-market-ind-3ae6a4",
+      "title": "Hotel101签约印度海得拉巴项目，约625间客房",
+      "summary": "Hotel101 Global 与 Pooja Crafted Homes 签署最终协议，在海得拉巴 Kokapet 开发约 625 间客房项目，建成价值约 59.5 亿卢比（6440 万美元），预计 2029 年完工。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 67,
+      "heat": 48,
+      "heat_trend": "new",
+      "sea_relevance": 55,
+      "is_deep": true,
+      "evidence_level": "moderate",
+      "country_iso": "IND",
+      "country_zh": "印度",
+      "city": "海得拉巴",
+      "lat": 17.385,
+      "lng": 78.4867,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-30T08:10:18Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "约 625 间客房，海得拉巴 Kokapet",
+        "建成价值约 59.5 亿卢比（6440 万美元）",
+        "预计 2029 年完工"
+      ],
+      "outbound_angle": "600 间级大体量标准化盒子产品在新区落地，可作为锦江在东南亚新兴商务区测算单房造价、人力配比与客房占比的对标样本。",
+      "iata_code": "HYD",
+      "deep_analysis": {
+        "read_minutes": 5,
+        "lede": "印度首店以约 625 间客房的大体量标准化产品落在海得拉巴新区，这条签约给锦江东南亚的中端大盒模型与业主谈判提供了一个可直接对标的样本。",
+        "deal_structure": "已核验事实层面，这是一份品牌方与印度本地开发商 Pooja Crafted Homes 之间的具约束力最终协议，标的为海得拉巴 Kokapet 约 625 间客房的 Hotel101 项目，也是该品牌进入印度市场的首店。协议未披露投资额、土地取得方式与运营模式，权责分工只能按行业通行机制推演：业主侧承担土地、建造资金与资产风险，品牌侧输出产品标准、系统与分销渠道，现金流上业主取得客房经营净收益，品牌方按管理合同或特许加盟收取费用。\n\n推演层面，625 间房属于典型的大体量标准化盒子产品，单店经济性高度依赖出租率与人力配比：客房占比越高、餐饮与宴会面积越克制，单位面积投入与开业后固定人力成本越可控；筹建节奏则受制于当地施工许可与市政配套兑现。客源定位上，Kokapet 属城市新区而非度假目的地，需求更可能来自商务差旅与中长住，产品因此应以标准化客房加有限公区为主，而不是复制全服务度假模型。",
+        "competitive_impact": "在印度中端市场，国际五大巨头依托既有品牌矩阵与会员体系占据核心商务区位，本土连锁以价格与本地关系网覆盖二三线城市，区域单体酒店构成存量主体。以客房数量与单房造价换取价格带控制权，是大体量标准化产品切入新区的通行路径。\n\n推演看，625 间房的供给量级落在单一子市场足以改变竞争密度，短期内会压缩同档次物业的房价议价空间；在业主池争夺上，能提供确定筹建标准、开业支持与分销系统的品牌更容易拿到新区地块；客源端则可能把原本流向核心商圈中端酒店的长住与项目型客源分流至新区。对锦江的启示是，新区首店往往先改变供给结构，再传导到价格。",
+        "china_playbook": "第一步选城市与商圈：优先东南亚一线城市的轨道交通沿线新区与产业园周边，如胡志明市与河内的新城板块、雅加达与马尼拉的外溢商务区。这类地段客源结构接近海得拉巴 Kokapet 的商务加长住组合，适合锦江之星、7天优品与 Ginco 的性价比产品先行卡位。\n\n第二步选物业与改造模型：以百余至两百余间客房、可轻改造的存量单体或准现房为主，避开需要大面积餐饮与宴会配套的重资产项目；改造上保留主体结构，重做客房与公区，把单房投入与筹开周期压到可控区间。\n\n第三步合作结构与测算标尺：与本地业主谈管理合同或特许加盟，用品牌标准、分销与采购协同换取管理费，测算按单房改造成本、筹开周期、稳定期出租率与 GOP 率四条主线做压力测试，并对同商圈同档次供给增量做敏感性分析。",
+        "risk_redlines": "选址与合规红线：新区项目必须核实市政配套与交通的兑现节奏，避免在供给集中、商务客源尚未成形的板块拿大体量物业；印度及东南亚多国的外资持股、土地租期、消防与酒牌审批各有门槛，租期短于投资回收期的项目应直接放弃。\n\n工程与资金红线：存量改造必须预留结构与机电的隐性整改预算，避免造价失控；新兴市场汇率波动与业主资金链断裂会直接传导到筹开进度。签约前应完成业主资信、土地权属、牌照清单与客源结构四项尽调，并把开业延误与费用拖欠写进违约条款。",
+        "evidence_points": [
+          {
+            "claim": "Hotel101 Global 与 Pooja Crafted Homes 签署具约束力的最终协议",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          },
+          {
+            "claim": "项目为约 625 间客房的 Hotel101 酒店",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          },
+          {
+            "claim": "选址位于印度海得拉巴 Kokapet",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          },
+          {
+            "claim": "该项目为 Hotel101 进入印度市场的首个项目",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Hotel Management Network",
+          "tier": "T1",
+          "title": "Hotel101 Global signs Hyderabad hotel for India debut",
+          "url": "https://www.hotelmanagement-network.com/news/hotel101-hyderabad-hotel-india-debut/",
+          "published_at": "2026-11-30T08:10:18Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-19"
+    },
+    {
+      "event_key": "hotel-market-tha-45f40b",
+      "title": "泰国Tomorrowland首场售罄，推高当地机票与酒店价格",
+      "summary": "Tomorrowland 泰国首场将于 12 月 11–13 日在芭提雅 Wisdom Valley 举行并已售罄；当地 ADR 同比 +44%、RevPAR +39%、入住率 +7%，曼谷预订 +23%。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "revpar_pricing",
+      "importance": 66,
+      "heat": 58,
+      "heat_trend": "new",
+      "sea_relevance": 85,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "THA",
+      "country_zh": "泰国",
+      "city": "芭提雅",
+      "lat": 12.9236,
+      "lng": 100.8825,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-29T17:37:00Z",
+      "first_seen_date": "2026-11-30",
+      "day_span": 1,
+      "key_facts": [
+        "12月11–13日，芭提雅 Wisdom Valley",
+        "芭提雅 ADR +44%、RevPAR +39%、入住率 +7%",
+        "曼谷预订 +23%"
+      ],
+      "outbound_angle": "演出与赛事形成的短周期需求峰值是可定价窗口，锦江在东南亚的开发与收益测算可把当地大型活动日历纳入旺季溢价假设。",
+      "iata_code": "UTP",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Sold-Out Tomorrowland Debut Sends Thai Flight and Hotel Rates Spiraling",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeVZIbUUzUjdRMnN0d284ZlAxZG10b1JxTVlFWmEtU0J4OElyeE9zU082R3dkdGJWQWRpQjVNcmlyYmFhQldzQU9Qdi1BakM3d081LU1DM25qeXFIbmNqNlNFeXRGR2hqRjh6QkpYYlphV0hQTXhfc19YYWFER0hjcjBPc3RwM2NvRHZXc3BGLU43ZnZkVThVYXlIZE9XYU5IaU52WVVpOWotNTJIUkMw?oc=5",
+          "published_at": "2026-11-29T17:37:00Z",
+          "via": "新加坡入境与 CoStar 酒店业绩",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261130-20"
+    }
+  ],
+  "signings_today": [
+    {
+      "id": "sg-20261130-03",
+      "date": "2026-11-16",
+      "story_id": "st-20261130-06",
+      "group_id": "marriott",
+      "group_name": "万豪国际",
+      "group_camp": "global",
+      "brand": "Tribute Portfolio",
+      "tier": "upper_upscale",
+      "tier_label": "高端",
+      "action": "opening",
+      "action_label": "新开业",
+      "deal_model": "conversion",
+      "deal_model_label": "翻牌改造",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": "槟城",
+      "iata_code": "PEN",
+      "lat": 5.4141,
+      "lng": 100.3288,
+      "origin_iso": "USA",
+      "origin_code": "USA",
+      "origin_lat": 38.9072,
+      "origin_lng": -77.0369,
+      "rooms": 282,
+      "rooms_text": "282间",
+      "properties_count": 1,
+      "expected_open": "2026-11-16",
+      "partner": null,
+      "summary": "槟城 The Bertam 原 Bertam Resort 翻牌为万豪 Tribute Portfolio，282 间客房",
+      "source_name": "Marriott 新闻稿 / Journal des Palaces",
+      "source_url": "https://www.journaldespalaces.com/en/pressrelease-80145-malaysia-hotel-opening-the-bertam-penang-hotel-a-tribute-portfolio-hotel-opens-in-penang-celebrating-characterful-design-and-malaysian-hospitality.html",
+      "report_dates": [
+        "2026-11-30"
+      ]
+    }
+  ],
+  "operating_factors": {
+    "overview": "需求端目的地冷热分化，供给端以签约与开业扩张，成本与政策端今日无新增信号。",
+    "factors": [
+      {
+        "key": "visa_demand",
+        "label": "客流与签证",
+        "signal": "mixed",
+        "signal_label": "多空交织",
+        "summary": "泰国与柬埔寨入境同比下滑，越南富国岛外国游客同比增长51%",
+        "story_ids": [
+          "st-20261130-08",
+          "st-20261130-09",
+          "st-20261130-11"
+        ]
+      },
+      {
+        "key": "aviation",
+        "label": "航空运力",
+        "signal": "mixed",
+        "signal_label": "多空交织",
+        "summary": "河内至杭州直飞开通，诺斯航空停运令泰国旅游局寻求替代座位",
+        "story_ids": [
+          "st-20261130-12",
+          "st-20261130-17"
+        ]
+      },
+      {
+        "key": "revpar_pricing",
+        "label": "RevPAR与房价",
+        "signal": "positive",
+        "signal_label": "偏利好",
+        "summary": "泰国站 Tomorrowland 首场售罄，带动当地机票与酒店价格上行",
+        "story_ids": [
+          "st-20261130-20"
+        ]
+      },
+      {
+        "key": "cost_fx",
+        "label": "利率汇率与造价",
+        "signal": "neutral",
+        "signal_label": "中性",
+        "summary": "今日无新增有效信号",
+        "story_ids": []
+      },
+      {
+        "key": "policy_labor",
+        "label": "政策税费与用工",
+        "signal": "neutral",
+        "signal_label": "中性",
+        "summary": "今日无新增有效信号",
+        "story_ids": []
+      },
+      {
+        "key": "channel_tech",
+        "label": "OTA渠道与数智化",
+        "signal": "positive",
+        "signal_label": "偏利好",
+        "summary": "圣淘沙名胜世界两年投入500万新元试点旅游AI，微软为技术合作方",
+        "story_ids": [
+          "st-20261130-14"
+        ]
+      }
+    ],
+    "macro": {
+      "asof": "2026-11-30T14:01:11Z",
+      "fx_base": "CNY",
+      "fx": [
+        {
+          "code": "THB",
+          "name": "泰铢",
+          "country_iso": "THA",
+          "country_zh": "泰国",
+          "usd_rate": 33.93,
+          "cny_to_local": 5.0989,
+          "change_7d_pct": 0.34,
+          "note": "泰铢近7日对美元走强0.34%，中国客源换汇成本上升"
+        },
+        {
+          "code": "SGD",
+          "name": "新加坡元",
+          "country_iso": "SGP",
+          "country_zh": "新加坡",
+          "usd_rate": 1.2898,
+          "cny_to_local": 0.1938,
+          "change_7d_pct": 0.11,
+          "note": "新加坡元近7日对美元基本持平"
+        },
+        {
+          "code": "MYR",
+          "name": "林吉特",
+          "country_iso": "MYS",
+          "country_zh": "马来西亚",
+          "usd_rate": 4.1225,
+          "cny_to_local": 0.6195,
+          "change_7d_pct": 0.01,
+          "note": "林吉特近7日对美元基本持平"
+        },
+        {
+          "code": "IDR",
+          "name": "印尼盾",
+          "country_iso": "IDN",
+          "country_zh": "印度尼西亚",
+          "usd_rate": 18378.0,
+          "cny_to_local": 2761.78,
+          "change_7d_pct": -0.85,
+          "note": "印尼盾近7日对美元走弱0.85%，中国客源换汇成本小幅下降"
+        },
+        {
+          "code": "VND",
+          "name": "越南盾",
+          "country_iso": "VNM",
+          "country_zh": "越南",
+          "usd_rate": 25828.82,
+          "cny_to_local": 3881.46,
+          "change_7d_pct": -0.06,
+          "note": "越南盾近7日对美元基本持平"
+        },
+        {
+          "code": "PHP",
+          "name": "菲律宾比索",
+          "country_iso": "PHL",
+          "country_zh": "菲律宾",
+          "usd_rate": 63.729,
+          "cny_to_local": 9.577,
+          "change_7d_pct": 0.2,
+          "note": "菲律宾比索近7日对美元基本持平"
+        },
+        {
+          "code": "CNY",
+          "name": "人民币",
+          "country_iso": "CHN",
+          "country_zh": "中国",
+          "usd_rate": 6.6544,
+          "cny_to_local": 1.0,
+          "change_7d_pct": 0.15,
+          "note": "人民币计价基准货币"
+        }
+      ],
+      "commodities": [
+        {
+          "code": "BRENT",
+          "name": "布伦特原油",
+          "price": 91.8,
+          "unit": "美元/桶",
+          "change_pct": 0.66,
+          "note": "FRED 现货 2026-11-24 报 91.8 美元/桶，日变动+0.66%，航油与机票成本参考"
+        },
+        {
+          "code": "US10Y",
+          "name": "美债10Y收益率",
+          "price": 4.85,
+          "unit": "%",
+          "change_pct": -0.06,
+          "note": "FRED 国债收益率 2026-11-25 报 4.85%，较前值 -0.06 pct，美元酒店开发融资与资产 Cap Rate 锚"
+        }
+      ],
+      "policy_rates": [
+        {
+          "iso": "IDN",
+          "country_zh": "印度尼西亚",
+          "central_bank": "印尼央行（BI）",
+          "rate_name": "BI-Rate",
+          "rate_pct": 5.75,
+          "prev_rate_pct": 5.75,
+          "change_bps": 0,
+          "decision_date": null,
+          "rate_month": "2026-10",
+          "observation_end_date": "2026-10-31",
+          "next_meeting_date": null,
+          "stance": "hold",
+          "source": "BIS / 各国央行",
+          "note": "BIS 月末口径显示最近一期利率持平，本地融资成本锚保持稳定"
+        },
+        {
+          "iso": "PHL",
+          "country_zh": "菲律宾",
+          "central_bank": "菲律宾央行（BSP）",
+          "rate_name": "Target RRP",
+          "rate_pct": 5.5,
+          "prev_rate_pct": 5.0,
+          "change_bps": 50,
+          "decision_date": null,
+          "rate_month": "2026-10",
+          "observation_end_date": "2026-10-31",
+          "next_meeting_date": null,
+          "stance": "tightening",
+          "source": "BIS / 各国央行",
+          "note": "BIS 月末口径显示最近一期上调 50 bps，本地融资成本边际抬升"
+        },
+        {
+          "iso": "MYS",
+          "country_zh": "马来西亚",
+          "central_bank": "马来西亚国家银行（BNM）",
+          "rate_name": "OPR",
+          "rate_pct": 2.75,
+          "prev_rate_pct": 2.75,
+          "change_bps": 0,
+          "decision_date": null,
+          "rate_month": "2026-10",
+          "observation_end_date": "2026-10-31",
+          "next_meeting_date": null,
+          "stance": "hold",
+          "source": "BIS / 各国央行",
+          "note": "BIS 月末口径显示最近一期利率持平，本地融资成本锚保持稳定"
+        },
+        {
+          "iso": "THA",
+          "country_zh": "泰国",
+          "central_bank": "泰国央行（BOT）",
+          "rate_name": "Policy Rate",
+          "rate_pct": 1.0,
+          "prev_rate_pct": 1.0,
+          "change_bps": 0,
+          "decision_date": null,
+          "rate_month": "2026-10",
+          "observation_end_date": "2026-10-31",
+          "next_meeting_date": null,
+          "stance": "hold",
+          "source": "BIS / 各国央行",
+          "note": "BIS 月末口径显示最近一期利率持平，本地融资成本锚保持稳定"
+        }
+      ],
+      "fx_history": {
+        "base": "USD",
+        "window_days": 90,
+        "series": {
+          "THB": [
+            {
+              "date": "2026-09-01",
+              "usd_rate": 33.265,
+              "cny_to_local": 4.9485
+            },
+            {
+              "date": "2026-09-02",
+              "usd_rate": 33.225,
+              "cny_to_local": 4.9431
+            },
+            {
+              "date": "2026-09-03",
+              "usd_rate": 32.985,
+              "cny_to_local": 4.9091
+            },
+            {
+              "date": "2026-09-04",
+              "usd_rate": 32.92,
+              "cny_to_local": 4.9055
+            },
+            {
+              "date": "2026-09-07",
+              "usd_rate": 32.895,
+              "cny_to_local": 4.9017
+            },
+            {
+              "date": "2026-09-08",
+              "usd_rate": 32.915,
+              "cny_to_local": 4.905
+            },
+            {
+              "date": "2026-09-09",
+              "usd_rate": 32.875,
+              "cny_to_local": 4.901
+            },
+            {
+              "date": "2026-09-10",
+              "usd_rate": 32.995,
+              "cny_to_local": 4.92
+            },
+            {
+              "date": "2026-09-11",
+              "usd_rate": 33.065,
+              "cny_to_local": 4.929
+            },
+            {
+              "date": "2026-09-14",
+              "usd_rate": 33.25,
+              "cny_to_local": 4.9565
+            },
+            {
+              "date": "2026-09-15",
+              "usd_rate": 33.295,
+              "cny_to_local": 4.9609
+            },
+            {
+              "date": "2026-09-16",
+              "usd_rate": 33.25,
+              "cny_to_local": 4.9574
+            },
+            {
+              "date": "2026-09-17",
+              "usd_rate": 33.305,
+              "cny_to_local": 4.9653
+            },
+            {
+              "date": "2026-09-18",
+              "usd_rate": 33.355,
+              "cny_to_local": 4.9801
+            },
+            {
+              "date": "2026-09-21",
+              "usd_rate": 33.235,
+              "cny_to_local": 4.9639
+            },
+            {
+              "date": "2026-09-22",
+              "usd_rate": 33.14,
+              "cny_to_local": 4.9462
+            },
+            {
+              "date": "2026-09-23",
+              "usd_rate": 33.29,
+              "cny_to_local": 4.9632
+            },
+            {
+              "date": "2026-09-24",
+              "usd_rate": 33.48,
+              "cny_to_local": 4.9876
+            },
+            {
+              "date": "2026-09-25",
+              "usd_rate": 33.345,
+              "cny_to_local": 4.9671
+            },
+            {
+              "date": "2026-09-28",
+              "usd_rate": 33.57,
+              "cny_to_local": 5.0026
+            },
+            {
+              "date": "2026-09-29",
+              "usd_rate": 33.515,
+              "cny_to_local": 4.9997
+            },
+            {
+              "date": "2026-09-30",
+              "usd_rate": 33.565,
+              "cny_to_local": 5.0063
+            },
+            {
+              "date": "2026-10-01",
+              "usd_rate": 33.655,
+              "cny_to_local": 5.0198
+            },
+            {
+              "date": "2026-10-02",
+              "usd_rate": 33.595,
+              "cny_to_local": 5.0107
+            },
+            {
+              "date": "2026-10-05",
+              "usd_rate": 33.695,
+              "cny_to_local": 5.0257
+            },
+            {
+              "date": "2026-10-06",
+              "usd_rate": 33.575,
+              "cny_to_local": 5.0078
+            },
+            {
+              "date": "2026-10-07",
+              "usd_rate": 33.695,
+              "cny_to_local": 5.0257
+            },
+            {
+              "date": "2026-10-08",
+              "usd_rate": 33.685,
+              "cny_to_local": 5.0259
+            },
+            {
+              "date": "2026-10-09",
+              "usd_rate": 33.53,
+              "cny_to_local": 5.0104
+            },
+            {
+              "date": "2026-10-12",
+              "usd_rate": 33.615,
+              "cny_to_local": 5.0226
+            },
+            {
+              "date": "2026-10-13",
+              "usd_rate": 33.59,
+              "cny_to_local": 5.0181
+            },
+            {
+              "date": "2026-10-14",
+              "usd_rate": 33.575,
+              "cny_to_local": 5.0167
+            },
+            {
+              "date": "2026-10-15",
+              "usd_rate": 33.54,
+              "cny_to_local": 5.0127
+            },
+            {
+              "date": "2026-10-16",
+              "usd_rate": 33.415,
+              "cny_to_local": 4.9976
+            },
+            {
+              "date": "2026-10-19",
+              "usd_rate": 33.555,
+              "cny_to_local": 5.0227
+            },
+            {
+              "date": "2026-10-20",
+              "usd_rate": 33.65,
+              "cny_to_local": 5.0389
+            },
+            {
+              "date": "2026-10-21",
+              "usd_rate": 33.575,
+              "cny_to_local": 5.0291
+            },
+            {
+              "date": "2026-10-22",
+              "usd_rate": 33.745,
+              "cny_to_local": 5.056
+            },
+            {
+              "date": "2026-10-23",
+              "usd_rate": 33.745,
+              "cny_to_local": 5.0591
+            },
+            {
+              "date": "2026-10-26",
+              "usd_rate": 33.805,
+              "cny_to_local": 5.0697
+            },
+            {
+              "date": "2026-10-27",
+              "usd_rate": 33.77,
+              "cny_to_local": 5.0649
+            },
+            {
+              "date": "2026-10-28",
+              "usd_rate": 33.775,
+              "cny_to_local": 5.0665
+            },
+            {
+              "date": "2026-10-29",
+              "usd_rate": 33.755,
+              "cny_to_local": 5.0671
+            },
+            {
+              "date": "2026-10-30",
+              "usd_rate": 33.73,
+              "cny_to_local": 5.07
+            },
+            {
+              "date": "2026-11-02",
+              "usd_rate": 33.76,
+              "cny_to_local": 5.078
+            },
+            {
+              "date": "2026-11-03",
+              "usd_rate": 33.755,
+              "cny_to_local": 5.059
+            },
+            {
+              "date": "2026-11-04",
+              "usd_rate": 33.64,
+              "cny_to_local": 5.0417
+            },
+            {
+              "date": "2026-11-05",
+              "usd_rate": 33.44,
+              "cny_to_local": 5.0147
+            },
+            {
+              "date": "2026-11-06",
+              "usd_rate": 33.55,
+              "cny_to_local": 5.029
+            },
+            {
+              "date": "2026-11-09",
+              "usd_rate": 33.49,
+              "cny_to_local": 5.0189
+            },
+            {
+              "date": "2026-11-10",
+              "usd_rate": 33.46,
+              "cny_to_local": 5.0163
+            },
+            {
+              "date": "2026-11-11",
+              "usd_rate": 33.69,
+              "cny_to_local": 5.0504
+            },
+            {
+              "date": "2026-11-12",
+              "usd_rate": 33.815,
+              "cny_to_local": 5.071
+            },
+            {
+              "date": "2026-11-13",
+              "usd_rate": 33.915,
+              "cny_to_local": 5.0833
+            },
+            {
+              "date": "2026-11-16",
+              "usd_rate": 33.89,
+              "cny_to_local": 5.0836
+            },
+            {
+              "date": "2026-11-17",
+              "usd_rate": 33.84,
+              "cny_to_local": 5.0764
+            },
+            {
+              "date": "2026-11-18",
+              "usd_rate": 33.975,
+              "cny_to_local": 5.0958
+            },
+            {
+              "date": "2026-11-19",
+              "usd_rate": 33.905,
+              "cny_to_local": 5.0857
+            },
+            {
+              "date": "2026-11-20",
+              "usd_rate": 33.905,
+              "cny_to_local": 5.0773
+            },
+            {
+              "date": "2026-11-23",
+              "usd_rate": 34.045,
+              "cny_to_local": 5.1083
+            },
+            {
+              "date": "2026-11-24",
+              "usd_rate": 33.93,
+              "cny_to_local": 5.0912
+            },
+            {
+              "date": "2026-11-25",
+              "usd_rate": 34.13,
+              "cny_to_local": 5.1126
+            },
+            {
+              "date": "2026-11-26",
+              "usd_rate": 34.065,
+              "cny_to_local": 5.1147
+            },
+            {
+              "date": "2026-11-27",
+              "usd_rate": 33.93,
+              "cny_to_local": 5.0989
+            }
+          ],
+          "SGD": [
+            {
+              "date": "2026-09-01",
+              "usd_rate": 1.2734,
+              "cny_to_local": 0.1894
+            },
+            {
+              "date": "2026-09-02",
+              "usd_rate": 1.2732,
+              "cny_to_local": 0.1894
+            },
+            {
+              "date": "2026-09-03",
+              "usd_rate": 1.2678,
+              "cny_to_local": 0.1887
+            },
+            {
+              "date": "2026-09-04",
+              "usd_rate": 1.2669,
+              "cny_to_local": 0.1888
+            },
+            {
+              "date": "2026-09-07",
+              "usd_rate": 1.2662,
+              "cny_to_local": 0.1887
+            },
+            {
+              "date": "2026-09-08",
+              "usd_rate": 1.2658,
+              "cny_to_local": 0.1886
+            },
+            {
+              "date": "2026-09-09",
+              "usd_rate": 1.2634,
+              "cny_to_local": 0.1883
+            },
+            {
+              "date": "2026-09-10",
+              "usd_rate": 1.2664,
+              "cny_to_local": 0.1888
+            },
+            {
+              "date": "2026-09-11",
+              "usd_rate": 1.2679,
+              "cny_to_local": 0.189
+            },
+            {
+              "date": "2026-09-14",
+              "usd_rate": 1.2705,
+              "cny_to_local": 0.1894
+            },
+            {
+              "date": "2026-09-15",
+              "usd_rate": 1.2725,
+              "cny_to_local": 0.1896
+            },
+            {
+              "date": "2026-09-16",
+              "usd_rate": 1.2733,
+              "cny_to_local": 0.1898
+            },
+            {
+              "date": "2026-09-17",
+              "usd_rate": 1.2753,
+              "cny_to_local": 0.1901
+            },
+            {
+              "date": "2026-09-18",
+              "usd_rate": 1.2784,
+              "cny_to_local": 0.1909
+            },
+            {
+              "date": "2026-09-21",
+              "usd_rate": 1.2748,
+              "cny_to_local": 0.1904
+            },
+            {
+              "date": "2026-09-22",
+              "usd_rate": 1.2747,
+              "cny_to_local": 0.1903
+            },
+            {
+              "date": "2026-09-23",
+              "usd_rate": 1.2783,
+              "cny_to_local": 0.1906
+            },
+            {
+              "date": "2026-09-24",
+              "usd_rate": 1.2799,
+              "cny_to_local": 0.1907
+            },
+            {
+              "date": "2026-09-25",
+              "usd_rate": 1.2771,
+              "cny_to_local": 0.1902
+            },
+            {
+              "date": "2026-09-28",
+              "usd_rate": 1.2777,
+              "cny_to_local": 0.1904
+            },
+            {
+              "date": "2026-09-29",
+              "usd_rate": 1.2773,
+              "cny_to_local": 0.1905
+            },
+            {
+              "date": "2026-09-30",
+              "usd_rate": 1.2772,
+              "cny_to_local": 0.1905
+            },
+            {
+              "date": "2026-10-01",
+              "usd_rate": 1.2799,
+              "cny_to_local": 0.1909
+            },
+            {
+              "date": "2026-10-02",
+              "usd_rate": 1.2798,
+              "cny_to_local": 0.1909
+            },
+            {
+              "date": "2026-10-05",
+              "usd_rate": 1.2803,
+              "cny_to_local": 0.191
+            },
+            {
+              "date": "2026-10-06",
+              "usd_rate": 1.2771,
+              "cny_to_local": 0.1905
+            },
+            {
+              "date": "2026-10-07",
+              "usd_rate": 1.2804,
+              "cny_to_local": 0.191
+            },
+            {
+              "date": "2026-10-08",
+              "usd_rate": 1.282,
+              "cny_to_local": 0.1913
+            },
+            {
+              "date": "2026-10-09",
+              "usd_rate": 1.2804,
+              "cny_to_local": 0.1913
+            },
+            {
+              "date": "2026-10-12",
+              "usd_rate": 1.2802,
+              "cny_to_local": 0.1913
+            },
+            {
+              "date": "2026-10-13",
+              "usd_rate": 1.2799,
+              "cny_to_local": 0.1912
+            },
+            {
+              "date": "2026-10-14",
+              "usd_rate": 1.2826,
+              "cny_to_local": 0.1916
+            },
+            {
+              "date": "2026-10-15",
+              "usd_rate": 1.2829,
+              "cny_to_local": 0.1917
+            },
+            {
+              "date": "2026-10-16",
+              "usd_rate": 1.2792,
+              "cny_to_local": 0.1913
+            },
+            {
+              "date": "2026-10-19",
+              "usd_rate": 1.279,
+              "cny_to_local": 0.1914
+            },
+            {
+              "date": "2026-10-20",
+              "usd_rate": 1.2785,
+              "cny_to_local": 0.1914
+            },
+            {
+              "date": "2026-10-21",
+              "usd_rate": 1.2772,
+              "cny_to_local": 0.1913
+            },
+            {
+              "date": "2026-10-22",
+              "usd_rate": 1.2776,
+              "cny_to_local": 0.1914
+            },
+            {
+              "date": "2026-10-23",
+              "usd_rate": 1.2785,
+              "cny_to_local": 0.1917
+            },
+            {
+              "date": "2026-10-26",
+              "usd_rate": 1.2806,
+              "cny_to_local": 0.192
+            },
+            {
+              "date": "2026-10-27",
+              "usd_rate": 1.2812,
+              "cny_to_local": 0.1922
+            },
+            {
+              "date": "2026-10-28",
+              "usd_rate": 1.2821,
+              "cny_to_local": 0.1923
+            },
+            {
+              "date": "2026-10-29",
+              "usd_rate": 1.2817,
+              "cny_to_local": 0.1924
+            },
+            {
+              "date": "2026-10-30",
+              "usd_rate": 1.2784,
+              "cny_to_local": 0.1922
+            },
+            {
+              "date": "2026-11-02",
+              "usd_rate": 1.2789,
+              "cny_to_local": 0.1924
+            },
+            {
+              "date": "2026-11-03",
+              "usd_rate": 1.2812,
+              "cny_to_local": 0.192
+            },
+            {
+              "date": "2026-11-04",
+              "usd_rate": 1.2779,
+              "cny_to_local": 0.1915
+            },
+            {
+              "date": "2026-11-05",
+              "usd_rate": 1.2773,
+              "cny_to_local": 0.1915
+            },
+            {
+              "date": "2026-11-06",
+              "usd_rate": 1.2816,
+              "cny_to_local": 0.1921
+            },
+            {
+              "date": "2026-11-09",
+              "usd_rate": 1.2801,
+              "cny_to_local": 0.1918
+            },
+            {
+              "date": "2026-11-10",
+              "usd_rate": 1.2783,
+              "cny_to_local": 0.1916
+            },
+            {
+              "date": "2026-11-11",
+              "usd_rate": 1.2826,
+              "cny_to_local": 0.1923
+            },
+            {
+              "date": "2026-11-12",
+              "usd_rate": 1.2859,
+              "cny_to_local": 0.1928
+            },
+            {
+              "date": "2026-11-13",
+              "usd_rate": 1.2881,
+              "cny_to_local": 0.1931
+            },
+            {
+              "date": "2026-11-16",
+              "usd_rate": 1.2888,
+              "cny_to_local": 0.1933
+            },
+            {
+              "date": "2026-11-17",
+              "usd_rate": 1.2888,
+              "cny_to_local": 0.1933
+            },
+            {
+              "date": "2026-11-18",
+              "usd_rate": 1.2896,
+              "cny_to_local": 0.1934
+            },
+            {
+              "date": "2026-11-19",
+              "usd_rate": 1.2897,
+              "cny_to_local": 0.1935
+            },
+            {
+              "date": "2026-11-20",
+              "usd_rate": 1.2884,
+              "cny_to_local": 0.1929
+            },
+            {
+              "date": "2026-11-23",
+              "usd_rate": 1.2912,
+              "cny_to_local": 0.1937
+            },
+            {
+              "date": "2026-11-24",
+              "usd_rate": 1.2899,
+              "cny_to_local": 0.1935
+            },
+            {
+              "date": "2026-11-25",
+              "usd_rate": 1.2921,
+              "cny_to_local": 0.1936
+            },
+            {
+              "date": "2026-11-26",
+              "usd_rate": 1.2905,
+              "cny_to_local": 0.1938
+            },
+            {
+              "date": "2026-11-27",
+              "usd_rate": 1.2898,
+              "cny_to_local": 0.1938
+            }
+          ],
+          "MYR": [
+            {
+              "date": "2026-09-01",
+              "usd_rate": 4.0395,
+              "cny_to_local": 0.6009
+            },
+            {
+              "date": "2026-09-02",
+              "usd_rate": 4.0455,
+              "cny_to_local": 0.6019
+            },
+            {
+              "date": "2026-09-03",
+              "usd_rate": 4.0415,
+              "cny_to_local": 0.6015
+            },
+            {
+              "date": "2026-09-04",
+              "usd_rate": 4.0445,
+              "cny_to_local": 0.6027
+            },
+            {
+              "date": "2026-09-07",
+              "usd_rate": 4.046,
+              "cny_to_local": 0.6029
+            },
+            {
+              "date": "2026-09-08",
+              "usd_rate": 4.0615,
+              "cny_to_local": 0.6052
+            },
+            {
+              "date": "2026-09-09",
+              "usd_rate": 4.07,
+              "cny_to_local": 0.6068
+            },
+            {
+              "date": "2026-09-10",
+              "usd_rate": 4.0655,
+              "cny_to_local": 0.6062
+            },
+            {
+              "date": "2026-09-11",
+              "usd_rate": 4.0705,
+              "cny_to_local": 0.6068
+            },
+            {
+              "date": "2026-09-14",
+              "usd_rate": 4.076,
+              "cny_to_local": 0.6076
+            },
+            {
+              "date": "2026-09-15",
+              "usd_rate": 4.087,
+              "cny_to_local": 0.609
+            },
+            {
+              "date": "2026-09-16",
+              "usd_rate": 4.087,
+              "cny_to_local": 0.6094
+            },
+            {
+              "date": "2026-09-17",
+              "usd_rate": 4.099,
+              "cny_to_local": 0.6111
+            },
+            {
+              "date": "2026-09-18",
+              "usd_rate": 4.0805,
+              "cny_to_local": 0.6092
+            },
+            {
+              "date": "2026-09-21",
+              "usd_rate": 4.0775,
+              "cny_to_local": 0.609
+            },
+            {
+              "date": "2026-09-22",
+              "usd_rate": 4.074,
+              "cny_to_local": 0.6081
+            },
+            {
+              "date": "2026-09-23",
+              "usd_rate": 4.08,
+              "cny_to_local": 0.6083
+            },
+            {
+              "date": "2026-09-24",
+              "usd_rate": 4.087,
+              "cny_to_local": 0.6089
+            },
+            {
+              "date": "2026-09-25",
+              "usd_rate": 4.074,
+              "cny_to_local": 0.6069
+            },
+            {
+              "date": "2026-09-28",
+              "usd_rate": 4.083,
+              "cny_to_local": 0.6084
+            },
+            {
+              "date": "2026-09-29",
+              "usd_rate": 4.081,
+              "cny_to_local": 0.6088
+            },
+            {
+              "date": "2026-09-30",
+              "usd_rate": 4.078,
+              "cny_to_local": 0.6082
+            },
+            {
+              "date": "2026-10-01",
+              "usd_rate": 4.0845,
+              "cny_to_local": 0.6092
+            },
+            {
+              "date": "2026-10-02",
+              "usd_rate": 4.0845,
+              "cny_to_local": 0.6092
+            },
+            {
+              "date": "2026-10-05",
+              "usd_rate": 4.087,
+              "cny_to_local": 0.6096
+            },
+            {
+              "date": "2026-10-06",
+              "usd_rate": 4.085,
+              "cny_to_local": 0.6093
+            },
+            {
+              "date": "2026-10-07",
+              "usd_rate": 4.088,
+              "cny_to_local": 0.6097
+            },
+            {
+              "date": "2026-10-08",
+              "usd_rate": 4.0915,
+              "cny_to_local": 0.6105
+            },
+            {
+              "date": "2026-10-09",
+              "usd_rate": 4.085,
+              "cny_to_local": 0.6104
+            },
+            {
+              "date": "2026-10-12",
+              "usd_rate": 4.084,
+              "cny_to_local": 0.6102
+            },
+            {
+              "date": "2026-10-13",
+              "usd_rate": 4.086,
+              "cny_to_local": 0.6104
+            },
+            {
+              "date": "2026-10-14",
+              "usd_rate": 4.0825,
+              "cny_to_local": 0.61
+            },
+            {
+              "date": "2026-10-15",
+              "usd_rate": 4.0825,
+              "cny_to_local": 0.6101
+            },
+            {
+              "date": "2026-10-16",
+              "usd_rate": 4.0815,
+              "cny_to_local": 0.6104
+            },
+            {
+              "date": "2026-10-19",
+              "usd_rate": 4.0825,
+              "cny_to_local": 0.6111
+            },
+            {
+              "date": "2026-10-20",
+              "usd_rate": 4.0827,
+              "cny_to_local": 0.6114
+            },
+            {
+              "date": "2026-10-21",
+              "usd_rate": 4.0807,
+              "cny_to_local": 0.6112
+            },
+            {
+              "date": "2026-10-22",
+              "usd_rate": 4.0835,
+              "cny_to_local": 0.6118
+            },
+            {
+              "date": "2026-10-23",
+              "usd_rate": 4.0855,
+              "cny_to_local": 0.6125
+            },
+            {
+              "date": "2026-10-26",
+              "usd_rate": 4.0875,
+              "cny_to_local": 0.613
+            },
+            {
+              "date": "2026-10-27",
+              "usd_rate": 4.089,
+              "cny_to_local": 0.6133
+            },
+            {
+              "date": "2026-10-28",
+              "usd_rate": 4.077,
+              "cny_to_local": 0.6116
+            },
+            {
+              "date": "2026-10-29",
+              "usd_rate": 4.0595,
+              "cny_to_local": 0.6094
+            },
+            {
+              "date": "2026-10-30",
+              "usd_rate": 4.057,
+              "cny_to_local": 0.6098
+            },
+            {
+              "date": "2026-11-02",
+              "usd_rate": 4.0705,
+              "cny_to_local": 0.6123
+            },
+            {
+              "date": "2026-11-03",
+              "usd_rate": 4.077,
+              "cny_to_local": 0.611
+            },
+            {
+              "date": "2026-11-04",
+              "usd_rate": 4.064,
+              "cny_to_local": 0.6091
+            },
+            {
+              "date": "2026-11-05",
+              "usd_rate": 4.046,
+              "cny_to_local": 0.6067
+            },
+            {
+              "date": "2026-11-06",
+              "usd_rate": 4.059,
+              "cny_to_local": 0.6084
+            },
+            {
+              "date": "2026-11-09",
+              "usd_rate": 4.059,
+              "cny_to_local": 0.6083
+            },
+            {
+              "date": "2026-11-10",
+              "usd_rate": 4.056,
+              "cny_to_local": 0.6081
+            },
+            {
+              "date": "2026-11-11",
+              "usd_rate": 4.0735,
+              "cny_to_local": 0.6107
+            },
+            {
+              "date": "2026-11-12",
+              "usd_rate": 4.0785,
+              "cny_to_local": 0.6116
+            },
+            {
+              "date": "2026-11-13",
+              "usd_rate": 4.0875,
+              "cny_to_local": 0.6126
+            },
+            {
+              "date": "2026-11-16",
+              "usd_rate": 4.095,
+              "cny_to_local": 0.6143
+            },
+            {
+              "date": "2026-11-17",
+              "usd_rate": 4.0935,
+              "cny_to_local": 0.6141
+            },
+            {
+              "date": "2026-11-18",
+              "usd_rate": 4.116,
+              "cny_to_local": 0.6174
+            },
+            {
+              "date": "2026-11-19",
+              "usd_rate": 4.1125,
+              "cny_to_local": 0.6169
+            },
+            {
+              "date": "2026-11-20",
+              "usd_rate": 4.1125,
+              "cny_to_local": 0.6159
+            },
+            {
+              "date": "2026-11-23",
+              "usd_rate": 4.123,
+              "cny_to_local": 0.6186
+            },
+            {
+              "date": "2026-11-24",
+              "usd_rate": 4.1155,
+              "cny_to_local": 0.6175
+            },
+            {
+              "date": "2026-11-25",
+              "usd_rate": 4.1195,
+              "cny_to_local": 0.6171
+            },
+            {
+              "date": "2026-11-26",
+              "usd_rate": 4.1175,
+              "cny_to_local": 0.6182
+            },
+            {
+              "date": "2026-11-27",
+              "usd_rate": 4.1225,
+              "cny_to_local": 0.6195
+            }
+          ],
+          "IDR": [
+            {
+              "date": "2026-09-01",
+              "usd_rate": 17745.0,
+              "cny_to_local": 2639.72
+            },
+            {
+              "date": "2026-09-02",
+              "usd_rate": 17715.0,
+              "cny_to_local": 2635.57
+            },
+            {
+              "date": "2026-09-03",
+              "usd_rate": 17647.0,
+              "cny_to_local": 2626.39
+            },
+            {
+              "date": "2026-09-04",
+              "usd_rate": 17636.0,
+              "cny_to_local": 2627.96
+            },
+            {
+              "date": "2026-09-07",
+              "usd_rate": 17647.0,
+              "cny_to_local": 2629.56
+            },
+            {
+              "date": "2026-09-08",
+              "usd_rate": 17597.0,
+              "cny_to_local": 2622.31
+            },
+            {
+              "date": "2026-09-09",
+              "usd_rate": 17476.0,
+              "cny_to_local": 2605.33
+            },
+            {
+              "date": "2026-09-10",
+              "usd_rate": 17574.0,
+              "cny_to_local": 2620.52
+            },
+            {
+              "date": "2026-09-11",
+              "usd_rate": 17603.0,
+              "cny_to_local": 2624.1
+            },
+            {
+              "date": "2026-09-14",
+              "usd_rate": 17660.0,
+              "cny_to_local": 2632.52
+            },
+            {
+              "date": "2026-09-15",
+              "usd_rate": 17697.0,
+              "cny_to_local": 2636.82
+            },
+            {
+              "date": "2026-09-16",
+              "usd_rate": 17670.0,
+              "cny_to_local": 2634.52
+            },
+            {
+              "date": "2026-09-17",
+              "usd_rate": 17727.0,
+              "cny_to_local": 2642.86
+            },
+            {
+              "date": "2026-09-18",
+              "usd_rate": 17823.0,
+              "cny_to_local": 2661.1
+            },
+            {
+              "date": "2026-09-21",
+              "usd_rate": 17869.0,
+              "cny_to_local": 2668.85
+            },
+            {
+              "date": "2026-09-22",
+              "usd_rate": 17820.0,
+              "cny_to_local": 2659.66
+            },
+            {
+              "date": "2026-09-23",
+              "usd_rate": 17795.0,
+              "cny_to_local": 2653.04
+            },
+            {
+              "date": "2026-09-24",
+              "usd_rate": 17933.0,
+              "cny_to_local": 2671.54
+            },
+            {
+              "date": "2026-09-25",
+              "usd_rate": 17914.0,
+              "cny_to_local": 2668.47
+            },
+            {
+              "date": "2026-09-28",
+              "usd_rate": 17977.0,
+              "cny_to_local": 2678.94
+            },
+            {
+              "date": "2026-09-29",
+              "usd_rate": 17922.0,
+              "cny_to_local": 2673.57
+            },
+            {
+              "date": "2026-09-30",
+              "usd_rate": 17891.0,
+              "cny_to_local": 2668.51
+            },
+            {
+              "date": "2026-10-01",
+              "usd_rate": 17946.0,
+              "cny_to_local": 2676.71
+            },
+            {
+              "date": "2026-10-02",
+              "usd_rate": 17950.0,
+              "cny_to_local": 2677.27
+            },
+            {
+              "date": "2026-10-05",
+              "usd_rate": 17913.0,
+              "cny_to_local": 2671.75
+            },
+            {
+              "date": "2026-10-06",
+              "usd_rate": 17841.0,
+              "cny_to_local": 2661.01
+            },
+            {
+              "date": "2026-10-07",
+              "usd_rate": 17871.0,
+              "cny_to_local": 2665.48
+            },
+            {
+              "date": "2026-10-08",
+              "usd_rate": 17920.0,
+              "cny_to_local": 2673.71
+            },
+            {
+              "date": "2026-10-09",
+              "usd_rate": 17881.0,
+              "cny_to_local": 2671.96
+            },
+            {
+              "date": "2026-10-12",
+              "usd_rate": 17920.0,
+              "cny_to_local": 2677.5
+            },
+            {
+              "date": "2026-10-13",
+              "usd_rate": 17881.0,
+              "cny_to_local": 2671.28
+            },
+            {
+              "date": "2026-10-14",
+              "usd_rate": 17921.0,
+              "cny_to_local": 2677.69
+            },
+            {
+              "date": "2026-10-15",
+              "usd_rate": 17944.0,
+              "cny_to_local": 2681.81
+            },
+            {
+              "date": "2026-10-16",
+              "usd_rate": 18031.0,
+              "cny_to_local": 2696.75
+            },
+            {
+              "date": "2026-10-19",
+              "usd_rate": 18043.0,
+              "cny_to_local": 2700.76
+            },
+            {
+              "date": "2026-10-20",
+              "usd_rate": 17986.0,
+              "cny_to_local": 2693.32
+            },
+            {
+              "date": "2026-10-21",
+              "usd_rate": 18043.0,
+              "cny_to_local": 2702.63
+            },
+            {
+              "date": "2026-10-22",
+              "usd_rate": 18076.0,
+              "cny_to_local": 2708.3
+            },
+            {
+              "date": "2026-10-23",
+              "usd_rate": 18108.0,
+              "cny_to_local": 2714.76
+            },
+            {
+              "date": "2026-10-26",
+              "usd_rate": 18162.0,
+              "cny_to_local": 2723.71
+            },
+            {
+              "date": "2026-10-27",
+              "usd_rate": 18139.0,
+              "cny_to_local": 2720.51
+            },
+            {
+              "date": "2026-10-28",
+              "usd_rate": 18177.0,
+              "cny_to_local": 2726.66
+            },
+            {
+              "date": "2026-10-29",
+              "usd_rate": 18143.0,
+              "cny_to_local": 2723.52
+            },
+            {
+              "date": "2026-10-30",
+              "usd_rate": 18148.0,
+              "cny_to_local": 2727.83
+            },
+            {
+              "date": "2026-11-02",
+              "usd_rate": 18136.0,
+              "cny_to_local": 2727.92
+            },
+            {
+              "date": "2026-11-03",
+              "usd_rate": 18137.0,
+              "cny_to_local": 2718.25
+            },
+            {
+              "date": "2026-11-04",
+              "usd_rate": 18129.0,
+              "cny_to_local": 2717.05
+            },
+            {
+              "date": "2026-11-05",
+              "usd_rate": 18069.0,
+              "cny_to_local": 2709.65
+            },
+            {
+              "date": "2026-11-06",
+              "usd_rate": 18100.0,
+              "cny_to_local": 2713.11
+            },
+            {
+              "date": "2026-11-09",
+              "usd_rate": 18077.0,
+              "cny_to_local": 2709.06
+            },
+            {
+              "date": "2026-11-10",
+              "usd_rate": 18062.0,
+              "cny_to_local": 2707.82
+            },
+            {
+              "date": "2026-11-11",
+              "usd_rate": 18175.0,
+              "cny_to_local": 2724.6
+            },
+            {
+              "date": "2026-11-12",
+              "usd_rate": 18253.0,
+              "cny_to_local": 2737.28
+            },
+            {
+              "date": "2026-11-13",
+              "usd_rate": 18245.0,
+              "cny_to_local": 2734.6
+            },
+            {
+              "date": "2026-11-16",
+              "usd_rate": 18259.0,
+              "cny_to_local": 2738.92
+            },
+            {
+              "date": "2026-11-17",
+              "usd_rate": 18271.0,
+              "cny_to_local": 2740.88
+            },
+            {
+              "date": "2026-11-18",
+              "usd_rate": 18254.0,
+              "cny_to_local": 2737.88
+            },
+            {
+              "date": "2026-11-19",
+              "usd_rate": 18261.0,
+              "cny_to_local": 2739.14
+            },
+            {
+              "date": "2026-11-20",
+              "usd_rate": 18263.0,
+              "cny_to_local": 2734.92
+            },
+            {
+              "date": "2026-11-23",
+              "usd_rate": 18222.0,
+              "cny_to_local": 2734.11
+            },
+            {
+              "date": "2026-11-24",
+              "usd_rate": 18229.0,
+              "cny_to_local": 2735.24
+            },
+            {
+              "date": "2026-11-25",
+              "usd_rate": 18341.0,
+              "cny_to_local": 2747.43
+            },
+            {
+              "date": "2026-11-26",
+              "usd_rate": 18394.0,
+              "cny_to_local": 2761.78
+            },
+            {
+              "date": "2026-11-27",
+              "usd_rate": 18378.0,
+              "cny_to_local": 2761.78
+            }
+          ],
+          "PHP": [
+            {
+              "date": "2026-09-01",
+              "usd_rate": 62.429,
+              "cny_to_local": 9.2869
+            },
+            {
+              "date": "2026-09-02",
+              "usd_rate": 62.545,
+              "cny_to_local": 9.3052
+            },
+            {
+              "date": "2026-09-03",
+              "usd_rate": 62.51,
+              "cny_to_local": 9.3033
+            },
+            {
+              "date": "2026-09-04",
+              "usd_rate": 62.65,
+              "cny_to_local": 9.3356
+            },
+            {
+              "date": "2026-09-07",
+              "usd_rate": 62.641,
+              "cny_to_local": 9.3341
+            },
+            {
+              "date": "2026-09-08",
+              "usd_rate": 62.508,
+              "cny_to_local": 9.315
+            },
+            {
+              "date": "2026-09-09",
+              "usd_rate": 62.491,
+              "cny_to_local": 9.3162
+            },
+            {
+              "date": "2026-09-10",
+              "usd_rate": 62.576,
+              "cny_to_local": 9.3309
+            },
+            {
+              "date": "2026-09-11",
+              "usd_rate": 62.629,
+              "cny_to_local": 9.3362
+            },
+            {
+              "date": "2026-09-14",
+              "usd_rate": 62.868,
+              "cny_to_local": 9.3715
+            },
+            {
+              "date": "2026-09-15",
+              "usd_rate": 62.802,
+              "cny_to_local": 9.3574
+            },
+            {
+              "date": "2026-09-16",
+              "usd_rate": 62.729,
+              "cny_to_local": 9.3526
+            },
+            {
+              "date": "2026-09-17",
+              "usd_rate": 62.718,
+              "cny_to_local": 9.3504
+            },
+            {
+              "date": "2026-09-18",
+              "usd_rate": 62.803,
+              "cny_to_local": 9.3769
+            },
+            {
+              "date": "2026-09-21",
+              "usd_rate": 62.795,
+              "cny_to_local": 9.3788
+            },
+            {
+              "date": "2026-09-22",
+              "usd_rate": 62.464,
+              "cny_to_local": 9.3228
+            },
+            {
+              "date": "2026-09-23",
+              "usd_rate": 62.546,
+              "cny_to_local": 9.3249
+            },
+            {
+              "date": "2026-09-24",
+              "usd_rate": 62.75,
+              "cny_to_local": 9.3481
+            },
+            {
+              "date": "2026-09-25",
+              "usd_rate": 62.478,
+              "cny_to_local": 9.3067
+            },
+            {
+              "date": "2026-09-28",
+              "usd_rate": 62.488,
+              "cny_to_local": 9.312
+            },
+            {
+              "date": "2026-09-29",
+              "usd_rate": 62.547,
+              "cny_to_local": 9.3306
+            },
+            {
+              "date": "2026-09-30",
+              "usd_rate": 62.707,
+              "cny_to_local": 9.353
+            },
+            {
+              "date": "2026-10-01",
+              "usd_rate": 62.799,
+              "cny_to_local": 9.3667
+            },
+            {
+              "date": "2026-10-02",
+              "usd_rate": 62.597,
+              "cny_to_local": 9.3364
+            },
+            {
+              "date": "2026-10-05",
+              "usd_rate": 62.673,
+              "cny_to_local": 9.3478
+            },
+            {
+              "date": "2026-10-06",
+              "usd_rate": 62.74,
+              "cny_to_local": 9.3578
+            },
+            {
+              "date": "2026-10-07",
+              "usd_rate": 62.81,
+              "cny_to_local": 9.3682
+            },
+            {
+              "date": "2026-10-08",
+              "usd_rate": 63.003,
+              "cny_to_local": 9.4002
+            },
+            {
+              "date": "2026-10-09",
+              "usd_rate": 62.821,
+              "cny_to_local": 9.3873
+            },
+            {
+              "date": "2026-10-12",
+              "usd_rate": 62.757,
+              "cny_to_local": 9.3768
+            },
+            {
+              "date": "2026-10-13",
+              "usd_rate": 62.768,
+              "cny_to_local": 9.377
+            },
+            {
+              "date": "2026-10-14",
+              "usd_rate": 62.879,
+              "cny_to_local": 9.3952
+            },
+            {
+              "date": "2026-10-15",
+              "usd_rate": 63.074,
+              "cny_to_local": 9.4267
+            },
+            {
+              "date": "2026-10-16",
+              "usd_rate": 62.968,
+              "cny_to_local": 9.4176
+            },
+            {
+              "date": "2026-10-19",
+              "usd_rate": 62.998,
+              "cny_to_local": 9.4299
+            },
+            {
+              "date": "2026-10-20",
+              "usd_rate": 63.133,
+              "cny_to_local": 9.4539
+            },
+            {
+              "date": "2026-10-21",
+              "usd_rate": 63.309,
+              "cny_to_local": 9.4829
+            },
+            {
+              "date": "2026-10-22",
+              "usd_rate": 63.509,
+              "cny_to_local": 9.5155
+            },
+            {
+              "date": "2026-10-23",
+              "usd_rate": 63.642,
+              "cny_to_local": 9.5412
+            },
+            {
+              "date": "2026-10-26",
+              "usd_rate": 63.944,
+              "cny_to_local": 9.5895
+            },
+            {
+              "date": "2026-10-27",
+              "usd_rate": 63.994,
+              "cny_to_local": 9.5979
+            },
+            {
+              "date": "2026-10-28",
+              "usd_rate": 63.99,
+              "cny_to_local": 9.5989
+            },
+            {
+              "date": "2026-10-29",
+              "usd_rate": 63.838,
+              "cny_to_local": 9.583
+            },
+            {
+              "date": "2026-10-30",
+              "usd_rate": 63.68,
+              "cny_to_local": 9.5718
+            },
+            {
+              "date": "2026-11-02",
+              "usd_rate": 63.547,
+              "cny_to_local": 9.5584
+            },
+            {
+              "date": "2026-11-03",
+              "usd_rate": 63.461,
+              "cny_to_local": 9.5111
+            },
+            {
+              "date": "2026-11-04",
+              "usd_rate": 63.529,
+              "cny_to_local": 9.5213
+            },
+            {
+              "date": "2026-11-05",
+              "usd_rate": 62.995,
+              "cny_to_local": 9.4468
+            },
+            {
+              "date": "2026-11-06",
+              "usd_rate": 63.017,
+              "cny_to_local": 9.446
+            },
+            {
+              "date": "2026-11-09",
+              "usd_rate": 63.175,
+              "cny_to_local": 9.4675
+            },
+            {
+              "date": "2026-11-10",
+              "usd_rate": 62.904,
+              "cny_to_local": 9.4305
+            },
+            {
+              "date": "2026-11-11",
+              "usd_rate": 63.251,
+              "cny_to_local": 9.4819
+            },
+            {
+              "date": "2026-11-12",
+              "usd_rate": 63.727,
+              "cny_to_local": 9.5567
+            },
+            {
+              "date": "2026-11-13",
+              "usd_rate": 63.813,
+              "cny_to_local": 9.5644
+            },
+            {
+              "date": "2026-11-16",
+              "usd_rate": 63.954,
+              "cny_to_local": 9.5933
+            },
+            {
+              "date": "2026-11-17",
+              "usd_rate": 63.676,
+              "cny_to_local": 9.5522
+            },
+            {
+              "date": "2026-11-18",
+              "usd_rate": 63.669,
+              "cny_to_local": 9.5496
+            },
+            {
+              "date": "2026-11-19",
+              "usd_rate": 63.695,
+              "cny_to_local": 9.5542
+            },
+            {
+              "date": "2026-11-20",
+              "usd_rate": 63.777,
+              "cny_to_local": 9.5507
+            },
+            {
+              "date": "2026-11-23",
+              "usd_rate": 63.855,
+              "cny_to_local": 9.5811
+            },
+            {
+              "date": "2026-11-24",
+              "usd_rate": 63.786,
+              "cny_to_local": 9.571
+            },
+            {
+              "date": "2026-11-25",
+              "usd_rate": 63.61,
+              "cny_to_local": 9.5286
+            },
+            {
+              "date": "2026-11-26",
+              "usd_rate": 63.722,
+              "cny_to_local": 9.5676
+            },
+            {
+              "date": "2026-11-27",
+              "usd_rate": 63.729,
+              "cny_to_local": 9.577
+            }
+          ],
+          "CNY": [
+            {
+              "date": "2026-09-01",
+              "usd_rate": 6.7223,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-02",
+              "usd_rate": 6.7215,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-03",
+              "usd_rate": 6.7191,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-04",
+              "usd_rate": 6.7109,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-07",
+              "usd_rate": 6.711,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-08",
+              "usd_rate": 6.7105,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-09",
+              "usd_rate": 6.7078,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-10",
+              "usd_rate": 6.7063,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-11",
+              "usd_rate": 6.7082,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-14",
+              "usd_rate": 6.7084,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-15",
+              "usd_rate": 6.7115,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-16",
+              "usd_rate": 6.7071,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-17",
+              "usd_rate": 6.7075,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-18",
+              "usd_rate": 6.6976,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-21",
+              "usd_rate": 6.6954,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-22",
+              "usd_rate": 6.7001,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-23",
+              "usd_rate": 6.7074,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-24",
+              "usd_rate": 6.7126,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-25",
+              "usd_rate": 6.7132,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-28",
+              "usd_rate": 6.7105,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-29",
+              "usd_rate": 6.7034,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-09-30",
+              "usd_rate": 6.7045,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-01",
+              "usd_rate": 6.7045,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-02",
+              "usd_rate": 6.7046,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-05",
+              "usd_rate": 6.7046,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-06",
+              "usd_rate": 6.7046,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-07",
+              "usd_rate": 6.7046,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-08",
+              "usd_rate": 6.7023,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-09",
+              "usd_rate": 6.6921,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-12",
+              "usd_rate": 6.6928,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-13",
+              "usd_rate": 6.6938,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-14",
+              "usd_rate": 6.6927,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-15",
+              "usd_rate": 6.691,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-16",
+              "usd_rate": 6.6862,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-19",
+              "usd_rate": 6.6807,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-20",
+              "usd_rate": 6.678,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-21",
+              "usd_rate": 6.6761,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-22",
+              "usd_rate": 6.6743,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-23",
+              "usd_rate": 6.6702,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-26",
+              "usd_rate": 6.6681,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-27",
+              "usd_rate": 6.6675,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-28",
+              "usd_rate": 6.6664,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-29",
+              "usd_rate": 6.6616,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-10-30",
+              "usd_rate": 6.6529,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-02",
+              "usd_rate": 6.6483,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-03",
+              "usd_rate": 6.6723,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-04",
+              "usd_rate": 6.6723,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-05",
+              "usd_rate": 6.6684,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-06",
+              "usd_rate": 6.6713,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-09",
+              "usd_rate": 6.6728,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-10",
+              "usd_rate": 6.6703,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-11",
+              "usd_rate": 6.6707,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-12",
+              "usd_rate": 6.6683,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-13",
+              "usd_rate": 6.6719,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-16",
+              "usd_rate": 6.6665,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-17",
+              "usd_rate": 6.6661,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-18",
+              "usd_rate": 6.6672,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-19",
+              "usd_rate": 6.6667,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-20",
+              "usd_rate": 6.6777,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-23",
+              "usd_rate": 6.6647,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-24",
+              "usd_rate": 6.6645,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-25",
+              "usd_rate": 6.6757,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-26",
+              "usd_rate": 6.6602,
+              "cny_to_local": 1.0
+            },
+            {
+              "date": "2026-11-27",
+              "usd_rate": 6.6544,
+              "cny_to_local": 1.0
+            }
+          ],
+          "VND": [
+            {
+              "date": "2026-09-01",
+              "usd_rate": 26100.49,
+              "cny_to_local": 3883.73
+            },
+            {
+              "date": "2026-09-06",
+              "usd_rate": 26077.52,
+              "cny_to_local": 3885.29
+            },
+            {
+              "date": "2026-09-11",
+              "usd_rate": 25913.03,
+              "cny_to_local": 3861.03
+            },
+            {
+              "date": "2026-09-16",
+              "usd_rate": 25997.78,
+              "cny_to_local": 3874.38
+            },
+            {
+              "date": "2026-09-21",
+              "usd_rate": 26020.66,
+              "cny_to_local": 3885.93
+            },
+            {
+              "date": "2026-09-26",
+              "usd_rate": 25966.25,
+              "cny_to_local": 3868.16
+            },
+            {
+              "date": "2026-10-01",
+              "usd_rate": 25954.29,
+              "cny_to_local": 3870.66
+            },
+            {
+              "date": "2026-10-06",
+              "usd_rate": 25995.37,
+              "cny_to_local": 3876.92
+            },
+            {
+              "date": "2026-10-11",
+              "usd_rate": 25868.45,
+              "cny_to_local": 3860.75
+            },
+            {
+              "date": "2026-10-16",
+              "usd_rate": 25832.57,
+              "cny_to_local": 3861.68
+            },
+            {
+              "date": "2026-10-21",
+              "usd_rate": 25888.92,
+              "cny_to_local": 3876.34
+            },
+            {
+              "date": "2026-10-26",
+              "usd_rate": 25837.24,
+              "cny_to_local": 3873.79
+            },
+            {
+              "date": "2026-10-31",
+              "usd_rate": 25765.52,
+              "cny_to_local": 3870.73
+            },
+            {
+              "date": "2026-11-05",
+              "usd_rate": 25643.31,
+              "cny_to_local": 3844.96
+            },
+            {
+              "date": "2026-11-10",
+              "usd_rate": 25567.92,
+              "cny_to_local": 3832.89
+            },
+            {
+              "date": "2026-11-15",
+              "usd_rate": 25714.13,
+              "cny_to_local": 3854.21
+            },
+            {
+              "date": "2026-11-20",
+              "usd_rate": 25786.82,
+              "cny_to_local": 3866.63
+            },
+            {
+              "date": "2026-11-25",
+              "usd_rate": 25756.96,
+              "cny_to_local": 3861.0
+            },
+            {
+              "date": "2026-11-30",
+              "usd_rate": 25847.56,
+              "cny_to_local": 3884.22
+            }
+          ]
+        }
+      },
+      "gdp_growth": [
+        {
+          "iso": "IDN",
+          "country_zh": "印度尼西亚",
+          "actual_year": 2025,
+          "actual_latest_pct": 5.11,
+          "actual_2025_pct": 5.11,
+          "previous_year": 2024,
+          "previous_pct": 5.03,
+          "forecast_2026_pct": null,
+          "forecast_2027_pct": null,
+          "source": "World Bank"
+        },
+        {
+          "iso": "MYS",
+          "country_zh": "马来西亚",
+          "actual_year": 2025,
+          "actual_latest_pct": 5.17,
+          "actual_2025_pct": 5.17,
+          "previous_year": 2024,
+          "previous_pct": 5.11,
+          "forecast_2026_pct": null,
+          "forecast_2027_pct": null,
+          "source": "World Bank"
+        },
+        {
+          "iso": "THA",
+          "country_zh": "泰国",
+          "actual_year": 2025,
+          "actual_latest_pct": 2.44,
+          "actual_2025_pct": 2.44,
+          "previous_year": 2024,
+          "previous_pct": 2.95,
+          "forecast_2026_pct": null,
+          "forecast_2027_pct": null,
+          "source": "World Bank"
+        },
+        {
+          "iso": "VNM",
+          "country_zh": "越南",
+          "actual_year": 2025,
+          "actual_latest_pct": 8.02,
+          "actual_2025_pct": 8.02,
+          "previous_year": 2024,
+          "previous_pct": 7.04,
+          "forecast_2026_pct": null,
+          "forecast_2027_pct": null,
+          "source": "World Bank"
+        },
+        {
+          "iso": "SGP",
+          "country_zh": "新加坡",
+          "actual_year": 2025,
+          "actual_latest_pct": 5.03,
+          "actual_2025_pct": 5.03,
+          "previous_year": 2024,
+          "previous_pct": 5.34,
+          "forecast_2026_pct": null,
+          "forecast_2027_pct": null,
+          "source": "World Bank"
+        },
+        {
+          "iso": "PHL",
+          "country_zh": "菲律宾",
+          "actual_year": 2025,
+          "actual_latest_pct": 4.4,
+          "actual_2025_pct": 4.4,
+          "previous_year": 2024,
+          "previous_pct": 5.71,
+          "forecast_2026_pct": null,
+          "forecast_2027_pct": null,
+          "source": "World Bank"
+        }
+      ]
+    }
+  },
+  "outbound_insights": [
+    {
+      "title": "中端品牌出海宜以世遗小城单店试水",
+      "thesis": "锦江都城东南亚首店落在老挝琅勃拉邦，而非常都或海岛度假区，说明中端品牌选择旅游目的地小城做低风险落地。扩张仍处单点试水阶段。",
+      "action_for_china": "以琅勃拉邦这类世遗小城为首站，管理输出为主、控制单店房量，先用一家样板店验证客源结构，再谈区域多点复制。",
+      "risk_watch": "老挝酒店项目需明确外资准入与管理输出的合规主体，并核实用地与租赁年限。",
+      "anchored_story_ids": [
+        "st-20261130-01"
+      ],
+      "countries": [
+        "LAO"
+      ],
+      "id": "ins-01"
+    },
+    {
+      "title": "富国岛承接泰国外溢度假需求，中高端窗口打开",
+      "thesis": "富国岛前11个月外国游客同比增长51%，雅高高管公开表示其竞争力上升并对泰国形成压力。希尔顿把康莱德越南首店列入2027年开业计划，供给端已先行布局。",
+      "action_for_china": "在富国岛优先与持有连片土地的本地开发商谈中高端度假村管理合同，避开曼谷、普吉的价格正面竞争，按海岛旺季排开业节奏。",
+      "risk_watch": "越南海岛度假用地多为租赁，需核实用地性质与剩余年限，避免签下无法办证的物业。",
+      "anchored_story_ids": [
+        "st-20261130-11",
+        "st-20261130-15",
+        "st-20261130-18"
+      ],
+      "countries": [
+        "JPN",
+        "VNM"
+      ],
+      "id": "ins-02"
+    },
+    {
+      "title": "国内规模差距拉大，出海节奏需与国内现金流匹配",
+      "thesis": "华住中国内地门店数已反超锦江，三季度归母净利润为锦江的3.5倍；洲际大中华区开业达1,000家、在建超600家，英迪格另有53家在筹。国内存量与管道的双重挤压，使出海项目的资金效率成为硬约束。",
+      "action_for_china": "把出海项目与国内中端加盟现金流绑定，优先轻资产管理输出与品牌授权，控制重资产投入节奏，先做单城密度再做国别铺开。",
+      "risk_watch": "跨国管理合同涉及利润汇回与预提税安排，需提前设计资金路径与合同币种。",
+      "anchored_story_ids": [
+        "st-20261130-02",
+        "st-20261130-03",
+        "st-20261130-05"
+      ],
+      "countries": [
+        "CHN"
+      ],
+      "id": "ins-03"
+    }
+  ],
+  "destinations": [
+    {
+      "iso": "CHN",
+      "zh": "中国内地",
+      "hub_code": "SZX·SHA",
+      "hub_city": "深圳 / 上海",
+      "stories_count": 4,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 82,
+      "fx_code": "CNY",
+      "fx_cny_to_local": 1.0,
+      "fx_7d_pct": 0.15,
+      "pulse_label": "母港大盘与出海双线",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "洲际酒店集团",
+        "华住集团",
+        "锦江国际"
+      ],
+      "market_note": "国内酒管大本营与出海母港：中端房价承压、存量翻牌加速，供应链与轻资产模型向东南亚外溢"
+    },
+    {
+      "iso": "VNM",
+      "zh": "越南",
+      "hub_code": "PQC·SGN",
+      "hub_city": "富国岛 / 胡志明",
+      "stories_count": 3,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 65,
+      "fx_code": "VND",
+      "fx_cny_to_local": 3881.46,
+      "fx_7d_pct": -0.06,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [
+        "雅高集团"
+      ],
+      "market_note": "本土财团主导海岛度假签约，胡志明与工业带中端商旅供给不足，翻牌与管理合同空间大"
+    },
+    {
+      "iso": "THA",
+      "zh": "泰国",
+      "hub_code": "BKK·HKT",
+      "hub_city": "曼谷 / 普吉",
+      "stories_count": 3,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 60,
+      "fx_code": "THB",
+      "fx_cny_to_local": 5.0989,
+      "fx_7d_pct": 0.34,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "免签与冬春航季托举客流，曼谷外府翻牌竞争加剧，泰南洪涝与用工成本是运营变量"
+    },
+    {
+      "iso": "MYS",
+      "zh": "马来西亚",
+      "hub_code": "KUL·PEN",
+      "hub_city": "吉隆坡 / 槟城",
+      "stories_count": 1,
+      "signings_count": 1,
+      "new_rooms": 282,
+      "heat": 52,
+      "fx_code": "MYR",
+      "fx_cny_to_local": 0.6195,
+      "fx_7d_pct": 0.01,
+      "pulse_label": "签约翻牌活跃",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "万豪国际"
+      ],
+      "market_note": "华人商旅与中资产业外溢强，新山—柔佛与吉隆坡中端供给缺口适合合资轻资产切入"
+    },
+    {
+      "iso": "IDN",
+      "zh": "印度尼西亚",
+      "hub_code": "CGK·DPS",
+      "hub_city": "雅加达 / 巴厘岛",
+      "stories_count": 0,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 0,
+      "fx_code": "IDR",
+      "fx_cny_to_local": 2761.78,
+      "fx_7d_pct": -0.85,
+      "pulse_label": "平稳跟踪",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "东南亚最大单一开发市场，雅加达与二线城市中端供给不足，本土群岛与国际品牌双强"
+    },
+    {
+      "iso": "SGP",
+      "zh": "新加坡",
+      "hub_code": "SIN",
+      "hub_city": "新加坡",
+      "stories_count": 2,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 60,
+      "fx_code": "SGD",
+      "fx_cny_to_local": 0.1938,
+      "fx_7d_pct": 0.11,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "高 ADR 与品牌溢价标杆门户，酒店资产交易活跃，承担区域总部与旗舰店背书功能"
+    },
+    {
+      "iso": "PHL",
+      "zh": "菲律宾",
+      "hub_code": "MNL·CEB",
+      "hub_city": "马尼拉 / 宿务",
+      "stories_count": 0,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 0,
+      "fx_code": "PHP",
+      "fx_cny_to_local": 9.577,
+      "fx_7d_pct": 0.2,
+      "pulse_label": "平稳跟踪",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "本土商旅与海岛休闲并行，马尼拉外溢城市与长滩岛存在翻牌机会，受机场容量与岛屿物流成本约束"
+    }
+  ],
+  "map_highlights": {
+    "corridors": [
+      {
+        "id": "cor-01",
+        "from_label": "中国·上海",
+        "from_lat": 31.2304,
+        "from_lng": 121.4737,
+        "to_label": "老挝·琅勃拉邦",
+        "to_iso": "LAO",
+        "to_lat": 19.8834,
+        "to_lng": 102.1347,
+        "group_camp": "china",
+        "label": "锦江国际出海",
+        "story_id": "st-20261130-01"
+      },
+      {
+        "id": "cor-02",
+        "from_label": "英国",
+        "from_lat": 55.3781,
+        "from_lng": -3.436,
+        "to_label": "中国·深圳",
+        "to_iso": "CHN",
+        "to_lat": 22.5431,
+        "to_lng": 114.0579,
+        "group_camp": "global",
+        "label": "洲际酒店集团布局",
+        "story_id": "st-20261130-03"
+      },
+      {
+        "id": "cor-04",
+        "from_label": "英国·英国总部",
+        "from_lat": 55.3781,
+        "from_lng": -3.436,
+        "to_label": "中国·多地",
+        "to_iso": "CHN",
+        "to_lat": 35.8617,
+        "to_lng": 104.1954,
+        "group_camp": "global",
+        "label": "洲际酒店集团布局",
+        "story_id": "st-20261130-05"
+      },
+      {
+        "id": "cor-05",
+        "from_label": "美国·美国总部",
+        "from_lat": 39.8283,
+        "from_lng": -98.5795,
+        "to_label": "日本·东京",
+        "to_iso": "JPN",
+        "to_lat": 35.6762,
+        "to_lng": 139.6503,
+        "group_camp": "global",
+        "label": "希尔顿集团布局",
+        "story_id": "st-20261130-15"
+      },
+      {
+        "id": "cor-06",
+        "from_label": "美国·美国总部",
+        "from_lat": 39.8283,
+        "from_lng": -98.5795,
+        "to_label": "中国·多地",
+        "to_iso": "CHN",
+        "to_lat": 35.8617,
+        "to_lng": 104.1954,
+        "group_camp": "global",
+        "label": "凯悦酒店集团布局",
+        "story_id": "st-20261130-16"
+      },
+      {
+        "id": "cor-07",
+        "from_label": "法国·法国总部",
+        "from_lat": 46.2276,
+        "from_lng": 2.2137,
+        "to_label": "越南·富国岛",
+        "to_iso": "VNM",
+        "to_lat": 10.2899,
+        "to_lng": 103.984,
+        "group_camp": "global",
+        "label": "雅高集团布局",
+        "story_id": "st-20261130-18"
+      }
+    ],
+    "country_stats": {
+      "LAO": {
+        "stories": 1,
+        "signings": 0,
+        "heat": 80
+      },
+      "CHN": {
+        "stories": 4,
+        "signings": 0,
+        "heat": 82
+      },
+      "MYS": {
+        "stories": 1,
+        "signings": 1,
+        "heat": 52
+      },
+      "MDV": {
+        "stories": 1,
+        "signings": 0,
+        "heat": 62
+      },
+      "THA": {
+        "stories": 3,
+        "signings": 0,
+        "heat": 60
+      },
+      "KHM": {
+        "stories": 2,
+        "signings": 0,
+        "heat": 62
+      },
+      "VNM": {
+        "stories": 3,
+        "signings": 0,
+        "heat": 65
+      },
+      "SGP": {
+        "stories": 2,
+        "signings": 0,
+        "heat": 60
+      },
+      "IND": {
+        "stories": 1,
+        "signings": 0,
+        "heat": 48
+      }
+    }
+  },
+  "source_health": {
+    "ok": 39,
+    "failed": 0,
+    "total": 39,
+    "items_fetched": 1038,
+    "comparable_sources": 39
+  }
+}

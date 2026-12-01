@@ -122,7 +122,7 @@ function monthlyRows() {
       <thead><tr><th>市场</th><th class="r">入境（万人次）</th><th>统计期</th><th class="r">同比</th><th>全年目标进度</th><th class="r">中国客（万）</th><th class="r">中国占比</th><th>酒店指标</th><th class="r">GDP</th></tr></thead>
       <tbody>${ORD.filter((iso) => MK[iso]).map((iso) => { const m = MK[iso], hm = m.hotel_metrics; return `<tr>
         <td>${esc(m.zh)}</td><td class="r n">${m.arrivals_ytd_m == null ? '—' : fmt(m.arrivals_ytd_m * 100)}</td><td><span class="sm">${esc(m.arrivals_period)}</span></td>
-        <td class="r n">${m.arrivals_yoy_pct == null ? '未披露' : sgn(m.arrivals_yoy_pct, 1) + '%'}</td>
+        <td class="r n">${m.arrivals_yoy_pct == null ? '待核实' : sgn(m.arrivals_yoy_pct, 1) + '%'}</td>
         <td class="nw">${m.target_progress_pct ? `<span class="bar"><i style="width:${Math.min(100, m.target_progress_pct)}%"></i></span> <span class="n">${fmt(m.target_progress_pct, 1)}%</span><span class="sm">目标 ${fmt(m.arrivals_target_m * 100)} 万</span>` : '<span class="sm">无同口径目标</span>'}</td>
         <td class="r n">${m.china_arrivals_m ? fmt(m.china_arrivals_m * 100) : '—'}</td><td class="r n">${m.china_share_pct ? fmt(m.china_share_pct, 1) + '%' : '—'}</td>
         <td>${hm ? `入住率 <span class="n">${fmt(hm.occupancy_pct, 1)}%</span>${hm.adr ? ` · ADR <span class="n">${fmt(hm.adr, 0)}</span>` : ''}${hm.revpar ? ` · RevPAR <span class="n">${fmt(hm.revpar, 0)}</span>` : ''}<span class="sm">${esc(hm.period)} · ${esc(hm.scope)}</span>` : '<span class="sm">本期无公开口径</span>'}</td>

@@ -3,7 +3,7 @@ import { D, UI } from './data.js';
 import { $, $$, esc, fmt, wan, sec, setPressed, RM, ICON, ORD, SHORT, CAMP, CAMPS } from './util.js';
 
 const avgRooms = (g) => (g.global_properties ? g.global_rooms / g.global_properties : null);
-const seaN = (g) => (g.sea_focus_countries || []).filter((c) => ORD.includes(c)).length;
+const seaN = (g) => (g.sea_focus_countries || []).length;
 const GM = {
   rooms: ['全球客房', (g) => g.global_rooms], pipe: ['在建储备', (g) => g.pipeline_rooms], ratio: ['储备率', (g) => g.pipeline_ratio_pct],
   props: ['全球门店', (g) => g.global_properties], avg: ['均店房量', avgRooms], brands: ['品牌数', (g) => g.brand_count],

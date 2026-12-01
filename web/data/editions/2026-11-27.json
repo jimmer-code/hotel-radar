@@ -1,0 +1,1693 @@
+{
+  "schema_version": 1,
+  "edition": "2026-11-27",
+  "generated_at": "2026-11-26T23:23:02Z",
+  "window_hours": 48,
+  "summary": {
+    "headline": "希尔顿富国岛一次签下四家酒店，锦江都城落子琅勃拉邦",
+    "overview": "今日主线是度假与中端同时出海：富国岛出现多品牌打包签约，锦江都城在琅勃拉邦开出东南亚首店，新加坡新增安凡尼项目。竞品侧，万豪大中华区第800家酒店开业，券商维持华住买入或增持评级。雅高判断富国岛可能以价格优势分流泰国团队客源，马来西亚对印度旅客的签证要求则在收紧。",
+    "metrics": {
+      "stories_count": 20,
+      "sea_stories_count": 18,
+      "new_signings_count": 1,
+      "operating_signals_count": 14,
+      "sources_ok": 14,
+      "sources_total": 14
+    }
+  },
+  "stories": [
+    {
+      "event_key": "hilton-vnm-a750ce",
+      "title": "希尔顿与太阳集团在富国岛签四家酒店，合计2369间客房",
+      "summary": "希尔顿宣布与越南私营企业 Sun Group 扩大战略合作，在富国岛新签四家酒店，合计 2,369 间客房。双方合作由此扩展至越南 10 家酒店、覆盖九个希尔顿品牌、超过 5,000 间客房。四家新酒店中有三家规划在 Hon Thom 岛，具体品牌、投资金额与开业时间未披露。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 92,
+      "heat": 88,
+      "heat_trend": "new",
+      "sea_relevance": 98,
+      "is_deep": true,
+      "evidence_level": "strong",
+      "country_iso": "VNM",
+      "country_zh": "越南",
+      "city": "富国岛",
+      "lat": 10.2899,
+      "lng": 103.984,
+      "groups": [
+        "hilton"
+      ],
+      "group_names": [
+        "希尔顿集团"
+      ],
+      "brands": [],
+      "tier": "upper_upscale",
+      "published_at": "2026-11-26T09:16:19Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "合作扩展至越南 10 家酒店、九个希尔顿品牌",
+        "四家新协议合计新增 2,369 间客房",
+        "其中三家新酒店规划在 Hon Thom 岛"
+      ],
+      "outbound_angle": "中国酒管出海可借鉴：与已握有缆车、乐园与商业配套的本地综合体开发商签框架协议，用多品牌组合换取同一业主的连续项目，比单店逐一提案更容易进入核心海岛地块。",
+      "iata_code": "PQC",
+      "deep_analysis": {
+        "read_minutes": 5,
+        "lede": "希尔顿与越南头部开发商把合作推到十店、五千间客房量级，是观察品牌方如何用多品牌打包锁定综合体业主的关键样本。",
+        "deal_structure": "已核验事实：希尔顿与越南私营企业 Sun Group 再签富国岛四家酒店，合计 2,369 间客房，其中三家规划在 Hon Thom 岛；双方合作由此扩展至越南 10 家酒店、九个希尔顿品牌、超过 5,000 间客房。素材未披露四家酒店的品牌归属、管理模式与投资金额，无法判定为委托管理还是特许经营。\n\n商业逻辑推演：Sun Group 以大型综合体、跨海缆车与主题乐园制造客流，酒店端需要从奢华到度假中端的品牌梯度覆盖不同支付能力客群；希尔顿以多品牌打包换取同一业主的连续项目，属开发商级框架合作，权责上通常由业主承担资产与资本开支，集团输出品牌标准、会员与分销体系，现金流按管理费或特许费分成。",
+        "competitive_impact": "存量格局上，富国岛已是国际五大巨头与本土度假品牌密集争夺的战场，万豪、雅高、洲际等以多品牌度假村占据主力海滩与综合体，本土集团与单体度假村则把持中端与本地客源。希尔顿此前在越南的布局相对集中在城市与会议型物业，此次以十店框架补齐海岛度假段位。\n\n推演看，同一业主的连续项目意味着新增供给集中释放，会对富国岛北部度假定价形成压力，也抬高业主对品牌方会员输送与分销能力的考核标准。对区域单体与中小开发商而言，头部品牌与头部业主绑定会压缩其可签约的优质地块与融资通道，客源端进一步向国际会员体系集中。",
+        "china_playbook": "第一步，选址对标富国岛、Hon Thom 这类由头部开发商主导的综合体度假目的地，优先锁定业主已有缆车、乐园、商业配套的地块，避免孤立单体物业；物业体量按可承载大宴会与亲子配套的度假村模型筛选。\n\n第二步，切入方式上不在奢华段与国际巨头正面竞价，改用中高端度假品牌加生活方式品牌的双品牌组合，以特许或合资公司形式降低业主对管理费的敏感度，供应链侧用中国建材、机电与软装集采的成本优势换取让价空间。\n\n第三步，测算标尺放在单房造价、爬坡期入住率与平均房价、会员直订占比三项，分销上以中国出境客源与区域短途客的渠道包销作为开业首年保底。以上均为逻辑推演，素材未披露任何财务数字。",
+        "risk_redlines": "选址与合规红线：海岛项目要核清土地性质、填海与环评许可、缆车与码头等配套的运营牌照，以及外资持有度假物业的产权年限与租赁结构；离岛项目还需确认淡水、电力与污水处理承载能力。\n\n工程与资金红线：度假村配套重、隐蔽工程多，签约前需完成结构检测与机电整改清单；业主为私营集团时要核查其杠杆水平与在建项目资金链，合同中设置分期开业节点与违约退出条款；客源若高度依赖单一市场，须约定最低保底与汇率结算机制。以上为通用尽调逻辑，素材未披露具体条款。",
+        "evidence_points": [
+          {
+            "claim": "希尔顿与 Sun Group 在富国岛新签四家酒店，合计新增 2,369 间客房",
+            "source_name": "Hilton Stories",
+            "tier": "T1"
+          },
+          {
+            "claim": "双方战略合作扩展至越南 10 家酒店、九个希尔顿品牌、超过 5,000 间客房",
+            "source_name": "Hilton Stories",
+            "tier": "T1"
+          },
+          {
+            "claim": "四家新酒店中有三家规划在 Hon Thom 岛",
+            "source_name": "Hilton Stories",
+            "tier": "T1"
+          },
+          {
+            "claim": "希尔顿与 Sun Group 签署富国岛四家酒店协议",
+            "source_name": "Hotel Management Network",
+            "tier": "T1"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Hilton Stories",
+          "tier": "T1",
+          "title": "Hilton and Sun Group Expand Strategic Partnership to 10 Hotels and More Than 5,000 Rooms Across Vietnam",
+          "url": "https://stories.hilton.com/releases/hilton-and-sun-group-expand-strategic-partnership-across-vietnam",
+          "published_at": "2026-11-25T17:00:00Z",
+          "link_status": "direct"
+        },
+        {
+          "name": "Hotel Management Network",
+          "tier": "T1",
+          "title": "Hilton, Sun Group sign four hotel agreements in Phu Quoc, Vietnam",
+          "url": "https://www.hotelmanagement-network.com/news/hilton-sun-group-sign-four-hotel-agreements-in-phu-quoc-vietnam/",
+          "published_at": "2026-11-26T09:16:19Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "USA",
+      "origin_city": "美国总部",
+      "origin_lat": 39.8283,
+      "origin_lng": -98.5795,
+      "id": "st-20261127-01"
+    },
+    {
+      "event_key": "jinjiang-lao-2c4b5c",
+      "title": "锦江都城东南亚首店在老挝琅勃拉邦开业",
+      "summary": "锦江都城东南亚首店已在老挝琅勃拉邦开业。客房数量、投资方与具体开业日期未披露。",
+      "category": "outbound",
+      "category_label": "中国酒管出海",
+      "factor": null,
+      "importance": 82,
+      "heat": 62,
+      "heat_trend": "new",
+      "sea_relevance": 94,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "LAO",
+      "country_zh": "老挝",
+      "city": "琅勃拉邦",
+      "lat": 19.8834,
+      "lng": 102.1347,
+      "groups": [
+        "jinjiang"
+      ],
+      "group_names": [
+        "锦江国际"
+      ],
+      "brands": [
+        "Metropolo / Lavande"
+      ],
+      "tier": "upscale",
+      "published_at": "2026-11-25T13:40:58Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "门店位于老挝琅勃拉邦",
+        "为锦江都城品牌在东南亚的首家门店"
+      ],
+      "outbound_angle": "琅勃拉邦属世界遗产型目的地，中国中端品牌可以首店小体量试水，先验证中国出境客源与本地分销渠道，再决定是否复制到老挝其他城市。",
+      "iata_code": "LPQ",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "锦江都城东南亚首店在老挝琅勃拉邦开业",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBCbGFrX3BRa0phd1ZBV0NkUXdQbTlmdk4ydUlucTBjakozcmJHZGhGaVJ6RzZlT0NXSzlkc1VvTmRUWkVNa2ppREZhZU1LTjhHZlBLUlpiZkMtek9CUlZXRFNESU1Dc2xzZnUwYg?oc=5",
+          "published_at": "2026-11-25T13:40:58Z",
+          "via": "东南亚酒店中文报道",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": "CHN",
+      "origin_city": "上海",
+      "origin_lat": 35.8617,
+      "origin_lng": 104.1954,
+      "id": "st-20261127-02"
+    },
+    {
+      "event_key": "hotel-market-mys-15ac00",
+      "title": "马来西亚航空集团确定订购10架波音787-10，另含6架选择权",
+      "summary": "马来西亚航空集团确认订购 10 架波音 787-10，并持有 6 架追加选择权，合计最多 16 架。这是该集团首次订购 787 机型，交付时间与航线部署未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 79,
+      "heat": 45,
+      "heat_trend": "new",
+      "sea_relevance": 90,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T14:07:40Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "确定订单为 10 架波音 787-10",
+        "另附 6 架选择权，合计最多 16 架",
+        "为该集团首次下单 787 机型"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group Commits to 10 Boeing 787-10 Jets, With Option for Six More, in First 787 Order",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE00RUpiTlRlWnQyNHM5bWtlNXpEMkN5ZlRqVTIzb0kyLU9YQ0JSZFEwbDVHb2k5eFRlUENwQ1lBY3F6T0R4TkhEVjZPb01vS2NGYkc1TGdHb1ZSUVRFY1RDTmJ0VVoyWXZuTEpleklHVjZNZlU?oc=5",
+          "published_at": "2026-11-25T06:12:23Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group commits to ordering up to 16 Dreamliners from Boeing",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPVUN1emlTTDA1eWVwbDRHdGVTUkhmSmFWeWdCX0NVcUVUWGR0YXh6SmtGQVQySVdneEx3cndiRFNoeE9PRlp6dlJRQVlaUjktQkNTajV3dk1wUEFKS21hQ1M3ekpudDFWRGNhbTRRX3d4ai1fYzdRRUp4UGNFOTZfbXotT0xqOXFyNmR2Mm1wMHFLM0U0T0FKcXhoYkpmeDdTRUdRdEs2STlOYjI0N0lMTUlURTA1Vk1SWGd4WDFNNE9JYmQtam5ibmdrY1RZWWtad1h0NURQcEU5TGpxRVpr?oc=5",
+          "published_at": "2026-11-25T14:07:40Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group Commits to Order up to 16 Boeing 787 Dreamliner Jets",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNS0ZXeVl0cTltVmtTRnkyNG9TUVkyS2U1YzR0VkVULXQ1d2lrdWRTeFl5Vm5GV1ZrTnh6bVlzejF1T2RxdkQ2cVA4ZUN2M0pZeW1aNWhmZVhmdm82NEdoSGtXcHdwTm5MMk56WWZKLU9JUFlSUTVRWEQwc2JyRFQ1YkdaNEFYNmhXS2poSndsR3lwNlZqdjFPTHRiVXotUjI2cEttT0tmUjhXdlBxeHBFQVlfTTZPWDA?oc=5",
+          "published_at": "2026-11-25T05:52:38Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group Commits to Order up to 16 Boeing 787 Dreamliner Jets",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOGkwbnJnUExXRVNQckhMc1FSaUpMT2VLcG9FYkhUQVlpX1lmaFY0QTdpMzVmdHF5SEZ5NkQwR3VpOV84UHhObDVxZmozckdYM3JnUnFRd3hPZXRBX29LcEliVFZZY1N4Nk1tXzQ2Mkd4eUdsNURwSldLX1FRdlhzVWZCVEx6S3ZnanRpVHJDRFc5bGZkdGgxVG9BU0JXTEwxU1lELQ?oc=5",
+          "published_at": "2026-11-25T10:29:30Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-03"
+    },
+    {
+      "event_key": "hotel-market-mys-1a3c7a",
+      "title": "马来西亚航空集团为16架波音787机队给出93亿美元账面价值",
+      "summary": "马来西亚航空集团将其计划中的 16 架波音 787 机队账面价值定为 93 亿美元。交付节奏与融资安排未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 77,
+      "heat": 38,
+      "heat_trend": "new",
+      "sea_relevance": 86,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T09:56:15Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "计划机队规模为 16 架波音 787",
+        "账面价值合计 93 亿美元"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group puts US$9.3b book value on planned fleet of 16 Dreamliners",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORVNPX193eVRBenJxR0V1Q2J6MHc2ZjB1aHpXejZMT0hRTkFkdUtRVlN4RzRnNGtDMTFiZUlubjJsZ1RvV3dIdVJqbDZrTGg2WDVLbVgybDhIeHhVbTBSTTFDeHlVcGkwOFhfcUFVN2YxNDgtbUxnM0I0TUh3UmpMc3FqeXdDMENsYl91VkxnWENqQXNYMFdCMmd2WjZTby0xbXFlSUxOUW5PcVZJbzhYQkdaOEozenRuVnNEMUtiX0VuLVRIZ29XUTUtTEozSzhp0gHWAUFVX3lxTE5hTllTWktTOVVtSlVKemNXWmljeDRLdUpmbmZsenRqX0ZNM290czV0c0ZKMmhCT002SHd1VFZzbDBlbXpHcVgxdHNlNEhYSE1wS2E2NWlyQmlUWEYyQkJ5WjV2UmtaTVdUdWVnb2hxZWtqOFhTWnZlMzBLdmJHLUhfZ1Zaal9kQ18xd2xTTWVxdjBWRjFhUXY2RVY2eTEzWWdsVUN3UUhGY0hCcGlIZ0lGX3pHelFpM1loZnRQUXhERTBKSTNOSVRmOUVqTF9Sd2drVy04cGc?oc=5",
+          "published_at": "2026-11-25T09:56:15Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-04"
+    },
+    {
+      "event_key": "hotel-market-mys-41b2e3",
+      "title": "马来西亚航空集团购入10架波音787梦想客机",
+      "summary": "马来西亚航空集团购入 10 架波音 787 梦想客机。交易金额、交付时间与投放航线均未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 76,
+      "heat": 52,
+      "heat_trend": "new",
+      "sea_relevance": 88,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-26T23:03:45Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "购入数量为 10 架波音 787 梦想客机",
+        "交易金额与交付时间未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group acquires 10 Boeing 787 Dreamliners",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTGdJYVhxNG16dGJXalpBQzE3dHpWUjBRSmhwQlV5SGtDMlNhM2luU2NnRTRtWlRKMFktbWNOVW16MzZsbzJ3eGZDeEw0aEw3cGFqeVhQOEpnRGFXQS1Xc1BZcnN2VFE3LTlrRG1La01OdFdaQ2lhTWZiTE94aTFNVmpWVi1FdDhBVWIzaXJhbF9OOUxndnlB?oc=5",
+          "published_at": "2026-11-26T23:03:45Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group Acquires 10 Boeing 787 Dreamliners",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSGY4OTNWdUJiRWdsQjdNMnZ6RGdMSzFJTjhyRXlmRDlNeEVwRmJ0RF9GUUZlVUJlVFpyU0ltNnVWU0pld3ctZ1VjV2hvN09waDdHYkFuazNITEdfQ2RvTDl2V3dyNFNVTUpHaG10bHlxTXNpTXhCZ18xcWM5NW5YSTY1ekg2UVZIYzdXLWZ4TTJCemlzc0JHNENuZWl4RlY1eTh5alMwOWY1d1U2ZXF4Yg?oc=5",
+          "published_at": "2026-11-25T00:19:23Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group acquires 10 Boeing 787 Dreamliner",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB2dVVZZnh0Tmh3cU1UYnVFNnllN0s5Z1M3cm0tUmVCcU5scHRpNnc1cnVpdVlRMWNoQVFjZENOc3VMRU9BMURQVVY1Vk9COEhr?oc=5",
+          "published_at": "2026-11-25T03:19:47Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group acquires 10 Boeing 787 Dreamliners",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWGQyd05KSzgtb19hWkM3c2dPaV81b0ROQm1nUUdUVmxLSmJmOTFyLWpYa2RwejJ1SWxnYTJsOWFTdk41OWFGS3JyZVVWdFZjTkZHaEgzMV9fbUJ3bzJTYVluQ2RpZU1vX1ZfMmFZUGVCdkRQUk5IWldBYnVqbWFnV1BDWXA3OExnNzFCSEE1SHlKMHBM?oc=5",
+          "published_at": "2026-11-25T03:08:18Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Buys 10 Boeing 787 Dreamliners",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWUpVX0RwS1BkbW1aa3FULVZFTGE4NG1hcDY3LXluREQ1MldjTHpfdGFsanZEbWZ1STVDdW9jYnhoQkR0aGNDLVp2M19Kc1pyeFY2SzdKTjl0Z3J1VTFQSHR6eVJ3RDZtMkRVWTEzUDViYmtxWTVpTTJVaGFOMW1TNzk0WHBUUUc5bUdWcXRuUURTQlNnUHExYlhjQklqbjNfUnE0?oc=5",
+          "published_at": "2026-11-25T05:11:47Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-05"
+    },
+    {
+      "event_key": "minor-sgp-2bd3db",
+      "title": "美诺在新加坡落地首店，安凡尼酒店定于2027年二季度开业",
+      "summary": "美诺酒店集团宣布在新加坡丹戎巴葛开设安凡尼酒店，预计 2027 年第二季度开业，这是该集团在新加坡的首个项目。客房数、投资金额与业主方均未披露。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 74,
+      "heat": 48,
+      "heat_trend": "new",
+      "sea_relevance": 92,
+      "is_deep": true,
+      "evidence_level": "moderate",
+      "country_iso": "SGP",
+      "country_zh": "新加坡",
+      "city": "新加坡",
+      "lat": 1.3521,
+      "lng": 103.8198,
+      "groups": [
+        "minor"
+      ],
+      "group_names": [
+        "美诺酒店集团"
+      ],
+      "brands": [
+        "Avani Hotels & Resorts"
+      ],
+      "tier": "upscale",
+      "published_at": "2026-11-25T10:00:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "选址新加坡丹戎巴葛",
+        "预计 2027 年第二季度开业",
+        "为美诺集团在新加坡的首家酒店"
+      ],
+      "outbound_angle": "区域龙头用中高端生活方式品牌切入核心城市首店，提示中资酒管在新加坡拿物业时，可用中高端品牌先建立运营记录，再谈地标项目。",
+      "iata_code": "SIN",
+      "deep_analysis": {
+        "read_minutes": 5,
+        "lede": "美诺以安凡尼切入新加坡，是其补齐东南亚核心城市版图的补位动作，也是中资酒管观察区域龙头城市首店策略的样本。",
+        "deal_structure": "已核验事实层面，美诺宣布安凡尼新加坡酒店落址丹戎巴葛，计划 2027 年第二季度开业，为集团在新加坡的首个项目；业主方、投资额、交易模式与客房数均未披露，因此任何关于持有结构与投资规模的判断都只能列为推演。从美诺一贯的扩张机制看，其海外项目以管理输出、租赁与自持混合为主，集团承担品牌标准与分销体系，业主或出租方承担资本开支，现金流分工体现为业主拿资产端回报、集团收管理费与品牌费。安凡尼定位中高端生活方式，承担的是用较轻的资本投入换取城市存在感的角色，与集团旗下更高端品牌形成梯度互补。\n\n单店经济模型层面，丹戎巴葛属中央商务区边缘，客源结构为工作日商务、周末城市度假与区域入境客的混合，这类商圈通常要求压缩公区面积、以餐饮社交空间提升坪效，而不是走全服务大宴会路线。筹建周期取决于物业是存量改造还是新建：素材未披露，若为存量写字楼或老酒店改造，机电更新与消防报批是决定工期的关键变量。客源定位与品牌档次决定了房价天花板受限，收益更依赖入住率与餐饮转化，而非单房溢价。",
+        "competitive_impact": "新加坡中高端以上存量长期由国际五大巨头占据，万豪、希尔顿、洲际、雅高、凯悦在滨海湾与乌节一带形成密集覆盖，本土与区域玩家则在服务式公寓及城市精品段位补位。美诺此前在新加坡缺位，用安凡尼而非旗下更高端品牌打首店，实质是避开与国际奢华旗舰在核心地标的正面竞价，从中高端生活方式的空档进入，这与它在中东、马尔代夫、斯里兰卡以度假产品为主的既有形象形成城市端的能力补强。\n\n对定价权与业主签约争夺的影响，需要克制判断：单一项目不改变新加坡供需曲线，也难以撼动既有价格带。真正的传导在于业主池——本地业主在选择管理方时，多了一个区域龙头加灵活管理条款的选项，尤其在存量改造类中小体量物业上，美诺的决策链条与改造成本接受度可能比五大更宽松。对区域客源而言，泰国运营体系带来的东南亚客源输送，可能在中端商务与周末度假段形成小范围分流。",
+        "china_playbook": "第一步选址与物业筛选：新加坡优先看丹戎巴葛、乌节外围与纬壹等商务、医疗与科技客源叠加的商圈，避开滨海湾地标级高成本地块；物业优先 200 间以内、可改造的存量写字楼或老旧酒店，签长约锁定租期并提前确认用途变更与消防审批路径，不做无法办理酒店牌照的物业。\n\n第二步供应链与改造模型：走有限服务加餐饮社交公区的组合，把单房改造成本和餐饮人力压在可控区间，客房易耗、智能门锁、PMS 与能耗管理尽量引入国内成熟供应链，用整体造价优势换取报价竞争力，同时保留本地工程总包以消化报批与验收环节。\n\n第三步架构与测算标尺：以合资或租赁加委托管理的组合切入，先用管理输出验证品牌与运营记录，再谈地标项目。核心测算标尺是单房改造成本、稳定期入住率与 ADR 相对本地中高端均值的溢价能力、GOP 率与回本年限，并叠加外籍劳工配额收紧带来的人力成本上行敏感度。",
+        "risk_redlines": "第一类红线在选址与合规：中央商务区存量物业改造涉及用途变更、消防与既有建筑保护审批，酒店牌照、餐饮与酒类许可需逐项前置确认；外籍劳工依赖度较高的岗位结构在新加坡配额与税费框架下会持续推高人力成本，测算中必须按上限而非均值假设。\n\n第二类红线在租期、工程与客源结构：私人物业租约需覆盖回本周期并留有续约选择权，改造前必须完成结构勘察与机电更新预算，隐性整改是超支的主要来源；汇率与资金成本波动会直接压缩以管理费为主的收入模型，客源过度集中于单一商务或单一入境市场同样需要设限。签约前的尽调前置条件包括产权与租期核验、批文可行性确认、工程整改清单定价、业主资信与出资能力验证。",
+        "evidence_points": [
+          {
+            "claim": "美诺宣布安凡尼新加坡酒店，选址丹戎巴葛",
+            "source_name": "TopHotel News",
+            "tier": "T1"
+          },
+          {
+            "claim": "酒店预计 2027 年第二季度开业",
+            "source_name": "TopHotel News",
+            "tier": "T1"
+          },
+          {
+            "claim": "该项目为美诺集团在新加坡的首家酒店",
+            "source_name": "TopHotel News",
+            "tier": "T1"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "TopHotel News",
+          "tier": "T1",
+          "title": "Minor Hotels Opens Its Singapore Chapter with Avani",
+          "url": "https://tophotel.news/minor-hotels-opens-its-singapore-chapter-with-avani/?utm_content=kenzie-huff",
+          "published_at": "2026-11-25T10:00:00Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "THA",
+      "origin_city": "曼谷",
+      "origin_lat": 15.87,
+      "origin_lng": 100.9925,
+      "id": "st-20261127-06"
+    },
+    {
+      "event_key": "hotel-market-mys-32dbab",
+      "title": "马来西亚自1月1日起取消印度公民免签入境",
+      "summary": "马来西亚自 1 月 1 日起不再对印度公民实行免签入境，并同步收紧行前检查。具体查验流程与适用细则未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "visa_demand",
+      "importance": 73,
+      "heat": 55,
+      "heat_trend": "new",
+      "sea_relevance": 86,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-25T12:36:05Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "1 月 1 日起印度公民不再享免签入境",
+        "马来西亚同步收紧行前检查"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "No more visa-free entry for Indians from Jan 1 as Malaysia tightens pre-arrival checks",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOSnk0N3RyM0RvRnlORENqaEJubm9CLV9idm5zcFRkemJ4RV91NEQ1QlZfZ3Q3US1Jc2NrSjNOa1RoNDE2S3RoaDRUMy1ZZER6TlZwRGhCWG1BTnJaV2MwSGJsRmlwMHhqamM2Snl3LVZZUjRlR09TcHYzNTVUQWxITzVaSUdxVWthVkdocDY5OUNZUXJCMnBJYUtLd3pVSGRxdG5TRFUzLW9fMm5TMlJ5eWpJQ2l3bnhVQ1h5Nk1ueHFVYnhlNUdUMlJ4OVRFRXp0U2MxYi1KcGFUS1Vz0gHiAUFVX3lxTE1oQlBoQTBwalhNbXdGQms3bUxKMW5xMC0zZjNsWVVQSVJiVGZ1MGxFN0J6R0JqZDBCelAyRzRJUS1zb1JxTS1FVkxUdmUwX0VCZVlxbVBqMFBuQkp3Y0tiSzd1RHZ1bGpuTVRpaF9kUW5Ic04zM202eWpLRjEtN3VFSlRUY1AwUUxQQ0NScnk5MkR4T0pjY1AyWUdzQVRVcVdWcXlnRzZHbFZfU2JCLThySGs3Ui1JZHFpVkhaMndFLTlMY2E4OU95anJOLXpaZnQxN2dNeTd5ZkYxdE94Q2JBemc?oc=5",
+          "published_at": "2026-11-25T12:36:05Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-07"
+    },
+    {
+      "event_key": "hotel-market-mys-e145f6",
+      "title": "马来西亚航空拟在10架订单外再增6架波音787",
+      "summary": "马来西亚航空集团总裁表示，除已订购的 10 架波音 787 梦想客机外，公司还希望再增加 6 架。交付时间与投放航线未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 73,
+      "heat": 40,
+      "heat_trend": "new",
+      "sea_relevance": 86,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-25T05:26:06Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "已有订单为 10 架波音 787",
+        "集团总裁称有意再增 6 架"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Airlines eyes six more Boeing Dreamliners on top of 10-aircraft order, MAG president says",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPaDBiam1rUzN4cFBCUmN6UW9hOXhEdzg1aUtlZExONWJlZXU5ZnkzN2Fuek02aWdTUjg3RWJiTDZJajhjeGk3N3R3eHU3ZkctNjJ0UkxxSldvalJiQ2hVdFBOc0JLejZXVVVuSmZuYkhVTi03OE9XUnpLWlFWdnE0RGNIR1dqd01UTFFlUlRsd2dYbWlGdUoxY0MzNjl4ZXRfWHctazh6NTIzZ25DOXJ0LU9zNnh0Tkx0WDB1Tzhfem1KX01QR0FGUXZYM0h3QmJkY2VVeDUwZ3htaEdsdmd1UmlpbE4tbEXSAewBQVVfeXFMTVVoNm5sNUpqWVJTX0IweEpDbW9Tel9DNGU3X3ZualFNcXVkeENaUjVoQVJjbm9sMXlacjY1THZ2bjZhemMwcWtqQnVaalRLNGVvX24yeVZtcjlYWWFKa0V4VjFrcjQ3OGVGdHF5aHczOTMtQzVtSk1UX2pXOHp2dDM2UjZNdUd5eWtPdE51US13VXlQVzNIVDFDdHFaQkhPQThERW9DZEpxVEF0N2ItNjNCVm9GS3h1MGRiSTJuOV9vRXJLMVFCNXJfVG1uMWktUEZ4UTRFRWhSR2YxNzRxSFJOZFNTZG5hdjVVWjY?oc=5",
+          "published_at": "2026-11-25T05:26:06Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-08"
+    },
+    {
+      "event_key": "hotel-market-mys-4ec0e7",
+      "title": "马来西亚将于2027年恢复对印度旅客的签证要求",
+      "summary": "马来西亚将于2027年恢复对印度旅客的签证要求。签证类别、申请条件与具体生效日期均未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "visa_demand",
+      "importance": 72,
+      "heat": 50,
+      "heat_trend": "new",
+      "sea_relevance": 86,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-25T04:21:40Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "马来西亚将对印度旅客恢复签证要求",
+        "执行年份为2027年"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia reinstates visa requirement for Indian travelers in 2027",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUFI1VGNiTEF1TktUOXJHcS1yVWszaEc1ekhqT2tCUm1vY09kbVhDM2JzXzNkWTB0aGhqVkg4eTI3cXNCWllEVFYzS2JYNm92SG1uWHBiY0hqR3I1al9QZ0tSQUN0V0Q5RW5VbGh5blUtV1VWZWw2amRpaDFjSlFxRzJfNm14eXF3N0tnenl0NkhGSkZQN2k2RExnemphbERacmpkdUlDeFJNRzRqM3lGSGliLWo?oc=5",
+          "published_at": "2026-11-25T04:21:40Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-09"
+    },
+    {
+      "event_key": "hworld-1d7a4e",
+      "title": "多家券商维持华住集团买入或增持评级",
+      "summary": "兴业证券、国海证券与国泰海通在近期报告中分别维持华住集团买入或增持评级，理由包括第三季度业绩超预期、公司上调全年收入指引以及供应链贡献增量。具体财务数据与目标价未披露。",
+      "category": "competitor",
+      "category_label": "竞品大事件",
+      "factor": null,
+      "importance": 72,
+      "heat": 58,
+      "heat_trend": "new",
+      "sea_relevance": 82,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": null,
+      "country_zh": null,
+      "city": null,
+      "lat": 0.0,
+      "lng": 0.0,
+      "groups": [
+        "hworld"
+      ],
+      "group_names": [
+        "华住集团"
+      ],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-26T06:17:59Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "兴业证券称华住第三季度业绩超预期",
+        "国海证券提及公司上调全年收入指引",
+        "国泰海通指供应链业务贡献增量"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SEA",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "【券商聚焦】国海证券维持华住集团买入评级 指公司上调全年收入指引-证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fZFBoc3hUR0pfMkJvaFNUQmZlZlhHOVg0ZDN5R1BXV3J2X2VUN2NobTRVVmEzNmFGYWwwMk5uaVpGOGc3VGJSclRYZFRMVDhMcmFVbXB6YTdHRGRndFE?oc=5",
+          "published_at": "2026-11-26T02:02:46Z",
+          "via": "中国酒店集团出海（中文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "【券商聚焦】兴业证券维持华住集团（01179）买入评级 指Q3业绩超预期",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE05UkxEeldabHJtRHFXd3NOcThSVVY2Um04Q2Rza0I5VXB4bVVDVFVPcXRSX0E5ZFVhTV9qc2JDYi1RWHNwVVpkTlZzcFM?oc=5",
+          "published_at": "2026-11-26T06:17:59Z",
+          "via": "中国酒店集团动态与签约并购（中文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "【券商聚焦】兴业证券维持华住集团买入评级 指Q3业绩超预期-证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5KN2dONWdCUE5JRzhkMTJrWlA1azFiZGFGdFRrc0N4OVR2WkkzWXExZlBUYlYtQklQakpmUlJ6cmp3NHlQbUtIYVVYWkhIa0tNMldmSGFIN04wa203OWc?oc=5",
+          "published_at": "2026-11-26T01:43:05Z",
+          "via": "中国酒店集团动态与签约并购（中文）",
+          "link_status": "aggregator"
+        },
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "【券商聚焦】国泰海通维持华住集团增持评级 指供应链贡献增量-证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE02XzJ5Z2lRNXF3dmotbmNldm12MkJEcWJVNnVtbWkwVnN5TEkxRlllVHI0U3dnMlY0c1BjQTNzWVZBN29oMzlja2lnYTVvRENXLXlBOGdERDFFMWtTRUE?oc=5",
+          "published_at": "2026-11-26T01:58:24Z",
+          "via": "中国酒店集团动态与签约并购（中文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": "CHN",
+      "origin_city": "中国总部",
+      "origin_lat": 35.8617,
+      "origin_lng": 104.1954,
+      "id": "st-20261127-10"
+    },
+    {
+      "event_key": "hotel-market-mys-ec741e",
+      "title": "马来西亚航空母公司订购787-10替换租赁A350",
+      "summary": "马来西亚航空的母公司宣布订购波音787-10，用于替换目前租赁运营的空客A350。订单架数、交付时间与交易金额均未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 72,
+      "heat": 35,
+      "heat_trend": "new",
+      "sea_relevance": 86,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "midscale",
+      "published_at": "2026-11-25T08:47:33Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "订购机型为波音787-10",
+        "目的是替换现役租赁的空客A350"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Airlines Parent Orders 787-10s To Replace Leased A350s",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUVo1WU1FWFdNd21kbVR5ZFFTUVZGNHVSRzlLSDZPc0FjN3lNSzUxNjV5eFN0elRzRUR2emstLUFQODFiQmJYTE14aWlZR3RvQWNMSkFlY2NmVTFHN1p4X1AxN2FmeEF6UVNDWG55Q1lPWVo3OWtzQTlBMUFlVGkxa2NKeVJ3UkFMSm1rMERZdmE0QVRVUzhBRS1RV09DVTlGaG9iNjhFLWtDdHBFS3dOUlIzVkU2Yjg?oc=5",
+          "published_at": "2026-11-25T08:47:33Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-11"
+    },
+    {
+      "event_key": "accor-tha-d19a6d",
+      "title": "雅高称富国岛将以价格优势分流泰国团客，泰国现运营85家酒店",
+      "summary": "雅高亚洲发展负责人表示，越南富国岛可能以价格优势吸走目前流向泰国的价格敏感团队客源，泰国需要重新思考自身的对外定位与卖点。雅高在泰国运营85家酒店，同时在富国岛握有超过1,400间客房的合作项目。该负责人的具体职位、富国岛项目的开业时间与投资金额均未披露。",
+      "category": "competitor",
+      "category_label": "竞品大事件",
+      "factor": null,
+      "importance": 72,
+      "heat": 52,
+      "heat_trend": "new",
+      "sea_relevance": 92,
+      "is_deep": true,
+      "evidence_level": "moderate",
+      "country_iso": "THA",
+      "country_zh": "泰国",
+      "city": null,
+      "lat": 15.87,
+      "lng": 100.9925,
+      "groups": [
+        "accor"
+      ],
+      "group_names": [
+        "雅高集团"
+      ],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-26T02:00:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "雅高在泰国运营85家酒店",
+        "雅高在富国岛项目超过1400间客房",
+        "雅高亚洲发展负责人称富国岛争夺价格敏感团客"
+      ],
+      "outbound_angle": "对出海酒管的启示：泰国与越南海岛目的地已形成价格敏感团客层面的替代关系，中国酒管可在富国岛一类新兴海岛用中端度假产品承接从泰国溢出的团客，同时重估泰国存量度假资产的价格下行压力。",
+      "iata_code": "BKK",
+      "deep_analysis": {
+        "read_minutes": 5,
+        "lede": "雅高亚洲开发负责人罕见地把泰国与越南富国岛放进同一张客源竞争图，这是理解东南亚海岛度假供需再平衡的关键切口。",
+        "deal_structure": "已核验事实：雅高在泰国运营85家酒店，同时在越南富国岛握有超过1,400间客房的合作项目，两头下注的结构清晰。推演其分工：泰国85家酒店分散在不同业主手中，以委托管理与特许经营混合为主，雅高输出品牌、分销与运营体系，业主承担资产与筹开投入；富国岛1,400间客房属大型度假资产，通常需要酒管方派驻全流程管理团队，业主侧承担土地、建造与筹开费用。现金流上，酒管方收取基础管理费与激励管理费，业主承担经营杠杆与淡旺季波动，因此品牌梯度需要一个高端度假品牌做价格锚点、一个中端度假品牌承接团队量仓。\n\n再看单店模型：这一体量级的海岛度假村，客源以团队与家庭度假为主，餐饮、会议与亲子配套占比高于城市商务酒店，人房比与能耗刚性也更大，爬坡期高度依赖包机与旅行社批量合约，筹建通常跨越多个年度，分批开业可摊薄现金流但会拉长品牌一致性管理的战线。素材未披露投资额、开业年份与品牌组合，以上属行业机制推演，不可作为财务测算依据。",
+        "competitive_impact": "泰国普吉、苏梅、芭提雅等海岛长期由国际五大集团在高端度假段把持，本土龙头在中端与本地渠道更强，区域单体度假村则依赖批发商供血；越南富国岛近年的打法是超大体量度假村叠加价格优势，直接对接团客批发。以上属区域格局的行业常识，素材给出的硬数据只有两项：雅高在泰国85家酒店、在富国岛超过1,400间客房。\n\n真正值得关注的是传导路径。定价权上，富国岛以更低的落地成本提供同类海岛产品，会压缩泰国中端度假的报价空间，尤其挤压以团队价走量的度假村。业主签约争夺上，同一集团在两国同时布局，泰国业主在续约与改造谈判时会面对客源被自家富国岛项目分流的现实压力，议价筹码下降。客源分流上，价格敏感的团客最先迁移，自由行与高端客滞后，泰国若只靠形象宣传而不调整产品与价格带，份额流失会先在团队渠道显现。",
+        "china_playbook": "第一步选址：优先富国岛、岘港—会安、芽庄这类已有直飞与包机基础的海岛及海滨目的地，避开核心沙滩一线被国际高端品牌占满的地段，转向二线海滩或城镇边缘的整栋存量度假物业，用位置换成本。\n\n第二步物业与改造模型：以中端度假体量、数百间客房的整栋物业为起步单元，优先存量改造而非新建，压缩筹开周期；改造预算向泳池、早餐厅、亲子与团客高频使用的公区倾斜，客房按耐潮、易维护标准做，避免在海岛环境下上高维护成本的设计。\n\n第三步合作与分销架构：与本地地接社、包机商建立联合销售或合资销售实体，锁定团客基本盘，同时接入中国OTA与东南亚本地批发渠道做淡季填仓；供应链端用中国总部的集采与工程标准降本。核心测算标尺建议锁定四项：单间改造成本、淡季保本出租率、餐饮收入占比与人房比，其中淡季保本出租率应作为投决硬门槛。",
+        "risk_redlines": "第一类是选址与合规红线。越南海岛项目多为土地使用权而非永久产权，需核查剩余租期、土地性质、建筑许可与旅游经营牌照，外资持股比例与合资架构要提前确认；泰国一侧则要看酒店经营许可证、环评与建筑用途合规，任何一项缺失都会推迟开业并吞噬筹开预算。\n\n第二类是工程与资金红线。存量改造的隐性成本集中在机电、消防、防潮防腐与结构加固，海岛高盐高湿环境下这四项最容易超支；同时要盯住汇率与两国签证、包机航权政策变化，它们直接决定出租率。客源过度依赖单一市场团客是最大风险，签约前应把土地权属、牌照清单、机电检测报告与包机合约期限列为尽调前置条件，缺一不签。",
+        "evidence_points": [
+          {
+            "claim": "雅高亚洲发展负责人称富国岛可能吸走目前流向泰国的价格敏感团队客源",
+            "source_name": "Skift",
+            "tier": "T1"
+          },
+          {
+            "claim": "雅高在泰国运营85家酒店",
+            "source_name": "Skift",
+            "tier": "T1"
+          },
+          {
+            "claim": "雅高在富国岛握有超过1,400间客房的合作项目",
+            "source_name": "Skift",
+            "tier": "T1"
+          },
+          {
+            "claim": "该负责人表示泰国需要重新思考如何对外推介自身",
+            "source_name": "Skift",
+            "tier": "T1"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Skift",
+          "tier": "T1",
+          "title": "Accor Warns Thailand: A Vietnamese Island Is Coming for Your Tourists",
+          "url": "https://skift.com/2026/11/25/accor-warns-thailand-a-vietnamese-island-is-coming-for-your-tourists/",
+          "published_at": "2026-11-26T02:00:00Z",
+          "link_status": "direct"
+        }
+      ],
+      "origin_iso": "FRA",
+      "origin_city": "法国总部",
+      "origin_lat": 46.2276,
+      "origin_lng": 2.2137,
+      "id": "st-20261127-12"
+    },
+    {
+      "event_key": "marriott-chn-06cc68",
+      "title": "万豪大中华区第800家酒店开业",
+      "summary": "万豪宣布其大中华区第800家酒店开业。具体城市、品牌、客房数量、投资与开业时间均未披露。",
+      "category": "signing",
+      "category_label": "签约与开业",
+      "factor": null,
+      "importance": 70,
+      "heat": 62,
+      "heat_trend": "new",
+      "sea_relevance": 80,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "CHN",
+      "country_zh": "中国",
+      "city": null,
+      "lat": 35.8617,
+      "lng": 104.1954,
+      "groups": [
+        "marriott"
+      ],
+      "group_names": [
+        "万豪国际"
+      ],
+      "brands": [],
+      "tier": "upper_upscale",
+      "published_at": "2026-11-25T23:08:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "为大中华区第800家开业酒店",
+        "城市与品牌未披露",
+        "客房数量与投资金额未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "SHA",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "万豪大中华区第800家酒店开业",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPX1Q5bjJqZTEySllrbm53UmVPXzlnbF9CSkZWaGtkRnZ1N1NQVDRYS2pMLW1HcWZpT0hPSGhGdVZDWHZFdEVUaGUxdkZEajVZd3ptVUszcWloM0J3Q0I3bzUzZUx1eVlnYmJaU1pXZkc2c0dLWTZzLXJPNFZwMDhTYVNYckVBcGRXNEw3emdrRzFOWmYxSW93aklEVW82dl9jdE0zU0o3ZzhVcUlJWjhQLWZuZUhtbldWQ0JTVVlITmJaMllrVmtJdkt5ekQxWmRoaTZ2emZWS0l4ajd4?oc=5",
+          "published_at": "2026-11-25T23:08:00Z",
+          "via": "东南亚酒店中文报道",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": "USA",
+      "origin_city": "美国总部",
+      "origin_lat": 39.8283,
+      "origin_lng": -98.5795,
+      "id": "st-20261127-13"
+    },
+    {
+      "event_key": "hotel-market-mys-d191fd",
+      "title": "马来西亚航空集团确认订购10架波音787",
+      "summary": "马来西亚航空集团确认订购10架波音787梦想客机。机型细分、交付时间与订单金额均未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 70,
+      "heat": 40,
+      "heat_trend": "new",
+      "sea_relevance": 84,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T13:04:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "订单为确认订单，数量10架",
+        "机型为波音787梦想客机",
+        "交付时间与金额未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group places firm order for 10 Boeing 787 Dreamliners",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNS1VDdGs3RXdEQlR1UGFrTmQ5eDFKMXBqTjRLaGEwUlhuYTQ1T2paOERBZDhuSHBMYnZyQnNfTV9GY3hLM0ptZy1KamMyV0JxNjB3Y1RfNjkwMFZWekNQdmdJMDNucGJycllRUWZiVHhMSU55NlpzWGRheTctSVA1S042alh3aEp5V2pYcV9iN09WbzhvemdFaUtXNFlTem9WV3JNVE9UN1JXbHNBYTVqVWRick01bXdJd0lHVDR2V18?oc=5",
+          "published_at": "2026-11-25T13:04:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": "马来西亚",
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-14"
+    },
+    {
+      "event_key": "hotel-market-mys-9a5202",
+      "title": "马来西亚航空首笔787订单选定787-10机型",
+      "summary": "马来西亚航空在首笔波音787订单中选择787-10机型。订单数量、交付时间与金额未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 70,
+      "heat": 40,
+      "heat_trend": "new",
+      "sea_relevance": 84,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T11:11:54Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "为马来西亚航空首笔梦想客机订单",
+        "选定机型为波音787-10",
+        "订单数量与交付时间未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Airlines selects B787-10 in first Dreamliner order",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcWNTRFVYaHpYbF9RU2pyTUZEeU5rOHpVWjhaRmxzTUR4b3pVb1QyaDJFQXNmdmpITTR5MHhxX1REdVhpVkRSSXhKUDZzMi01ZGthNE1kSVhsZ0pCb2dfaVc3Y1lMd2RtWC1xZDFWZkJweGNHOVZGUlFHS3QxMmhFOVBmeHoxbE9jcWJObklJSW82QXhSUDhqSQ?oc=5",
+          "published_at": "2026-11-25T11:11:54Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": "马来西亚",
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-15"
+    },
+    {
+      "event_key": "hotel-market-mys-03ef3b",
+      "title": "马来西亚航空母公司订购10架波音787，另附6架选择权",
+      "summary": "马来西亚航空母公司确认购买10架波音787梦想客机，并持有额外6架的选择权。交付时间与订单金额未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 70,
+      "heat": 38,
+      "heat_trend": "new",
+      "sea_relevance": 84,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T05:38:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "确认购买数量为10架",
+        "另有6架选择权",
+        "交付时间与金额未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Airlines’ parent to buy 10 Boeing Dreamliners, with options for 6 more",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd0laSUYwa09PNXJxcWNTTGl6U2tuNFJyRk54NUlGNXQzYUZIX1BWS293elVtcGtxOU9ZTUtCXzlweUtTWHJLRW4wQzExRG1pbFA4d2dWcVpxRnNTc1ZwZTRUX1NHejJBSVNkSlpXNEpVZ3BsMU1qUWpJZldGSVhBb193cV9JMzZESzMyRTJtMDFTRGhuRHFF?oc=5",
+          "published_at": "2026-11-25T05:38:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": "马来西亚",
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-16"
+    },
+    {
+      "event_key": "hotel-market-mys-633481",
+      "title": "马来西亚航空集团拟引进最多16架波音787-10客机",
+      "summary": "马来西亚航空集团将引进最多 16 架波音 787-10 宽体客机。同一事件的其他报道给出的数量为 10 架，披露口径不一。交付时间与交易金额均未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 70,
+      "heat": 35,
+      "heat_trend": "new",
+      "sea_relevance": 84,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T10:52:39Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "采购主体为马来西亚航空集团",
+        "机型为波音 787-10",
+        "数量表述为最多 16 架，另有报道为 10 架"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Aviation Group to Introduce Up to 16 Boeing 787-10s",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBra2JCWjVnVVZiekd1TENnZ2xyTWNrMms0a3kzNGlSM1M3NXNZX1g0UXNsSlZKdUN2eXB6ajlTNGE4MlRSYVNEd3F4ZGdUc3ZNeGpFNQ?oc=5",
+          "published_at": "2026-11-25T10:52:39Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-17"
+    },
+    {
+      "event_key": "hotel-market-mys-3a1799",
+      "title": "马来西亚航空订购10架波音787，2032年起交付",
+      "summary": "马来西亚航空将购买 10 架波音 787 客机，交付自 2032 年开始。同一事件的另一报道称引进数量最多为 16 架，披露口径不一。交易金额未披露。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 70,
+      "heat": 35,
+      "heat_trend": "new",
+      "sea_relevance": 84,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T06:28:52Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "订购数量为 10 架波音 787",
+        "交付自 2032 年起",
+        "另有报道称为最多 16 架"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Airlines to buy 10 Boeing 787 jets, with deliveries starting in 2032",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxORlFOa3hIZ193aHcxQkoyT3EwS1BFaTRvNWRtTzJvWlN5OGltaVB5VF90eTdBSWxIVEpKaTV0R0ljWkJ2TEZNWnJyWWNDaDNCcHhaMWVkWkVpeG50b0lHQnQ4R05xZzNiMS0yN2ZRZVFlWG11YTFqS0UyNVVibTEtVGV0V2xwQmxCN1VHZkRHZVhPb1pCZFpmTVJmS1g0cllYdDhQYW12MGNlSmRfM2xr?oc=5",
+          "published_at": "2026-11-25T06:28:52Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-18"
+    },
+    {
+      "event_key": "hotel-market-mys-33bb62",
+      "title": "马来西亚航空选定波音787扩充宽体机队",
+      "summary": "马来西亚航空选定波音 787 用于宽体机队扩充。素材未给出具体架次与交付时间，另有报道称为 10 架、2032 年起交付，披露口径不一。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 70,
+      "heat": 38,
+      "heat_trend": "new",
+      "sea_relevance": 84,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T04:50:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "选定机型为波音 787",
+        "用途为宽体机队扩充",
+        "架次与交付时间未披露"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Airlines Picks Boeing 787s for Widebody Expansion",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPV1BRSG12NTV5cnc1LVBpb05pQ0JiNDB1QTR2d1V1bmJYTUpSWmJQbC1IallFek5qTGVqUC1VVkRtZUYwU0tlMGg0bkpUb2JOVDhTSlhvOFE2a0F2VEN0XzNmSWVuMDgydlh2LXJuTzZDRHNCcllodzV4b09LSGxBR3M3QlloS2hqVV9Gb2FZRmk5c2Nqc19mTmdPX0dFa0c0Mms2T283Z2RkQXFZQ0IySjlHSjlPZw?oc=5",
+          "published_at": "2026-11-25T04:50:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-19"
+    },
+    {
+      "event_key": "hotel-market-mys-4e1946",
+      "title": "马来西亚航空母公司订购10架波音787替换老旧空客机队",
+      "summary": "马来西亚航空母公司将订购 10 架波音 787，用于替换机队中较老的空客飞机。交付时间与交易金额未披露，另有报道称引进数量最多达 16 架，披露口径不一。",
+      "category": "operating",
+      "category_label": "经营要素",
+      "factor": "aviation",
+      "importance": 70,
+      "heat": 38,
+      "heat_trend": "new",
+      "sea_relevance": 84,
+      "is_deep": false,
+      "evidence_level": "weak",
+      "country_iso": "MYS",
+      "country_zh": "马来西亚",
+      "city": null,
+      "lat": 4.2105,
+      "lng": 101.9758,
+      "groups": [],
+      "group_names": [],
+      "brands": [],
+      "tier": "upscale",
+      "published_at": "2026-11-25T03:06:00Z",
+      "first_seen_date": "2026-11-27",
+      "day_span": 1,
+      "key_facts": [
+        "订购主体为马来西亚航空母公司",
+        "订购数量为 10 架波音 787",
+        "用途为替换较老的空客飞机"
+      ],
+      "outbound_angle": null,
+      "iata_code": "KUL",
+      "deep_analysis": null,
+      "sources": [
+        {
+          "name": "Google News",
+          "tier": "T2",
+          "title": "Malaysia Airlines parent to order 10 Boeing 787s to replace older Airbus jets",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcTZsVXZpZzlWbzhyMjZmQ2lURS1PNjdRNjZ5ZmdDSHFwV3VrMGVfVE1jUUhGM1ZDdENIQ0ljNVQ4R2VZWUZDeGpIZ0x6OWdkaTd3TVpOZWIwWW9wRDVQN2tneVhCSTBXVW1XaE1VazljWTk2XzNsX29wMHgtaWVwdTltZHZHM1VSMG9vVnJzSnp2Q3RLd3lLejh3aDFaMVZGdk5NRVZvdHg4eElSY3Ata1lpYTNrQzh3UC1V?oc=5",
+          "published_at": "2026-11-25T03:06:00Z",
+          "via": "东南亚旅游、签证、航空与经营指标（英文）",
+          "link_status": "aggregator"
+        }
+      ],
+      "origin_iso": null,
+      "origin_city": null,
+      "origin_lat": null,
+      "origin_lng": null,
+      "id": "st-20261127-20"
+    }
+  ],
+  "signings_today": [
+    {
+      "id": "sg-20261127-02",
+      "date": "2026-11-16",
+      "story_id": "st-20261127-02",
+      "group_id": "jinjiang",
+      "group_name": "锦江国际",
+      "group_camp": "china",
+      "brand": "锦江都城",
+      "tier": "upscale",
+      "tier_label": "中高端",
+      "action": "opening",
+      "action_label": "新开业",
+      "deal_model": "undisclosed",
+      "deal_model_label": "模式待核实",
+      "country_iso": "LAO",
+      "country_zh": "老挝",
+      "city": "琅勃拉邦",
+      "iata_code": "LPQ",
+      "lat": 19.8834,
+      "lng": 102.1347,
+      "origin_iso": "CHN",
+      "origin_code": "SHA",
+      "origin_lat": 31.2304,
+      "origin_lng": 121.4737,
+      "rooms": 126,
+      "rooms_text": "126间",
+      "properties_count": 1,
+      "expected_open": "2026-11-16",
+      "partner": null,
+      "summary": "锦江都城东南亚首店在老挝琅勃拉邦开业，126 间客房",
+      "source_name": "锦江酒店新闻稿 / 凤凰网",
+      "source_url": "https://sz.ifeng.com/c/8yLCdTAfdtR",
+      "report_dates": [
+        "2026-11-27"
+      ]
+    }
+  ],
+  "operating_factors": {
+    "overview": "供给端以轻资产签约与中端出海为主，航空运力扩张与签证收紧同时改变区域客流结构。",
+    "factors": [
+      {
+        "key": "visa_demand",
+        "label": "客流与签证",
+        "signal": "negative",
+        "signal_label": "偏利空",
+        "summary": "马来西亚取消印度公民免签并恢复签证要求，印度客源入境门槛抬升",
+        "story_ids": [
+          "st-20261127-07",
+          "st-20261127-09"
+        ]
+      },
+      {
+        "key": "aviation",
+        "label": "航空运力",
+        "signal": "positive",
+        "signal_label": "偏利好",
+        "summary": "马航集团订购787-10并保留追加选择权，交付自2032年起，宽体运力渐进扩充",
+        "story_ids": [
+          "st-20261127-03",
+          "st-20261127-08",
+          "st-20261127-18"
+        ]
+      },
+      {
+        "key": "revpar_pricing",
+        "label": "RevPAR与房价",
+        "signal": "mixed",
+        "signal_label": "多空交织",
+        "summary": "雅高称富国岛或以价格优势分流泰国价格敏感团队客，泰国定价承压",
+        "story_ids": [
+          "st-20261127-12"
+        ]
+      },
+      {
+        "key": "cost_fx",
+        "label": "利率汇率与造价",
+        "signal": "neutral",
+        "signal_label": "中性",
+        "summary": "今日无新增有效信号",
+        "story_ids": []
+      },
+      {
+        "key": "policy_labor",
+        "label": "政策税费与用工",
+        "signal": "neutral",
+        "signal_label": "中性",
+        "summary": "今日无新增有效信号",
+        "story_ids": []
+      },
+      {
+        "key": "channel_tech",
+        "label": "OTA渠道与数智化",
+        "signal": "neutral",
+        "signal_label": "中性",
+        "summary": "今日无新增有效信号",
+        "story_ids": []
+      }
+    ],
+    "macro": {
+      "asof": "2026-11-26T23:22:56Z",
+      "fx_base": "CNY",
+      "fx": [
+        {
+          "code": "THB",
+          "name": "泰铢",
+          "country_iso": "THA",
+          "country_zh": "泰国",
+          "usd_rate": 34.065,
+          "cny_to_local": 5.1147,
+          "change_7d_pct": -0.47,
+          "note": "泰铢近7日对美元走弱0.47%，中国客源换汇成本小幅下降"
+        },
+        {
+          "code": "SGD",
+          "name": "新加坡元",
+          "country_iso": "SGP",
+          "country_zh": "新加坡",
+          "usd_rate": 1.2905,
+          "cny_to_local": 0.1938,
+          "change_7d_pct": -0.06,
+          "note": "新加坡元近7日对美元基本持平"
+        },
+        {
+          "code": "MYR",
+          "name": "林吉特",
+          "country_iso": "MYS",
+          "country_zh": "马来西亚",
+          "usd_rate": 4.1175,
+          "cny_to_local": 0.6182,
+          "change_7d_pct": -0.12,
+          "note": "林吉特近7日对美元基本持平"
+        },
+        {
+          "code": "IDR",
+          "name": "印尼盾",
+          "country_iso": "IDN",
+          "country_zh": "印度尼西亚",
+          "usd_rate": 18394.0,
+          "cny_to_local": 2761.78,
+          "change_7d_pct": -0.72,
+          "note": "印尼盾近7日对美元走弱0.72%，中国客源换汇成本小幅下降"
+        },
+        {
+          "code": "VND",
+          "name": "越南盾",
+          "country_iso": "VNM",
+          "country_zh": "越南",
+          "usd_rate": 25816.63,
+          "cny_to_local": 3876.25,
+          "change_7d_pct": -0.33,
+          "note": "越南盾近7日对美元走弱0.33%，中国客源换汇成本小幅下降"
+        },
+        {
+          "code": "PHP",
+          "name": "菲律宾比索",
+          "country_iso": "PHL",
+          "country_zh": "菲律宾",
+          "usd_rate": 63.722,
+          "cny_to_local": 9.5676,
+          "change_7d_pct": -0.04,
+          "note": "菲律宾比索近7日对美元基本持平"
+        },
+        {
+          "code": "CNY",
+          "name": "人民币",
+          "country_iso": "CHN",
+          "country_zh": "中国",
+          "usd_rate": 6.6602,
+          "cny_to_local": 1.0,
+          "change_7d_pct": 0.1,
+          "note": "人民币计价基准货币"
+        }
+      ],
+      "commodities": [
+        {
+          "code": "BRENT",
+          "name": "布伦特原油",
+          "price": 91.8,
+          "unit": "美元/桶",
+          "change_pct": 0.66,
+          "note": "FRED 现货 2026-11-24 报 91.8 美元/桶，日变动+0.66%，航油与机票成本参考"
+        },
+        {
+          "code": "US10Y",
+          "name": "美债10Y收益率",
+          "price": 4.91,
+          "unit": "%",
+          "change_pct": -0.01,
+          "note": "FRED 国债收益率 2026-11-24 报 4.91%，较前值 -0.01 pct，美元酒店开发融资与资产 Cap Rate 锚"
+        }
+      ]
+    }
+  },
+  "outbound_insights": [
+    {
+      "title": "富国岛以多品牌打包承接度假供给，价格优势外溢至泰国客源",
+      "thesis": "希尔顿与太阳集团在富国岛一次签下四家酒店，其中三家规划在 Hon Thom 岛，说明本地头部开发商更愿意用一个合作框架解决多块地。雅高判断富国岛可能以价格优势分流泰国的价格敏感团队客源，度假供给的比价关系正在变化。",
+      "action_for_china": "优先接触在富国岛持有连片土地的开发商，用中高端度假加中端双品牌组合提案，同步测算对泰国成熟海岛目的地的价格差。",
+      "risk_watch": "越南海岛酒店用地多为长期租赁，需核查剩余租期与旅游用地性质，避免签下无法办证的物业。",
+      "anchored_story_ids": [
+        "st-20261127-01",
+        "st-20261127-12"
+      ],
+      "countries": [
+        "THA",
+        "VNM"
+      ],
+      "id": "ins-01"
+    },
+    {
+      "title": "锦江都城首店选在琅勃拉邦，中端出海走文化目的地小城",
+      "thesis": "锦江都城东南亚首店落在老挝琅勃拉邦而非区域首都，中端品牌正以小体量物业试水文化目的地。这类城市客房基数小，单店口碑对后续区域扩张的影响更直接，也更容易被本地业主接受。",
+      "action_for_china": "以琅勃拉邦、万象等文化目的地的存量小型物业为目标，用轻改造加盟先做单店样板，再谈区域代理。",
+      "risk_watch": "老挝外资持股比例、土地租赁期限与酒店经营许可审批周期需提前核实，避免拖慢开业。",
+      "anchored_story_ids": [
+        "st-20261127-02"
+      ],
+      "countries": [
+        "LAO"
+      ],
+      "id": "ins-02"
+    },
+    {
+      "title": "马航宽体订单交付在2032年后，短期客流更看签证",
+      "thesis": "马航集团确认订购787-10并保留追加选择权，交付自2032年起，短期宽体运力增量有限。同期马来西亚对印度公民收紧免签，价格敏感客源会先于机队扩张感受到变化。",
+      "action_for_china": "在马来西亚布局中端与经济型门店时，把客源从印度单一市场分散到东盟内部与本地商旅，并按签证生效时点调整开业节奏。",
+      "risk_watch": "签证细则与生效时点各家披露不一，需以官方公告为准再锁定团队客源协议。",
+      "anchored_story_ids": [
+        "st-20261127-03",
+        "st-20261127-07"
+      ],
+      "countries": [
+        "MYS"
+      ],
+      "id": "ins-03"
+    }
+  ],
+  "destinations": [
+    {
+      "iso": "CHN",
+      "zh": "中国内地",
+      "hub_code": "SZX·SHA",
+      "hub_city": "深圳 / 上海",
+      "stories_count": 1,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 62,
+      "fx_code": "CNY",
+      "fx_cny_to_local": 1.0,
+      "fx_7d_pct": 0.1,
+      "pulse_label": "母港大盘与出海双线",
+      "pulse_signal": "positive",
+      "top_groups": [
+        "万豪国际"
+      ],
+      "market_note": "国内酒管大本营与出海母港：中端房价承压、存量翻牌加速，供应链与轻资产模型向东南亚外溢"
+    },
+    {
+      "iso": "VNM",
+      "zh": "越南",
+      "hub_code": "PQC·SGN",
+      "hub_city": "富国岛 / 胡志明",
+      "stories_count": 1,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 88,
+      "fx_code": "VND",
+      "fx_cny_to_local": 3876.25,
+      "fx_7d_pct": -0.33,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [
+        "希尔顿集团"
+      ],
+      "market_note": "本土财团主导海岛度假签约，胡志明与工业带中端商旅供给不足，翻牌与管理合同空间大"
+    },
+    {
+      "iso": "THA",
+      "zh": "泰国",
+      "hub_code": "BKK·HKT",
+      "hub_city": "曼谷 / 普吉",
+      "stories_count": 1,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 52,
+      "fx_code": "THB",
+      "fx_cny_to_local": 5.1147,
+      "fx_7d_pct": -0.47,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [
+        "雅高集团"
+      ],
+      "market_note": "免签与冬春航季托举客流，曼谷外府翻牌竞争加剧，泰南洪涝与用工成本是运营变量"
+    },
+    {
+      "iso": "MYS",
+      "zh": "马来西亚",
+      "hub_code": "KUL·PEN",
+      "hub_city": "吉隆坡 / 槟城",
+      "stories_count": 14,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 55,
+      "fx_code": "MYR",
+      "fx_cny_to_local": 0.6182,
+      "fx_7d_pct": -0.12,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "华人商旅与中资产业外溢强，新山—柔佛与吉隆坡中端供给缺口适合合资轻资产切入"
+    },
+    {
+      "iso": "IDN",
+      "zh": "印度尼西亚",
+      "hub_code": "CGK·DPS",
+      "hub_city": "雅加达 / 巴厘岛",
+      "stories_count": 0,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 0,
+      "fx_code": "IDR",
+      "fx_cny_to_local": 2761.78,
+      "fx_7d_pct": -0.72,
+      "pulse_label": "平稳跟踪",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "东南亚最大单一开发市场，雅加达与二线城市中端供给不足，本土群岛与国际品牌双强"
+    },
+    {
+      "iso": "SGP",
+      "zh": "新加坡",
+      "hub_code": "SIN",
+      "hub_city": "新加坡",
+      "stories_count": 1,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 48,
+      "fx_code": "SGD",
+      "fx_cny_to_local": 0.1938,
+      "fx_7d_pct": -0.06,
+      "pulse_label": "客流与运营关注",
+      "pulse_signal": "neutral",
+      "top_groups": [
+        "美诺酒店集团"
+      ],
+      "market_note": "高 ADR 与品牌溢价标杆门户，酒店资产交易活跃，承担区域总部与旗舰店背书功能"
+    },
+    {
+      "iso": "PHL",
+      "zh": "菲律宾",
+      "hub_code": "MNL·CEB",
+      "hub_city": "马尼拉 / 宿务",
+      "stories_count": 0,
+      "signings_count": 0,
+      "new_rooms": 0,
+      "heat": 0,
+      "fx_code": "PHP",
+      "fx_cny_to_local": 9.5676,
+      "fx_7d_pct": -0.04,
+      "pulse_label": "平稳跟踪",
+      "pulse_signal": "neutral",
+      "top_groups": [],
+      "market_note": "本土商旅与海岛休闲并行，马尼拉外溢城市与长滩岛存在翻牌机会，受机场容量与岛屿物流成本约束"
+    }
+  ],
+  "map_highlights": {
+    "corridors": [
+      {
+        "id": "cor-01",
+        "from_label": "美国·美国总部",
+        "from_lat": 39.8283,
+        "from_lng": -98.5795,
+        "to_label": "越南·富国岛",
+        "to_iso": "VNM",
+        "to_lat": 10.2899,
+        "to_lng": 103.984,
+        "group_camp": "global",
+        "label": "希尔顿集团布局",
+        "story_id": "st-20261127-01"
+      },
+      {
+        "id": "cor-02",
+        "from_label": "中国·上海",
+        "from_lat": 31.2304,
+        "from_lng": 121.4737,
+        "to_label": "老挝·琅勃拉邦",
+        "to_iso": "LAO",
+        "to_lat": 19.8834,
+        "to_lng": 102.1347,
+        "group_camp": "china",
+        "label": "锦江国际出海",
+        "story_id": "st-20261127-02"
+      },
+      {
+        "id": "cor-03",
+        "from_label": "泰国·曼谷",
+        "from_lat": 15.87,
+        "from_lng": 100.9925,
+        "to_label": "新加坡·新加坡",
+        "to_iso": "SGP",
+        "to_lat": 1.3521,
+        "to_lng": 103.8198,
+        "group_camp": "sea_local",
+        "label": "美诺酒店集团布局",
+        "story_id": "st-20261127-06"
+      },
+      {
+        "id": "cor-04",
+        "from_label": "法国·法国总部",
+        "from_lat": 46.2276,
+        "from_lng": 2.2137,
+        "to_label": "泰国·多地",
+        "to_iso": "THA",
+        "to_lat": 15.87,
+        "to_lng": 100.9925,
+        "group_camp": "global",
+        "label": "雅高集团布局",
+        "story_id": "st-20261127-12"
+      },
+      {
+        "id": "cor-05",
+        "from_label": "美国·美国总部",
+        "from_lat": 39.8283,
+        "from_lng": -98.5795,
+        "to_label": "中国·多地",
+        "to_iso": "CHN",
+        "to_lat": 35.8617,
+        "to_lng": 104.1954,
+        "group_camp": "global",
+        "label": "万豪国际布局",
+        "story_id": "st-20261127-13"
+      }
+    ],
+    "country_stats": {
+      "VNM": {
+        "stories": 1,
+        "signings": 0,
+        "heat": 88
+      },
+      "LAO": {
+        "stories": 1,
+        "signings": 1,
+        "heat": 62
+      },
+      "MYS": {
+        "stories": 14,
+        "signings": 0,
+        "heat": 55
+      },
+      "SGP": {
+        "stories": 1,
+        "signings": 0,
+        "heat": 48
+      },
+      "THA": {
+        "stories": 1,
+        "signings": 0,
+        "heat": 52
+      },
+      "CHN": {
+        "stories": 1,
+        "signings": 0,
+        "heat": 62
+      }
+    }
+  },
+  "source_health": {
+    "ok": 14,
+    "failed": 0,
+    "total": 14,
+    "items_fetched": 285,
+    "comparable_sources": 14
+  }
+}

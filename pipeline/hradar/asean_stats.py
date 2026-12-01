@@ -107,6 +107,33 @@ def _policy_note(change_bps: int | None) -> str:
         return f"BIS 月末口径显示最近一期下调 {abs(change_bps)} bps，本地融资环境边际宽松"
     return "BIS 月末口径显示最近一期利率持平，本地融资成本锚保持稳定"
 
+
+def _load_policy_overrides() -> list[dict]:
+    path = config.INDUSTRY_DIR / "policy_rate_overrides.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    items = payload.get("items") if isinstance(payload, dict) else None
+    return [row for row in items or [] if isinstance(row, dict) and row.get("iso")]
+
+
+def _apply_policy_overrides(rows: list[dict], overrides: list[dict]) -> list[dict]:
+    """用最新央行决议覆盖 BIS 月末快照；决议早于观察期时保留 BIS。"""
+    by_iso = {str(row.get("iso") or "").upper(): row for row in rows}
+    for override in overrides:
+        iso = str(override.get("iso") or "").upper()
+        row = by_iso.get(iso)
+        if row is None:
+            continue
+        decision = str(override.get("decision_date") or "")[:10]
+        observed = str(row.get("observation_end_date") or "")[:10]
+        if decision and observed and decision <= observed:
+            continue
+        row.update({key: value for key, value in override.items() if key != "iso"})
+    return rows
+
+
 def fetch_policy_rates(now: datetime | None = None) -> list[dict]:
     """抓取印尼、菲律宾、马来西亚、泰国央行政策利率（BIS CBPOL）。"""
     try:
@@ -136,7 +163,7 @@ def fetch_policy_rates(now: datetime | None = None) -> list[dict]:
                 "observation_end_date": _month_end(period), "next_meeting_date": None,
                 "stance": stance, "source": "BIS / 各国央行", "note": _policy_note(change_bps),
             })
-        return output
+        return _apply_policy_overrides(output, _load_policy_overrides())
     except Exception as exc:  # noqa: BLE001
         log.warning("BIS 政策利率不可得：%s", exc)
         return []
