@@ -9,7 +9,7 @@ export function openClip(id) {
   const s = D.SID[id];
   if (!s) return;
   $('#paper').innerHTML = `<button class="close" id="clipX" type="button">收起剪报 ×</button>
-    <div class="ch"><span>旅界雷达 · 剪报</span><span>${cnDate(D.edition)}</span></div>
+    <div class="ch"><span>旅界雷达 · 剪报</span><span>${cnDate(s.edition || D.edition)}</span></div>
     ${kick(s)}<h2 class="ink-h">${esc(s.title)}</h2>
     ${s.lede ? `<div class="lede">${esc(s.lede)}</div>` : ''}
     <p>${dateline(s)}${esc(s.summary)}</p>

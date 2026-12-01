@@ -35,7 +35,7 @@ function lead(s) {
 
 function toc(briefs) {
   const M = D.M, items = [tocItem('a1', `要闻 · 头条与次条 ${Math.min(4, D.ST.length)} 篇 · 简讯 ${briefs} 则`, '第一版'),
-    tocItem('a2', `签约客票 ${D.signings.length} 张${M ? ` · 交易券 ${M.tx.length} 张` : ''}`, '第二版')];
+    tocItem('a2', `本周签约客票 ${D.signings.length} 张${M ? ` · 交易券 ${M.tx.length} 张` : ''}`, '第二版')];
   if (M) items.push(tocItem('a2', `开业时刻表 ${M.watch.length + M.jj.projects.length} 项 · 竞品动向`, '第二版'));
   items.push(tocItem('a3', `经营晴雨表 · 市场温度计${Object.keys(D.fx).length ? ' · 兑换水单' : ''}`, '第三版'),
     tocItem('a4', `${D.groups.length} 集团客房榜 · 双雄擂台 · 品牌分布`, '第四版'));
@@ -48,7 +48,7 @@ export function render() {
   const rooms = D.signings.reduce((a, s) => a + (s.rooms || 0), 0);
   return `
   <div class="row"><div class="c12 banner">
-    <div class="kick"><span class="cat">今日主线</span>　${fmt(m.stories_count)} 篇精选中 ${fmt(m.sea_stories_count)} 篇涉东南亚，签约开业 ${fmt(m.new_signings_count)} 则</div>
+    <div class="kick"><span class="cat">今日主线</span>　${fmt(m.stories_count)} 篇精选中 ${fmt(m.sea_stories_count)} 篇涉东南亚，本周签约开业 ${fmt(D.signings.length)} 则</div>
     <h2 class="hb ink-h press">${esc(D.headline)}</h2>
     <p class="sub body">${esc(D.overview)}</p>
   </div></div>
@@ -60,13 +60,13 @@ export function render() {
         <div class="figs">
           <div><b>${fmt(m.stories_count)}</b><span>精选动态</span></div>
           <div><b>${fmt(m.sea_stories_count)}</b><span>涉东南亚</span></div>
-          <div><b>${fmt(m.new_signings_count)}</b><span>签约 / 开业</span></div>
-          <div><b>${fmt(rooms)}</b><span>可核验客房</span></div>
+          <div><b>${fmt(D.signings.length)}</b><span>本周签约 / 开业</span></div>
+          <div><b>${fmt(rooms)}</b><span>本周可核验客房</span></div>
           <div><b>${fmt(m.operating_signals_count)}</b><span>经营信号</span></div>
           <div><b>${fmt(D.source_health.ok)}<small>/${fmt(D.source_health.total)}</small></b><span>信源可用</span></div>
         </div></section>
-      <section>${sec('签约客票摘登', '详见第二版')}
-        ${D.signings.length ? `<ul class="mini">${D.signings.map((s) => `<li><span>${esc(groupName(s.group_name))} <span class="tag">${esc(s.origin_code || '—')}→${esc(s.iata_code || '—')}</span> ${esc(place(s))}</span><span class="num">${s.rooms ? fmt(s.rooms) + ' 间' : esc(s.action_label)}</span></li>`).join('')}</ul>` : '<p class="empty">今日无新签约或开业。</p>'}
+      <section>${sec('本周签约客票摘登', '详见第二版')}
+        ${D.signings.length ? `<ul class="mini">${D.signings.map((s) => `<li><span>${esc(groupName(s.group_name))} <span class="tag">${esc(s.origin_code || '—')}→${esc(s.iata_code || '—')}</span> ${esc(place(s))}</span><span class="num">${s.rooms ? fmt(s.rooms) + ' 间' : esc(s.action_label)}</span></li>`).join('')}</ul>` : '<p class="empty">本周无新签约或开业。</p>'}
       </section>
     </aside>
   </div>

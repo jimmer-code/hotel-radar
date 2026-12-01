@@ -28,13 +28,15 @@ async function findMonthly(index, edition) {
 const FXC = { MYS: 'MYR', IDN: 'IDR', VNM: 'VND', THA: 'THB', SGP: 'SGD', PHL: 'PHP' };
 const FXN = { THB: '泰铢', MYR: '林吉特', SGD: '新加坡元', IDR: '印尼盾', VND: '越南盾', PHP: '菲律宾比索' };
 
+function normStory(s) {
+  const da = s.deep_analysis || {};
+  return { ...s, sources: s.sources || [], key_facts: s.key_facts || [], lede: da.lede, read_minutes: da.read_minutes, china_playbook: da.china_playbook,
+    deal_structure: da.deal_structure, competitive_impact: da.competitive_impact, risk_redlines: da.risk_redlines };
+}
+
 function normDaily(l) {
   const bj = l.generated_at ? new Date(l.generated_at).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false }) : null;
-  const stories = (l.stories || []).map((s) => {
-    const da = s.deep_analysis || {};
-    return { ...s, sources: s.sources || [], key_facts: s.key_facts || [], lede: da.lede, read_minutes: da.read_minutes, china_playbook: da.china_playbook,
-      deal_structure: da.deal_structure, competitive_impact: da.competitive_impact, risk_redlines: da.risk_redlines };
-  });
+  const stories = (l.stories || []).map(normStory);
   Object.assign(D, {
     edition: l.edition, generated_bj: bj, source_health: l.source_health || {}, headline: l.summary?.headline || '', overview: l.summary?.overview || '',
     metrics: l.summary?.metrics || {}, stories, signings: l.signings_today || [], destinations: l.destinations || [],
@@ -78,9 +80,35 @@ function mergeFx(monthFx, macroFx) {
   D.fx = fx;
 }
 
+// 本周客票：近七天（含本期）各期日报的 signings_today 汇总。每期只收当期首次报道的事件（流水线已按 90 天台账去重），
+// 再以 signings.json 台账为准：台账里没有的（已剔除）不出，字段取台账的最新更正版。
+const WEEK_DAYS = 7;
+const shiftDay = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+async function loadWeek(index, latest) {
+  const from = shiftDay(latest.edition, 1 - WEEK_DAYS);
+  const refs = (index?.editions || []).filter((e) => e.edition >= from && e.edition < latest.edition);
+  const [ledger, ...past] = await Promise.all([opt('data/signings.json'), ...refs.map((e) => opt(e.path || `data/editions/${e.edition}.json`))]);
+  const byId = new Map();
+  (ledger?.items || []).forEach((r) => [r.id, ...(r.merged_ids || [])].forEach((id) => byId.set(id, r)));
+  const seen = new Set(), rows = [];
+  [latest, ...past.filter(Boolean).sort((a, b) => (a.edition < b.edition ? 1 : -1))].forEach((ed) => {
+    const sid = Object.fromEntries((ed.stories || []).map((s) => [s.id, s]));
+    (ed.signings_today || []).forEach((s) => {
+      const r = ledger ? byId.get(s.id) : s;
+      if (!r || seen.has(r.id)) return;
+      seen.add(r.id);
+      rows.push({ ...r, story_id: s.story_id || r.story_id, seen: ed.edition, _story: sid[s.story_id] });
+    });
+  });
+  D.week = { from, to: latest.edition };
+  D.signings = rows.map(({ _story, ...r }) => r);
+  return rows.map((r) => r._story && { ...normStory(r._story), edition: r.seen }).filter(Boolean);
+}
+
 export async function loadPaper() {
   const [index, latest, catalog] = await Promise.all([opt('data/index.json'), get('data/latest.json'), get('data/catalog.json')]);
   normDaily(latest);
+  const weekStories = await loadWeek(index, latest);
   const monthly = await findMonthly(index, latest.edition);
   const { fx, M } = monthly ? normMonthly(monthly) : { fx: {}, M: null };
   D.M = M;
@@ -89,7 +117,8 @@ export async function loadPaper() {
   D.groups = catalog.groups || [];
   D.brands = catalog.brands || [];
   D.TZ = Object.fromEntries(D.tiers.map((t) => [t.key, t.label]));
-  D.SID = Object.fromEntries(D.stories.map((s) => [s.id, s]));
+  // 往期客票的原文也要能撕副券读，并入索引（往期故事带 edition，剪报按它写日期）
+  D.SID = Object.fromEntries([...weekStories, ...D.stories].map((s) => [s.id, s]));
   D.SIGN = Object.fromEntries(D.signings.map((s) => [s.story_id, s]));
   D.G = Object.fromEntries(D.groups.map((g) => [g.id, g]));
   D.MK = Object.fromEntries((M?.markets || []).map((m) => [m.iso, m]));

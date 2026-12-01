@@ -34,6 +34,7 @@ function ticket(s, i) {
       <i>至 TO</i><code class="tk-iata">${esc(s.iata_code || '—')}</code>
       <div class="tk-sm">${esc(place(s))}</div>
       <div class="tk-sm"><span class="ty">${cls}</span> 舱 · ${s.rooms ? `<span class="ty">${fmt(s.rooms)}</span> 间` : '房量待核实'}</div>
+      ${s.seen ? `<div class="tk-sm">本报收录 <span class="ty">${esc(s.seen.slice(5).replace('-', '/'))}</span></div>` : ''}
       <div class="tk-serial ty">${esc(no.replace(/-/g, ' '))}</div>
       ${D.SID[s.story_id] ? `<button class="tk-tear" data-tear="${esc(s.story_id)}" aria-label="撕下副券，阅读这一笔签约的全文">撕下副券 ${deep ? '读拆解' : '读全文'}</button>` : ''}
     </div>
@@ -127,8 +128,8 @@ function monthlyRows() {
 export function render() {
   return `
   <div class="row"><section class="c12">
-    ${sec('签约客票', `${D.edition} · ${D.signings.length} 张 · 按重要度排 · 撕下副券读全文`)}
-    ${D.signings.length ? `<div class="tickets">${D.signings.map(ticket).join('')}${notice()}</div>` : '<p class="empty">今日无新签约或开业，往期签约见每日 RSS。</p>'}
+    ${sec('本周签约客票', `${D.week.from.slice(5).replace('-', '/')}—${D.week.to.slice(5).replace('-', '/')} 收录 · ${D.signings.length} 张 · 新收录在前 · 撕下副券读全文`)}
+    ${D.signings.length ? `<div class="tickets">${D.signings.map(ticket).join('')}${notice()}</div>` : '<p class="empty">本周无新签约或开业，往期签约见每日 RSS。</p>'}
   </section></div>
   ${D.M ? monthlyRows() : ''}`;
 }
