@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -13,6 +12,7 @@ from ..destinations import city_coords, resolve_iata_code
 from ..llm import LLMError, text_hash
 from ..signings import is_placeholder, ledger_rejection, same_event
 from .evidence import clean_fact_list, evidence_level, evidence_text, strip_unsupported_undisclosed
+from .grounded import ground_signing, ground_story, render_candidate
 from .score import CATEGORIES, CATEGORY_LABELS, has_word
 
 TIER_LABELS = {"luxury": "奢华", "upper_upscale": "高端", "upscale": "中高端", "midscale": "中端",
@@ -58,35 +58,11 @@ def _load_prompt(prompt: str | None, prompt_hash: str | None, name: str = "write
 def _render(prompt: str, batch: list[dict]) -> str:
     lines = [prompt, "", "<candidates>"]
     for cluster in batch:
-        lines.extend([f'  <candidate id="{cluster["cluster_id"]}">', f"    title: {cluster['title']}"])
-        if cluster.get("summary"):
-            lines.append(f"    summary: {cluster['summary'][:600]}")
-        lines.append(f"    category_hint: {cluster.get('category')}")
-        entities = {"groups": cluster.get("groups") or [], "brands": cluster.get("brands") or [],
-                    "country_iso": cluster.get("country_iso"), "city": cluster.get("city")}
-        lines.append(f"    entities: {json.dumps(entities, ensure_ascii=False)}")
-        lines.append("    <source_evidence>")
-        for item in cluster["items"][:6]:
-            lines.append(f"      - [{item['published_at']}] {item['source_name']} ({item['tier']}): {item['title']}")
-            if item["summary"]:
-                lines.append(f"        {item['summary'][:420]}")
-        lines.extend(["    </source_evidence>", "  </candidate>"])
+        lines.extend(render_candidate(cluster))
     lines.extend([
-        "</candidates>", "", "请只输出一个 JSON 对象：",
-        '{"stories": [{"id": "c01", "title": "简体中文标题", "summary": "2-4句事实摘要", "key_facts": ["事实1", "事实2"], '
-        '"outbound_angle": "对锦江东南亚的启示", "category": "signing|competitor|operating|outbound|market_data", '
-        '"factor": "visa_demand|aviation|revpar_pricing|cost_fx|policy_labor|channel_tech|null", '
-        '"tier": "luxury|upper_upscale|upscale|midscale|economy|lifestyle|serviced_apt", "groups": ["hotel-group-id"], '
-        '"brands": ["Brand Name"], "country_iso": "THA", "city": "曼谷", "origin_iso": "USA", "origin_city": "美国总部", '
-        '"deep_analysis": {"read_minutes": 5, "lede": "一句话定调", "deal_structure": "2段共240-360字商业与交易结构拆解（段间用\\n\\n分隔）", '
-        '"competitive_impact": "2段共220-320字三阵营竞品格局冲击", "china_playbook": "2-3段共240-360字锦江东南亚可执行打法", '
-        '"risk_redlines": "2段共180-260字合规与财务风险红线", '
-        '"evidence_points": [{"claim": "可溯源事实", "source_name": "媒体名", "tier": "T1"}]}}], '
-        '"signings": [{"candidate_id": "c01", "action": "signing|opening|conversion|jv|acquisition", '
-        '"deal_model": "new_build|conversion|franchise|management|jv|partnership|undisclosed", "rooms": 2360, '
-        '"properties_count": 4, "expected_open": "2027-2029", "partner": "合作方名称", "brand": "品牌组合", '
-        '"summary": "一句话项目要点"}]}',
-        "所有标题与摘要必须是简体中文；数字、主体、国别只能来自 source_evidence，禁止补充外部知识。",
+        "</candidates>", "",
+        "请只输出一个 JSON 对象，格式见提示词「输出」一节：每条事实、地点与签约字段都必须附原文逐字引文 quote；"
+        "引文找不到的内容不要写。所有标题与摘要用简体中文；数字、主体、国别只能来自 <source>，禁止补充外部知识。",
     ])
     return "\n".join(lines)
 
@@ -278,8 +254,10 @@ def _build_story(cluster: dict, row: Mapping, *, view: TaxonomyView, taxonomy: A
     category = str(row.get("category") or cluster.get("category") or "competitor").lower()
     if category not in CATEGORIES:
         category = cluster.get("category") or "competitor"
-    country_iso = str(row.get("country_iso") or cluster.get("country_iso") or "").upper() or None
-    city = row.get("city") or cluster.get("city")
+    # 核验过的成稿（带 claims）只用引文支撑的地点，不回退到标题猜出的国家
+    verified = "claims" in row
+    country_iso = str(row.get("country_iso") or ("" if verified else cluster.get("country_iso")) or "").upper() or None
+    city = row.get("city") if verified else (row.get("city") or cluster.get("city"))
     lat, lng = _coords(row, cluster, view, taxonomy, country_iso, city)
     groups = _group_ids(row.get("groups"), cluster, view, row.get("brands"))
     entries = [(view.group(gid) or {}) for gid in groups]
@@ -309,6 +287,7 @@ def _build_story(cluster: dict, row: Mapping, *, view: TaxonomyView, taxonomy: A
         "iata_code": resolve_iata_code(country_iso, city), "deep_analysis": _deep_analysis(row, cluster["sources"]),
         "sources": [{key: src.get(key) for key in ("name", "tier", "title", "url", "published_at", "via", "link_status")
                      if key in ("name", "tier", "title", "url", "published_at") or src.get(key)} for src in cluster["sources"]],
+        "claims": list(row.get("claims") or []),
         "_camp": camp,
     }
 
@@ -327,9 +306,11 @@ def _build_signing(story: dict, cluster: dict, extra: Mapping, view: TaxonomyVie
     body = f"{story['title']} {story['summary']}"
     evidence = " ".join([body, str(cluster.get("summary") or "")]
                         + [str(item.get("summary") or "") for item in cluster.get("items") or []])
-    rooms = extra.get("rooms") if isinstance(extra.get("rooms"), (int, float)) else _rooms(evidence)
+    grounded = bool(extra.get("_grounded"))  # 核验模式：只用有引文支撑的值，不再从整簇文本里正则猜
+    rooms = extra.get("rooms") if isinstance(extra.get("rooms"), (int, float)) else (None if grounded else _rooms(evidence))
     rooms = int(rooms) if rooms else None
-    props = extra.get("properties_count") if isinstance(extra.get("properties_count"), (int, float)) else _properties(body)
+    props = extra.get("properties_count") if isinstance(extra.get("properties_count"), (int, float)) else (
+        None if grounded else _properties(body))
     gid = (story["groups"] or [None])[0] or "unknown"
     entry = view.group(gid) or {}
     brand = clean_text(extra.get("brand")) or " / ".join(story["brands"]) or "品牌待核实"
@@ -339,7 +320,8 @@ def _build_signing(story: dict, cluster: dict, extra: Mapping, view: TaxonomyVie
     deal_model = _infer_deal_model(body, extra.get("deal_model"))
     source = story["sources"][0] if story["sources"] else {}
     return {
-        "id": f"sg-{edition_date.replace('-', '')}-{order:02d}", "date": edition_date, "story_id": story["id"],
+        "id": f"sg-{edition_date.replace('-', '')}-{order:02d}", "story_id": story["id"],
+        "date": extra.get("event_date") if str(extra.get("event_date") or "9")[:10] <= edition_date else edition_date,
         "group_id": gid, "group_name": story["group_names"][0] if story["group_names"] else entry.get("name_zh", gid),
         "group_camp": story.get("_camp") or entry.get("camp") or "global", "brand": brand,
         "tier": story["tier"], "tier_label": TIER_LABELS.get(story["tier"], "中高端"),
@@ -352,8 +334,8 @@ def _build_signing(story: dict, cluster: dict, extra: Mapping, view: TaxonomyVie
         "origin_lat": story["origin_lat"], "origin_lng": story["origin_lng"],
         "rooms": rooms, "rooms_text": f"约{rooms:,}间" if rooms else (rooms_text or None),
         "properties_count": int(props) if props else None,
-        "expected_open": clean_text(extra.get("expected_open")) or _expected_open(body),
-        "partner": clean_text(extra.get("partner")) or _partner(body),
+        "expected_open": clean_text(extra.get("expected_open")) or (None if grounded else _expected_open(body)),
+        "partner": clean_text(extra.get("partner")) or (None if grounded else _partner(body)),
         "summary": strip_unsupported_undisclosed(clean_text(extra.get("summary")), evidence_text(cluster))
         or (story["key_facts"][0] if story["key_facts"] else story["title"]),
         "source_name": source.get("name"), "source_url": source.get("url"),
@@ -363,7 +345,8 @@ def _build_signing(story: dict, cluster: dict, extra: Mapping, view: TaxonomyVie
 
 def write_stories(scored: list[dict], *, llm: Any = None, taxonomy: Any = None,
                   edition_date: str, prompt: str | None = None, prompt_hash: str | None = None,
-                  now_iso: str | None = None, batch_size: int = 4) -> tuple[list[dict], list[dict]]:
+                  now_iso: str | None = None, batch_size: int = 3, max_stories: int | None = None,
+                  ) -> tuple[list[dict], list[dict]]:
     """把打分后的簇写成简体中文故事卡，并抽取签约台账记录。"""
     view = taxonomy if isinstance(taxonomy, TaxonomyView) else TaxonomyView(taxonomy)
     taxonomy = getattr(taxonomy, "raw", taxonomy) or None
@@ -398,8 +381,26 @@ def write_stories(scored: list[dict], *, llm: Any = None, taxonomy: Any = None,
 
     stories: list[dict] = []
     pairs: list[tuple[dict, dict]] = []
-    for index, cluster in enumerate(scored, start=1):
-        row = llm_stories.get(cluster["cluster_id"]) or {}
+    quotes_by_cluster: dict[str, list[str]] = {}
+    for cluster in scored:
+        cid = cluster["cluster_id"]
+        if max_stories and len(stories) >= max_stories:
+            break
+        if cluster.get("stale_article"):
+            _log(f"  [write] 跳过旧闻 {cid}：原文发布日期均早于版次 10 天以上")
+            continue
+        row = llm_stories.get(cid) or {}
+        if row:  # 模型成稿必须过引文核验；离线回退直接用原文标题/片段，无需核验
+            grounded, report = ground_story(cluster, row, view)
+            if grounded is None:
+                _log(f"  [write] 不发 {cid}：{report.get('reason')}")
+                continue
+            if report["facts_bad"] or report["dropped"]:
+                _log(f"  [write] 核验 {cid}：通过 {report['facts_ok']} 条事实，删 {len(report['facts_bad'])} 条事实、"
+                     f"{len(report['dropped'])} 句")
+            row = grounded
+            quotes_by_cluster[cid] = [c["quote"] for c in row.get("claims") or []]
+        index = len(stories) + 1
         story = _build_story(cluster, row, view=view, taxonomy=taxonomy,
                              edition_date=edition_date, now_iso=now_iso)
         story.update(_origin(row, cluster, view, story["country_iso"], (story["groups"] or [None])[0]))
@@ -412,6 +413,11 @@ def write_stories(scored: list[dict], *, llm: Any = None, taxonomy: Any = None,
         if not _is_deal(story, cluster):
             continue
         extra = llm_signings.get(cluster["cluster_id"]) or {}
+        if cluster["cluster_id"] in quotes_by_cluster:
+            extra, report = ground_signing(extra, cluster, quotes_by_cluster[cluster["cluster_id"]])
+            if extra is None:
+                _log(f"  [write] 签约不入台账 {story['id']}：{report.get('reason')}")
+                continue
         record = _build_signing(story, cluster, extra, view, edition_date, len(signings) + 1)
         reason = ledger_rejection(record)  # 台账范围：东南亚 + 单一离散事件，见 data-contract §3
         if reason or any(same_event(record, old) for old in signings):

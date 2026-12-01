@@ -214,7 +214,8 @@ def _number_appears(text: str, value: int) -> bool:
 
 def _evidence_text(row: dict) -> str:
     parts: list[str] = []
-    for key in ("headline", "title", "text", "content", "summary", "body", "excerpt", "description", "raw_text"):
+    for key in ("headline", "title", "text", "content", "summary", "body", "excerpt", "description", "raw_text",
+                "full_text"):
         value = row.get(key)
         if isinstance(value, str):
             parts.append(value)

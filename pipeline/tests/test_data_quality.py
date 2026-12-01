@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from hradar import TaxonomyView
-from hradar.__main__ import _ledger_issues
+from hradar.validation.published import ledger_issues as _ledger_issues
 from hradar.catalog import build_catalog
 from hradar.cluster import _item_entities
 from hradar.edition import publish_edition, write_json_atomic
@@ -194,7 +194,7 @@ def test_publish_edition_rerun_same_day_keeps_today_signings(tmp_path: Path) -> 
 
 
 def test_check_flags_latest_signing_scope_and_ledger_mismatch() -> None:
-    from hradar.__main__ import _latest_signing_issues
+    from hradar.validation.published import latest_signing_issues as _latest_signing_issues
 
     latest = {
         "stories": [],

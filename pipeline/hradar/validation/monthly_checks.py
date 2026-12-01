@@ -6,6 +6,8 @@
 - 未来供应：城市在建榜必须只统计未开业项目，并与观察名单逐城对得上。
 - 交易算术：本币金额 × 汇率 与美元金额、单房价格必须一致；文案里写的汇率
   必须与实际用于换算的汇率一致。
+- 来源必填（2026-12 起）：观察名单与交易每条都要有可打开的 source_url 和 last_verified，
+  前端据此给每条记录挂出处；没有来源的记录不能进月报。
 """
 
 from __future__ import annotations
@@ -175,6 +177,27 @@ def check_transactions(items: list[dict], path: str = "investment_property.trans
     return out
 
 
+SOURCE_REQUIRED_FROM = "2026-12"
+
+
+def check_sources(items: list[dict], path: str, month: str = "") -> list[dict]:
+    """记录所属月份（月报月份、highlight_month、last_verified 取最晚）≥ 2026-12 时，来源必填。"""
+    out: list[dict] = []
+    for idx, row in enumerate(_rows(items)):
+        row_month = max(str(month or "")[:7], str(row.get("highlight_month") or "")[:7],
+                        str(row.get("last_verified") or "")[:7])
+        if row_month < SOURCE_REQUIRED_FROM:
+            continue
+        label = row.get("hotel_name") or row.get("property_name") or row.get("id") or idx
+        if not re.match(r"https?://", str(row.get("source_url") or "")):
+            out.append(_issue("monthly_source_required", "error", f"{path}[{idx}].source_url",
+                              f"{label} 缺少可打开的来源链接（{row_month} 起必填）"))
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(row.get("last_verified") or "")):
+            out.append(_issue("monthly_source_required", "error", f"{path}[{idx}].last_verified",
+                              f"{label} 缺少核实日期 last_verified（YYYY-MM-DD）"))
+    return out
+
+
 def run_monthly_checks(report: dict) -> list[dict]:
     supply = report.get("supply_pipeline") if isinstance(report.get("supply_pipeline"), dict) else {}
     investment = report.get("investment_property") if isinstance(report.get("investment_property"), dict) else {}
@@ -182,4 +205,7 @@ def run_monthly_checks(report: dict) -> list[dict]:
     issues = check_watchlist(items, str(report.get("cutoff_date") or ""))
     if isinstance(supply.get("city_supply_summary"), list):
         issues += check_city_supply(items, supply["city_supply_summary"])
+    month = str(report.get("month") or "")
+    issues += check_sources(items, "supply_pipeline.watchlist_items", month)
+    issues += check_sources(_rows(investment.get("transactions")), "investment_property.transactions", month)
     return issues + check_transactions(_rows(investment.get("transactions")))

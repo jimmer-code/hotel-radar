@@ -250,6 +250,35 @@
 - `story.evidence_level`: `"strong" | "moderate" | "weak"`
   - 证据等级只按可直达原文的来源计算。Google News 跳转链接（`news.google.com/rss/articles/…`）未解析出原文时不算可直达来源；一条报道的来源全是这类链接时，`evidence_level` 一律为 `weak`（写作阶段与校验闸门各做一次）。
 - `story.sources[]` 可选字段：`via`（经由的聚合器，目前只有 `"Google News"`）、`link_status`：`"direct"`（原文链接）| `"resolved"`（聚合链接已离线解出原文，`url` 即原文）| `"aggregator"`（只有聚合跳转链接）。`via` 存在时 `name` 是原始媒体名，不再写 “Google News”。
+- `story.sources[].link_status = "resolved"` 也包括取证阶段联网换出的原文（`gnews.resolve_online`）。
+
+### 事实核验（取证 + 引文，2026-12 起）
+- **取证**（`hradar/evidence_fetch.py`，打分之后、写作之前）：只给入选候选抓原文全文（Google News 跳转链接先联网换成原文 URL，被限流先退避 20 秒重试一次，仍限流则本轮停止解析）；页面标题与素材标题对不上、正文不足 600 字的不算全文。每篇素材（全文或片段）都落快照到 `pipeline/.state/evidence/<版次>/<sha1(url)[:16]>.json`（URL、抓取时间、sha256、`kind: full|snippet`、正文），保留 90 天。候选上标 `evidence_status`：`full`（至少一篇全文）| `lead`（只有标题/片段）；全部原文发布日期早于版次 10 天以上的候选判为旧闻，不发。
+- **引文核验**（`hradar/grounding.py` + `pipeline_stages/grounded.py`）：写作模型每条事实、地点、签约字段都要给原文逐字引文；程序逐条核验——引文须逐字出现在证据里（≥12 个英文字符或 ≥6 个汉字），事实里的数字须出现在自己的引文里（支持千分位、万/亿/million/billion、百分比、英文数词序数、月份名、Q1–Q4）。
+  - 一条事实都核验不了的故事整条不发；标题、摘要、启示、深读逐句检查，含无引文支撑数字的句子删除；
+  - 地点须由引文支撑（引文含国名且不是“越南游客”式客源国表述，或含底库城市）；地点引文不过时，取第一条只点名一个目的地国家的已核验事实引文；都不行 `country_iso`/`city` 为 `null`，不回退到标题猜测；
+  - 标题含无引文支撑的数字时，只删掉那个分句（按逗号/分号切）；剩余不足 8 个字才改用第一条事实；
+  - `deep_analysis` 只在 `evidence_status = full` 时保留，`evidence_points` 用核验通过的事实；
+  - 签约记录：`action` 须有含动作原话的引文，否则不入台账；`rooms`/`properties_count`/`expected_open`/`partner`/`brand`/`hotel_name`/`event_date` 逐项核验，不过置 `null`，不再用正则从整簇文本里猜；`date` 取核验过的 `event_date`，否则为版次日期。
+- `story.claims[]`（新增，前端不展示）：`{text, quote, url}`，每条核验通过的事实及其原文引文与出处，供追溯与自动抽样审计。
+- `story.update_of`（可选）：`{edition, story_id}`。同一事件近 14 天已上版、但本次带来了新数字时保留并标注；没有新事实的重复报道不再上版（`hradar/repeats.py`：`event_key` 相同、签约 `same_event`、或标题高度相似）。
+- `edition.corrections[]`（可选）：本期被人工更正的公开记录 `{target: story|summary, story_id?, action: drop|set, reason, verified}`，由 `hradar rebuild` 按 `industry/corrections.json` 写入。
+
+### 更正、重建与一致性闸门（2026-12 起）
+- **更正只写一处**：历史数据有错，写进 `industry/corrections.json`（签约台账字段仍用 `signing_overrides.json`），不手改任何 JSON。格式：
+  `{"corrections": [{"edition": "YYYY-MM-DD", "target": "story", "story_id": "st-…", "action": "drop", "reason": "…", "verified": "YYYY-MM-DD"}, {"edition": "…", "target": "story", "story_id": "…", "action": "set", "set": {"title": "…"}, "reason": "…"}, {"edition": "…", "target": "summary", "action": "set", "set": {"headline": "…"}, "reason": "…"}]}`
+- **重建**：`python -m hradar rebuild --data web/data [--dry-run]` 按更正表重算每期归档（含计数、目的地、国家统计）、`latest.json`（= 最新一期归档）、`index.json`（每行由归档生成）、`signings.json`（`clean_ledger` + 删掉被删故事带出的签约）、`feed.xml`、`llms.txt`。幂等；闸门不过时不写任何文件。每日 `run-remote.sh` 在 `run` 之后自动执行一次。
+- **一致性闸门**（`hradar/rebuild.py: consistency_issues`，`rebuild` 与 `check` 共用，任何一条不满足即拒绝发布）：
+  - `latest.json` 与最新一期 `editions/*.json` 内容完全相同；`index.latest` 指向最新一期；
+  - `index.editions` 与 `editions/` 目录一一对应，每行 `headline`/`stories_count`/`new_signings_count`/`path` 与归档一致；
+  - 汇率 `change_7d_pct` 非空时必须带 `change_7d_from`/`change_7d_to`/`change_7d_source`，窗口 5–10 天（ECB 遇周末/假日取前一工作日）；
+  - 带 `claims` 的故事，标题与摘要中的每个数字都要出现在其引文里。
+- **上线**：`rsync --delay-updates` 整批替换；推送后本地与线上逐文件比对 sha256，并检查每个 `.gz` 解压后与原文件相同；不一致即 ntfy 告警并以失败退出。
+
+### 每日抽样审计（2026-12 起）
+- `python -m hradar audit --data web/data` 在上线后运行，不改数据、不阻断发布。抽样：有签约的故事全抽，再取头版前两条，其余以版次日期为种子随机补足 6 条（仅带 `claims` 的新格式故事）。
+- 两层检查：① 每条 `claims[].quote` 仍能在快照原文里逐字找到；② 独立模型调用（温度 0，可用 `HR_AUDIT_MODEL` 换模型，提示词 `industry/prompts/audit.md`）把标题、摘要逐句、要点、签约字段拆成单条陈述，对照快照判 `supported`/`contradicted`/`not_found`。
+- 结果写 `pipeline/.state/audit/<版次>.json`。不符 + 引文缺失占比 > 15%，或原文未提及占比 > 35%，命令返回 3，`run-remote.sh` 推 ntfy（与 jimmy-world 同一 `NTFY_TOPIC`）。处理方式：核实后写进更正表，`rebuild` 一次修正全部文件。
 - “未披露”是对外部事实的断言：只有原始素材明确写了 undisclosed / not disclosed / 未披露 等字样才可使用；素材没提到属于抽取不到，正文省略该项，结构化字段写 `null`，展示文案写“房量待核实”“模式待核实”“品牌待核实”“集团待核实”。
 - `signing.action`: `"signing" | "opening" | "conversion" | "jv" | "acquisition"`
 - `signing.deal_model`: `"new_build" | "conversion" | "franchise" | "management" | "jv" | "partnership" | "undisclosed"`（`undisclosed` 的展示标签为“模式待核实”）
@@ -464,6 +493,8 @@
 ### 6.2 `web/data/watchlist.json`（开业与筹建项目月度滚动观察名单）
 
 跨月持久化的项目级状态机，记录东南亚重点筹建与开业项目。
+
+**来源必填（2026-12 起）**：观察名单与交易台账中，所属月份（月报月份、`highlight_month`、`last_verified` 取最晚）≥ 2026-12 的每条记录必须有 `http(s)` 开头的 `source_url` 和 `last_verified`（YYYY-MM-DD），否则 `check` / 月报闸门报 error（`validation/monthly_checks.py: check_sources`）。
 
 ```json
 {

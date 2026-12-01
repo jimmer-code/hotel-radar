@@ -13,6 +13,9 @@ from typing import Any, Mapping
 from . import config
 
 
+STORY_LIMIT, SPARE_CANDIDATES, SCORE_POOL = 20, 6, 40
+
+
 def _log(msg: str) -> None:
     print(msg, file=sys.stderr, flush=True)
 
@@ -76,6 +79,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     from .catalog import build_catalog
     from .cluster import build_clusters
     from .edition import load_previous_edition, publish_edition
+    from .evidence_fetch import gather_evidence
+    from .repeats import load_prior, prefilter, suppress
     from .fetch import fetch_all_sources
     from .industry import load_sources, load_taxonomy
     from .macro import fetch_macro
@@ -109,13 +114,32 @@ def cmd_run(args: argparse.Namespace) -> int:
     llm = _make_llm(args)
 
     step = time.perf_counter()
-    scored = score_clusters(clusters, llm=llm, taxonomy=taxonomy, edition_date=edition_date)
-    _status(f"打分选出 {len(scored)} 条候选", step)
+    # 多选几条后备：取证与引文核验会丢掉旧闻和无法核验的候选，写作阶段凑满 20 篇即止
+    scored = score_clusters(clusters, llm=llm, taxonomy=taxonomy, edition_date=edition_date,
+                            max_stories=SCORE_POOL)
+    # 近 14 天已上版、此后没有新报道的事件先剔除，再取前若干条进入取证与写作
+    prior = load_prior(out_dir, edition_date)
+    scored, repeated = prefilter(scored, prior)
+    scored = scored[:STORY_LIMIT + SPARE_CANDIDATES]
+    _status(f"打分选出 {len(scored)} 条候选（剔除已报道事件 {len(repeated)} 条）", step)
+
+    step = time.perf_counter()
+    online = not getattr(args, "no_evidence", False) and not getattr(args, "no_llm", False)
+    ev = gather_evidence(scored, edition_date=edition_date, state_dir=args.state_dir, resolve=online, fetch=online)
+    _status(f"取证：{ev['full']} 篇全文，解出 Google News {ev['resolved']}/{ev.get('gn_links', 0)} 条"
+            f"{'（被限流中断）' if ev.get('throttled') else ''}，"
+            f"{ev['lead_clusters']} 个候选只有线索，{ev['stale']} 个旧闻", step)
+    if ev.get("misses"):
+        _log(f"    未取到全文：{ev['misses']}")
 
     step = time.perf_counter()
     stories, signings = write_stories(
-        scored, llm=llm, taxonomy=taxonomy, edition_date=edition_date, now_iso=config.utc_now_iso()
+        scored, llm=llm, taxonomy=taxonomy, edition_date=edition_date, now_iso=config.utc_now_iso(),
+        max_stories=STORY_LIMIT,
     )
+    stories, signings, dropped = suppress(stories, signings, prior)
+    for row in dropped:
+        _log(f"  [repeat] 不发 {row['story_id']}：{row['reason']}（{row['title']}）")
     _status(f"成稿 {len(stories)} 张故事卡，签约 {len(signings)} 条", step)
 
     step = time.perf_counter()
@@ -130,7 +154,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     _status("合成版次", step)
 
     step = time.perf_counter()
-    edition, issues = validate_and_repair(edition, raw_evidence_pool=items, taxonomy=taxonomy)
+    pool = items + [it for c in scored for it in c.get("evidence_items") or [] if it.get("full_text")]
+    edition, issues = validate_and_repair(edition, raw_evidence_pool=pool, taxonomy=taxonomy)
     _status("契约校验与防幻觉闸门", step)
     if issues:
         _print_issues(issues)
@@ -191,6 +216,7 @@ def cmd_monthly(args: argparse.Namespace) -> int:
 def cmd_check(args: argparse.Namespace) -> int:
     from .industry import load_taxonomy
     from .validation.gate import validate_and_repair, validate_catalog
+    from .validation.published import latest_signing_issues, ledger_issues, normalization_diff
 
     data_dir = Path(args.data)
     latest = _load_json(data_dir / "latest.json")
@@ -201,9 +227,9 @@ def cmd_check(args: argparse.Namespace) -> int:
     taxonomy = load_taxonomy()
     cleaned, issues = validate_and_repair(latest, raw_evidence_pool=None, taxonomy=taxonomy)
     issues = list(issues or []) + list(validate_catalog(catalog) or [])
-    issues.extend(_normalization_diff(latest, cleaned))
-    issues.extend(_latest_signing_issues(latest, _load_json(data_dir / "signings.json")))
-    issues.extend(_ledger_issues(_load_json(data_dir / "signings.json")))
+    issues.extend(normalization_diff(latest, cleaned))
+    issues.extend(latest_signing_issues(latest, _load_json(data_dir / "signings.json")))
+    issues.extend(ledger_issues(_load_json(data_dir / "signings.json")))
 
     from .validation.monthly_rules import REQUIRED_SECTIONS, validate_monthly_report
 
@@ -234,116 +260,21 @@ def cmd_check(args: argparse.Namespace) -> int:
         probe["supply_pipeline"] = {
             "watchlist_items": watchlist_payload.get("items") if isinstance(watchlist_payload, dict) else []
         }
-        _cleaned, ledger_issues = validate_monthly_report(probe)
-        for issue in ledger_issues:
+        _cleaned, probe_issues = validate_monthly_report(probe)
+        for issue in probe_issues:
             row = dict(issue)
             row["path"] = f"watchlist/transactions:{row.get('path', '$')}"
             issues.append(row)
 
-    issues.extend(_ledger_issues(_load_json(data_dir / "signings.json")))
+    from .rebuild import consistency_issues
+    editions = {p.stem: _load_json(p) for p in sorted((data_dir / "editions").glob("????-??-??.json"))}
+    issues.extend(consistency_issues(latest, editions, _load_json(data_dir / "index.json")))
     errors = _print_issues(issues)
     if errors:
         _log(f"✗ 校验未通过：{errors} 个错误")
         return 1
     _log(f"✓ 校验通过：{data_dir}（stories={len(latest.get('stories') or [])}）")
     return 0
-
-
-def _normalization_diff(live: dict, cleaned: dict) -> list[dict]:
-    """把“合规修复”显式报出来：坏数据不能因为闸门静默修过就算通过。"""
-    out: list[dict] = []
-    live_stories = [s for s in live.get("stories") or [] if isinstance(s, dict)]
-    clean_stories = [s for s in cleaned.get("stories") or [] if isinstance(s, dict)]
-    if len(live_stories) != len(clean_stories):
-        out.append({"rule": "normalization_story_count", "severity": "error", "path": "stories",
-                    "message": f"闸门会移除重复/无效故事：{len(live_stories)} → {len(clean_stories)}"})
-    for before, after in zip(live_stories, clean_stories):
-        if before.get("evidence_level") != after.get("evidence_level"):
-            out.append({"rule": "normalization_evidence", "severity": "error",
-                        "path": f"stories[{before.get('id')}].evidence_level",
-                        "message": f"线上 {before.get('evidence_level')}；按聚合器规则应为 {after.get('evidence_level')}"})
-    live_metrics = (live.get("summary") or {}).get("metrics") or {}
-    clean_metrics = (cleaned.get("summary") or {}).get("metrics") or {}
-    for key, value in clean_metrics.items():
-        if live_metrics.get(key) != value:
-            out.append({"rule": "normalization_metrics", "severity": "error", "path": f"summary.metrics.{key}",
-                        "message": f"线上 {live_metrics.get(key)}；按数组重算应为 {value}"})
-    return out
-
-
-def _latest_signing_issues(latest: dict, ledger: dict | None) -> list[dict]:
-    """当日签约必须符合台账规则、与累计台账一致，并驱动派生统计。"""
-    from .destinations import build_country_stats, build_destinations
-    from .signings import dedupe_events, ledger_rejection, same_event
-
-    items = [row for row in latest.get("signings_today") or [] if isinstance(row, dict)]
-    out: list[dict] = []
-    for idx, row in enumerate(items):
-        reason = ledger_rejection(row)
-        if reason:
-            out.append({"rule": "latest_signing_scope", "severity": "error",
-                        "path": f"signings_today[{idx}]",
-                        "message": f"{row.get('id')}：{reason}"})
-    if len(dedupe_events(items)) != len(items):
-        out.append({"rule": "latest_signing_duplicates", "severity": "error", "path": "signings_today",
-                    "message": f"当日签约含同一事件重复：{len(items)} 条只对应 {len(dedupe_events(items))} 个事件"})
-    metrics = (latest.get("summary") or {}).get("metrics") or {}
-    if metrics.get("new_signings_count") != len(items):
-        out.append({"rule": "latest_signing_count", "severity": "error", "path": "summary.metrics.new_signings_count",
-                    "message": f"new_signings_count={metrics.get('new_signings_count')}，signings_today={len(items)}"})
-
-    ledger_items = [row for row in (ledger or {}).get("items") or [] if isinstance(row, dict)]
-    by_id = {str(row.get("id")): row for row in ledger_items}
-    fields = ("group_id", "group_name", "brand", "tier", "action", "deal_model", "country_iso", "rooms")
-    for row in items:
-        if ledger_rejection(row):
-            continue
-        old = by_id.get(str(row.get("id")))
-        if old is None:
-            match = next((x for x in ledger_items if same_event(row, x)), None)
-            if match is not None:
-                out.append({"rule": "latest_signing_ledger_id", "severity": "error",
-                            "path": f"signings_today[{row.get('id')}]",
-                            "message": f"与台账 {match.get('id')} 是同一事件但 id 不同"})
-            else:
-                out.append({"rule": "latest_signing_ledger_missing", "severity": "error",
-                            "path": f"signings_today[{row.get('id')}]",
-                            "message": "当日签约不在累计台账中"})
-            continue
-        for field in fields:
-            if old.get(field) != row.get(field):
-                out.append({"rule": "latest_signing_ledger_mismatch", "severity": "error",
-                            "path": f"signings_today[{row.get('id')}].{field}",
-                            "message": f"latest={row.get(field)!r}；台账={old.get(field)!r}"})
-
-    macro = ((latest.get("operating_factors") or {}).get("macro")) if isinstance(latest.get("operating_factors"), dict) else None
-    expected_dest = build_destinations(latest.get("stories") or [], items, macro)
-    if latest.get("destinations") != expected_dest:
-        out.append({"rule": "latest_destinations_stale", "severity": "error", "path": "destinations",
-                    "message": "destinations 与 stories/signings 重算结果不一致"})
-    highlights = latest.get("map_highlights") if isinstance(latest.get("map_highlights"), dict) else {}
-    expected_stats = build_country_stats(latest.get("stories") or [], items)
-    if highlights.get("country_stats") != expected_stats:
-        out.append({"rule": "latest_country_stats_stale", "severity": "error", "path": "map_highlights.country_stats",
-                    "message": "country_stats 与 stories/signings 重算结果不一致"})
-    return out
-
-
-def _ledger_issues(ledger: dict) -> list[dict]:
-    """签约台账：收录范围、同事件重复、total 与明细一致。"""
-    from .signings import dedupe_events, ledger_rejection
-
-    items = [row for row in ledger.get("items") or [] if isinstance(row, dict)] if ledger else []
-    issues = [{"rule": "signing_ledger_scope", "severity": "error", "path": f"signings.items[{idx}]",
-               "message": f"{row.get('id')}：{reason}"}
-              for idx, row in enumerate(items) if (reason := ledger_rejection(row))]
-    if len(dedupe_events(items)) != len(items):
-        issues.append({"rule": "signing_ledger_duplicates", "severity": "error", "path": "signings.items",
-                       "message": f"台账含同一事件的重复记录：{len(items)} 条只对应 {len(dedupe_events(items))} 个事件"})
-    if ledger and ledger.get("total") != len(items):
-        issues.append({"rule": "signing_ledger_total", "severity": "error", "path": "signings.total",
-                       "message": f"total={ledger.get('total')} 与明细 {len(items)} 条不一致"})
-    return issues
 
 
 def cmd_ledger(args: argparse.Namespace) -> int:
@@ -371,6 +302,34 @@ def cmd_ledger(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_rebuild(args: argparse.Namespace) -> int:
+    from .rebuild import rebuild
+
+    result = rebuild(args.data, write=not args.dry_run)
+    _log(f"变更版次：{', '.join(result['changed']) or '无'}；台账 {result.get('ledger_total')} 条")
+    if _print_issues(result["issues"]):
+        _log("✗ 一致性闸门未通过，未写入任何文件")
+        return 1
+    _log("✓ 仅预览，未写文件" if args.dry_run else "✓ 已重建")
+    return 0
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    """抽样审计当天版次；超过阈值返回 3（run-remote.sh 据此发 ntfy），不改任何数据。"""
+    import os
+
+    from .audit import problems, run_audit
+    from .llm import LLMClient
+
+    llm = LLMClient(model=os.environ.get("HR_AUDIT_MODEL") or None, temperature=0.0)
+    report = run_audit(args.data, args.state_dir or config.STATE_DIR, llm, n=args.sample)
+    _log(f"抽检 {report['edition']}：{len(report['stories'])} 条故事 {report['statements']} 句陈述，"
+         f"不符/引文缺失 {report['contradicted_or_quote_missing']}，原文未提及 {report['not_found']} → {report['path']}")
+    for line in problems(report):
+        _log(f"  - {line}")
+    return 3 if report["alert"] else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m hradar", description="旅界雷达每日情报流水线")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -382,6 +341,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--offline-fallback", action="store_true",
                      help="无 API key 时明确使用确定性回退（用于冒烟测试，不消耗 token）")
     run.add_argument("--state-dir", default=None, help="14 天事件记忆目录，默认 state/")
+    run.add_argument("--no-evidence", action="store_true", help="不联网取原文全文（只用 RSS 片段，测试用）")
     run.set_defaults(func=cmd_run)
 
     monthly = sub.add_parser("monthly", help="构建并发布锦江东南亚月度投研报告")
@@ -401,6 +361,17 @@ def build_parser() -> argparse.ArgumentParser:
     ledger.add_argument("--anchor", default=None, help="90 天窗口锚点日期 YYYY-MM-DD，默认不裁剪")
     ledger.add_argument("--dry-run", action="store_true", help="只打印剔除与合并结果，不写文件")
     ledger.set_defaults(func=cmd_ledger)
+
+    rebuild = sub.add_parser("rebuild", help="按 industry/corrections.json 重算版次、latest、index、台账与 feed")
+    rebuild.add_argument("--data", default=str(config.REPO_DIR / "web" / "data"), help="数据目录")
+    rebuild.add_argument("--dry-run", action="store_true", help="只报告会改哪些版次与闸门结果，不写文件")
+    rebuild.set_defaults(func=cmd_rebuild)
+
+    audit = sub.add_parser("audit", help="用独立模型抽样核对当天已发布内容与原文快照，超阈值返回 3")
+    audit.add_argument("--data", default=str(config.REPO_DIR / "web" / "data"), help="数据目录")
+    audit.add_argument("--state-dir", default=None, help="取证快照所在目录，默认 pipeline/.state")
+    audit.add_argument("--sample", type=int, default=6, help="抽检故事条数（有签约的故事总会全抽）")
+    audit.set_defaults(func=cmd_audit)
     return parser
 
 

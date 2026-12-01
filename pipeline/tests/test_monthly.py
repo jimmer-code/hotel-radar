@@ -274,8 +274,8 @@ def test_build_monthly_report_uses_seed_and_recomputes_deterministic_fields(tmp_
     seed["title"] = "种子标题"
     seed["demand_performance"]["markets"] = [{"iso": "MYS", "arrivals_ytd_m": 2.0, "arrivals_target_m": 4.0, "china_arrivals_m": 1.0}]
     seed["macro_cost"] = {"fx_snapshot": [{"code": "SGD", "usd_rate": 1.34}], "policy_rates": [], "gdp_growth": []}
-    seed["supply_pipeline"]["watchlist_items"] = [{"id": "wl-seed", "hotel_name": "种子酒店", "city": "吉隆坡", "country_iso": "MYS", "rooms": 120, "tier": "luxury", "status": "confirmed"}]
-    seed["investment_property"]["transactions"] = [{"id": "tx-seed", "date": "2027-01", "property_name": "种子交易", "city": "新加坡", "rooms": 100, "currency": "SGD", "deal_value_local": 13400000, "price_per_key_usd_k": 1.0}]
+    seed["supply_pipeline"]["watchlist_items"] = [{"source_url": "https://example.com/src", "last_verified": "2027-01-05", "id": "wl-seed", "hotel_name": "种子酒店", "city": "吉隆坡", "country_iso": "MYS", "rooms": 120, "tier": "luxury", "status": "confirmed"}]
+    seed["investment_property"]["transactions"] = [{"source_url": "https://example.com/src", "last_verified": "2027-01-05", "id": "tx-seed", "date": "2027-01", "property_name": "种子交易", "city": "新加坡", "rooms": 100, "currency": "SGD", "deal_value_local": 13400000, "price_per_key_usd_k": 1.0}]
     write_json_atomic(industry_dir / "monthly_seed_2027_01.json", seed)
     monkeypatch.setattr(config, "INDUSTRY_DIR", industry_dir)
 
@@ -326,7 +326,7 @@ def test_cli_monthly_no_llm_offline_end_to_end(tmp_path: Path) -> None:
     }
     write_json_atomic(editions / "2027-01-15.json", edition)
     write_json_atomic(out / "signings.json", {"schema_version": 1, "items": [signing]})
-    write_json_atomic(out / "transactions.json", {"schema_version": 1, "items": [{"id": "tx-1", "date": "2027-01", "property_name": "测试酒店", "city": "新加坡", "rooms": 100, "currency": "SGD", "deal_value_local": 1000000}]})
+    write_json_atomic(out / "transactions.json", {"schema_version": 1, "items": [{"source_url": "https://example.com/src", "last_verified": "2027-01-05", "id": "tx-1", "date": "2027-01", "property_name": "测试酒店", "city": "新加坡", "rooms": 100, "currency": "SGD", "deal_value_local": 1000000}]})
 
     rc = main(["monthly", "--month", "2027-01", "--out", str(out), "--no-llm", "--offline-fallback"])
     assert rc == 0
@@ -376,7 +376,7 @@ def test_offline_build_uses_macro_from_latest_edition(tmp_path: Path) -> None:
         "signings_today": [],
         "operating_factors": {"macro": {"fx": [{"code": "SGD", "usd_rate": 1.25}], "commodities": []}},
     })
-    write_json_atomic(out / "transactions.json", {"schema_version": 1, "items": [{"id": "tx-offline", "date": "2027-01", "property_name": "离线交易", "rooms": 100, "currency": "SGD", "deal_value_local": 1250000}]})
+    write_json_atomic(out / "transactions.json", {"schema_version": 1, "items": [{"source_url": "https://example.com/src", "last_verified": "2027-01-05", "id": "tx-offline", "date": "2027-01", "property_name": "离线交易", "rooms": 100, "currency": "SGD", "deal_value_local": 1250000}]})
     report, issues = build_monthly_report("2027-01", out, no_llm=True, offline=True)
     assert report["macro_cost"]["fx_snapshot"][0]["usd_rate"] == 1.25
     assert report["investment_property"]["transactions"][0]["deal_value_usd_m"] == 1.0

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "note": "已发布日报的人工更正表。只写经原文核实的更正，写明 reason 与 verified；改完跑 `python -m hradar rebuild --data web/data`，版次、latest、index、台账、feed 一起重算。target: story（按 story_id）或 summary；action: drop（删故事及其签约）或 set（覆盖字段）。签约台账字段的更正仍写 signing_overrides.json。",
+  "corrections": []
+}

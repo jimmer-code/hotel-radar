@@ -43,12 +43,16 @@
 3. 确定性数据（头部集团季报规模、品牌矩阵、东南亚汇率、签约汇总计数）归 Python 与底库，绝不让 LLM 临场臆造数字。
 4. 默认直连 OpenCode Go（`https://opencode.ai/zen/go/v1/chat/completions`，`deepseek-v4.1-flash`，`OPENCODE_API_KEY`，`max_tokens>=32000`），缺 key 回退 Magpie（`MAGPIE_API_KEY`）。
 5. 单文件建议不超过 450 行，模块职责清晰。
+6. 事实只能摘抄：写作模型的每条事实都要带原文逐字引文，程序核验不过就删（见 `docs/data-contract.md`「事实核验」）。历史数据有错只写 `industry/corrections.json`（签约字段用 `signing_overrides.json`），再 `hradar rebuild`，**不手改任何已发布 JSON**。
 
 ## 运行命令
 
 ```bash
 cd pipeline && .venv/bin/pytest
 cd pipeline && .venv/bin/python -m hradar run --out ../web/data
+cd pipeline && .venv/bin/python -m hradar rebuild --data ../web/data --dry-run   # 按更正表重算全部派生文件
+cd pipeline && .venv/bin/python -m hradar check --data ../web/data               # 契约 + 跨文件一致性闸门
+cd pipeline && .venv/bin/python -m hradar audit --data ../web/data               # 独立模型抽检当天内容（需当天快照）
 cd web && python3 -m http.server 8090
 bash deploy/publish.sh [all|web|seed-data|pipeline|caddy]
 # 只推月报（流水线不产月报，seed-data 会覆盖线上较新的 latest.json，别用它推月报）
@@ -63,4 +67,4 @@ rsync -az web/data/monthly/ ubuntu@43.131.233.151:/var/www/hotel-radar/data/mont
 
 - ops-hub 登记名：`hotel-radar`（`~/ops-hub/portfolio.yaml`，查看用 `ops info hotel-radar`）；改了部署方式、域名或数据路径后同步更新登记并跑 `ops docs`。
 - 线上地址：`https://hotel.acity.me`（探活 `https://hotel.acity.me/healthz`），静态目录 `tencent:/var/www/hotel-radar`，Caddy 片段 `/etc/caddy/hotel.caddy`（来源 `deploy/hotel.caddy`）。
-- 每日流水线：`instabox-agent-browser-x1dg:/data/home/hotel-radar/run-remote.sh`，cron `20 23 * * *`（UTC，即北京时间每日 `07:20`），日志 `/data/home/hotel-radar/log/run.log`。
+- 每日流水线：`instabox-agent-browser-x1dg:/data/home/hotel-radar/run-remote.sh`，cron `20 23 * * *`（UTC，即北京时间每日 `07:20`），日志 `/data/home/hotel-radar/log/run.log`。顺序：run → rebuild → check → 预压缩 → rsync --delay-updates → 线上哈希核对 → audit；失败、线上不一致、抽检超阈值都推 ntfy（`.env` 的 `NTFY_TOPIC`）。抽检结果在 `pipeline/.state/audit/`，原文快照在 `pipeline/.state/evidence/`（保留 90 天）。
