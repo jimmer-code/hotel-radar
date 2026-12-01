@@ -27,6 +27,8 @@ if [[ -f "$APP/.env" ]]; then
   set +a
 fi
 
+# HR_REPUBLISH=1：不拉取、不重跑，只把本机已有产物按更正表重建、校验后推送（改完 corrections.json 后用）
+if [[ "${HR_REPUBLISH:-0}" != 1 ]]; then
 log "拉取 tencent 滚动签约台账、索引与历史版次"
 for f in signings.json index.json; do
   if ! rsync -az "$WEB_HOST:$REMOTE_WEB/data/$f" "$OUT/$f"; then
@@ -40,6 +42,10 @@ fi
 log "运行 hotel-radar 每日流水线"
 cd "$APP/pipeline"
 .venv/bin/python -m hradar run --out "$OUT"
+else
+log "HR_REPUBLISH=1：跳过拉取与流水线，只重建并推送本机已有产物"
+cd "$APP/pipeline"
+fi
 
 log "按更正表重建派生文件（版次 / latest / index / 台账 / feed），并跑一致性闸门"
 .venv/bin/python -m hradar rebuild --data "$OUT"

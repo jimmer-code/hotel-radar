@@ -63,7 +63,8 @@ _SCALE = {"万": 1e4, "亿": 1e8, "千": 1e3, "thousand": 1e3, "k": 1e3, "millio
 _CN_DIGIT = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
 # 中文数字只在后接量词时才算数字，避免“一线城市”“统一”“二线”误判
 _CN_MEASURE = "家间个架座年月日号名人倍成项栋层晚天周位条款州国城季度期次所处轮批套"
-_NUM_RE = re.compile(r"(?<![0-9_.])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(万亿|万|亿|千|thousand|million|billion|trillion|mn|bn|k|m|b)?(?:st|nd|rd|th)?(?![a-z])",
+# 量级词后面不能紧跟字母（"5 metres" 不是 5 million）；数字本身可以紧跟单位（"25,000sq m"）
+_NUM_RE = re.compile(r"(?<![0-9_.])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?:\s*(万亿|万|亿|千|thousand|million|billion|trillion|mn|bn|k|m|b)(?![a-z]))?",
                      re.I)
 _CN_NUM_RE = re.compile(rf"([零〇一二两三四五六七八九十百千]+)(?=[{_CN_MEASURE}]|万|亿)")
 _WORD_RE = re.compile(r"[a-z]+")

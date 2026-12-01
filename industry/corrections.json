@@ -1,5 +1,28 @@
 {
   "schema_version": 1,
   "note": "已发布日报的人工更正表。只写经原文核实的更正，写明 reason 与 verified；改完跑 `python -m hradar rebuild --data web/data`，版次、latest、index、台账、feed 一起重算。target: story（按 story_id）或 summary；action: drop（删故事及其签约）或 set（覆盖字段）。签约台账字段的更正仍写 signing_overrides.json。",
-  "corrections": []
+  "corrections": [
+    {
+      "edition": "2026-12-01",
+      "target": "story",
+      "story_id": "st-20261201-19",
+      "action": "set",
+      "set": {
+        "claims": [
+          {
+            "text": "机库2028年一季度投运，新增约150个岗位",
+            "quote": "Hangar operations are scheduled to commence in Q1 2028, with the expansion expected to create approximately 150 new jobs.",
+            "url": "https://www.businessairportinternational.com/news/jet-aviation-breaks-ground-on-singapore-expansion-and-new-apac-headquarters.html"
+          },
+          {
+            "text": "在新加坡动工25,000平方米扩建，并设亚太总部",
+            "quote": "Jet Aviation has broken ground on a 25,000sq m (269,098sq ft) expansion in Singapore, adding two new hangars, a refurbishment and modifications shop and a four-storey office building that will serve as the company’s future Asia-Pacific headquarters.",
+            "url": "https://www.businessairportinternational.com/news/jet-aviation-breaks-ground-on-singapore-expansion-and-new-apac-headquarters.html"
+          }
+        ]
+      },
+      "reason": "标题中的 25,000 平方米出自原文首句，写作时因“25,000sq”数字识别缺陷未能入 claims，按快照原文补回引文",
+      "verified": "2026-12-01"
+    }
+  ]
 }

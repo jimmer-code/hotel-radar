@@ -76,8 +76,10 @@ def ground_story(cluster: dict, row: Mapping, view: Any) -> tuple[dict | None, d
     if not iso:
         iso = country_from_quotes(quotes, view)
     loc = row.get("location") if isinstance(row.get("location"), Mapping) else {}
-    if iso and loc.get("quote"):
+    loc_claim = None
+    if iso and loc.get("quote"):  # 地点引文也支撑了标题/摘要里的数字，必须进 claims，闸门才能复核
         quotes.append(clean_text(loc.get("quote")))
+        loc_claim = {"text": f"地点：{city or iso}", "quote": clean_text(loc.get("quote")), "src": loc.get("src")}
 
     out = dict(row)
     title = clean_text(row.get("title"))
@@ -99,7 +101,8 @@ def ground_story(cluster: dict, row: Mapping, view: Any) -> tuple[dict | None, d
     out["brands"] = [b for b in (row.get("brands") or []) if norm(b) and (norm(b) in evidence
                                                                          or view.canonical("brand", b) in brands_found)]
     out["deep_analysis"] = _ground_deep(row.get("deep_analysis"), cluster, quotes, facts, report)
-    out["claims"] = [{"text": f["text"], "quote": f["quote"], "url": _src_url(cluster, f.get("src"))} for f in facts]
+    out["claims"] = [{"text": f["text"], "quote": f["quote"], "url": _src_url(cluster, f.get("src"))}
+                     for f in facts + ([loc_claim] if loc_claim else [])]
     return out, report
 
 

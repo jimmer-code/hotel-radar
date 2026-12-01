@@ -61,6 +61,7 @@ def test_quote_must_appear_verbatim_after_normalisation() -> None:
     ("最低工资提高至2000林吉特", "raise the minimum wage to RM2,000 from February", True),  # 货币前缀
     ("最低工资提高至2000林吉特", "puts more money in pockets with RM2k minimum wage", True),
     ("最低工资提高至3000林吉特", "raise the minimum wage to RM2,000", False),
+    ("动工25，000平方米扩建", "broken ground on a 25,000sq m (269,098sq ft) expansion", True),  # 单位紧跟数字
 ])
 def test_numbers_must_be_supported_by_quote(text: str, quote: str, ok: bool) -> None:
     assert numbers_supported(text, [quote]) is ok
@@ -123,6 +124,7 @@ def test_ground_story_drops_unverifiable_story_and_deep_analysis_without_full_te
     assert out["groups"] == ["marriott"]  # 原文没出现希尔顿
     assert out["deep_analysis"] is None  # 只有线索时不写深读
     assert out["claims"][0]["url"] == "https://example.com/a"
+    assert out["claims"][-1]["quote"] == "has opened in Kepala Batas, Penang, Malaysia"  # 地点引文也入 claims
 
 
 def test_ground_signing_nulls_unquoted_fields_and_requires_action() -> None:
